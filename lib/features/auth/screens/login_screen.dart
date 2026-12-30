@@ -256,9 +256,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           ],
 
                           // Identifier Field (Email or Staff/Admin ID)
-                          const Text(
-                            AppStrings.emailOrIdLabel,
-                            style: TextStyle(
+                          Text(
+                            isMockMode ? AppStrings.emailOrIdLabel : 'Email',
+                            style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: AppColors.darkText,
@@ -269,9 +269,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             controller: _identifierController,
                             keyboardType: TextInputType.emailAddress,
                             textInputAction: TextInputAction.next,
-                            decoration: const InputDecoration(
-                              hintText: AppStrings.emailOrIdHint,
-                              prefixIcon: Icon(
+                            decoration: InputDecoration(
+                              hintText: isMockMode ? AppStrings.emailOrIdHint : 'name@company.com',
+                              prefixIcon: const Icon(
                                 Icons.badge_outlined,
                                 color: AppColors.textMuted,
                                 size: 20,
@@ -279,7 +279,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             validator: (val) {
                               if (val == null || val.trim().isEmpty) {
-                                return 'Please enter your Email or Staff/Admin ID';
+                                return isMockMode ? 'Please enter your Email or Staff/Admin ID' : 'Please enter your email';
                               }
                               return null;
                             },

@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/colors.dart';
+import '../../../../core/widgets/admin_only_notice.dart';
 import '../models/controlled_drawing.dart';
 
 /// Interactive modal sheet to view and execute the full Document Control lifecycle
 class ControlledDrawingSheet extends StatefulWidget {
   final ControlledDrawing drawing;
   final Function(ControlledDrawing updated) onUpdateDrawing;
+  final bool isAdmin;
 
   const ControlledDrawingSheet({
     super.key,
     required this.drawing,
     required this.onUpdateDrawing,
+    required this.isAdmin,
   });
 
   @override
@@ -314,9 +317,13 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
           description:
               'Drawing is verified offline. Site team can now formally build per this latest Approved for Construction (AFC) revision.',
           buttonLabel: 'Site Team Uses Latest Approved Drawing for Construction',
+          adminOnly: true,
           onAction: () {
             _advance(
-              drawing.copyWith(stage: DocControlStage.activeConstruction),
+              drawing.copyWith(
+                approvalStatus: 'Approved for Construction (AFC)',
+                stage: DocControlStage.activeConstruction,
+              ),
             );
             _showFeedback(
                 'Workflow FINISHED: Drawing active for site construction!');
@@ -369,6 +376,7 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
     required String description,
     required String buttonLabel,
     required VoidCallback onAction,
+    bool adminOnly = false,
   }) {
     return Container(
       width: double.infinity,
@@ -407,27 +415,30 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
             ),
           ),
           const SizedBox(height: 14),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: onAction,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: color,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+          if (adminOnly && !widget.isAdmin)
+            AdminOnlyNotice(action: buttonLabel)
+          else
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: onAction,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: color,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-              ),
-              child: Text(
-                buttonLabel,
-                style: const TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
+                child: Text(
+                  buttonLabel,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
@@ -732,14 +743,14 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
               _advance(
                 drawing.copyWith(
                   currentRevision: revController.text.trim(),
-                  approvalStatus: 'Approved for Construction (AFC)',
+                  approvalStatus: 'Pending Verification',
                   isResubmissionRequired: false,
                   revisionHistory: newArchive,
                   stage: DocControlStage.maintainedCurrent,
                 ),
               );
               _showFeedback(
-                  'Latest revision ${revController.text.trim()} uploaded and verified!');
+                  'Latest revision ${revController.text.trim()} uploaded. Pending authorization.');
             },
             child: const Text('Verify & Upload Revision'),
           ),

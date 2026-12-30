@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/colors.dart';
+import '../../../../core/widgets/admin_only_notice.dart';
 import '../models/safety_flowchart_model.dart';
 
 /// Interactive modal sheet to review, issue NCR, track corrective actions, or issue RED CARD
 class SafetyIncidentDetailSheet extends StatefulWidget {
   final SafetyIncidentRecord record;
   final Function(SafetyIncidentRecord updated) onUpdateRecord;
+  final bool isAdmin;
 
   const SafetyIncidentDetailSheet({
     super.key,
     required this.record,
     required this.onUpdateRecord,
+    required this.isAdmin,
   });
 
   @override
@@ -49,6 +52,7 @@ class _SafetyIncidentDetailSheetState extends State<SafetyIncidentDetailSheet> {
   }
 
   void _issueRedCard() {
+    if (!widget.isAdmin) return;
     setState(() {
       _record = _record.copyWith(
         stage: SafetyFlowStage.redCardIssued,
@@ -60,6 +64,7 @@ class _SafetyIncidentDetailSheetState extends State<SafetyIncidentDetailSheet> {
   }
 
   void _markAuditedAndCompliant() {
+    if (!widget.isAdmin) return;
     setState(() {
       _record = _record.copyWith(
         stage: SafetyFlowStage.compliantAndAudited,
@@ -256,6 +261,7 @@ class _SafetyIncidentDetailSheetState extends State<SafetyIncidentDetailSheet> {
                             label: 'Mark Safe & Compliance Audited',
                             icon: Icons.verified_rounded,
                             color: const Color(0xFF10B981),
+                            adminOnly: true,
                             onTap: _markAuditedAndCompliant,
                           ),
                         ],
@@ -276,6 +282,7 @@ class _SafetyIncidentDetailSheetState extends State<SafetyIncidentDetailSheet> {
                               label: 'Audit & Pass',
                               icon: Icons.verified_rounded,
                               color: const Color(0xFF10B981),
+                              adminOnly: true,
                               onTap: _markAuditedAndCompliant,
                             ),
                           ),
@@ -298,6 +305,7 @@ class _SafetyIncidentDetailSheetState extends State<SafetyIncidentDetailSheet> {
                             label: 'Issue RED CARD (3rd Violation)',
                             icon: Icons.warning_rounded,
                             color: const Color(0xFFDC2626),
+                            adminOnly: true,
                             onTap: _issueRedCard,
                           ),
                         ],
@@ -318,6 +326,7 @@ class _SafetyIncidentDetailSheetState extends State<SafetyIncidentDetailSheet> {
                               label: 'Issue Red Card',
                               icon: Icons.warning_rounded,
                               color: const Color(0xFFDC2626),
+                              adminOnly: true,
                               onTap: _issueRedCard,
                             ),
                           ),
@@ -331,6 +340,7 @@ class _SafetyIncidentDetailSheetState extends State<SafetyIncidentDetailSheet> {
                   label: 'Complete Safety Audit Record',
                   icon: Icons.task_alt_rounded,
                   color: const Color(0xFF10B981),
+                  adminOnly: true,
                   onTap: _markAuditedAndCompliant,
                 ),
               );
@@ -346,7 +356,9 @@ class _SafetyIncidentDetailSheetState extends State<SafetyIncidentDetailSheet> {
     required IconData icon,
     required Color color,
     required VoidCallback onTap,
+    bool adminOnly = false,
   }) {
+    if (adminOnly && !widget.isAdmin) return AdminOnlyNotice(action: label);
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton.icon(

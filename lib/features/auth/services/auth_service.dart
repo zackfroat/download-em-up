@@ -119,30 +119,16 @@ class AuthService extends ChangeNotifier {
   Future<AuthResult> _signInWithSupabase(String identifier, String password) async {
     final client = Supabase.instance.client;
 
-    // Resolve email if user entered employee ID instead
-    String emailToUse = identifier;
+    // Staff IDs cannot be looked up before sign-in: the database hides profiles
+    // from anyone who is not signed in.
     if (!identifier.contains('@')) {
-      try {
-        final lookup = await client
-            .from('user_profiles')
-            .select('email')
-            .eq('employee_id', identifier.toUpperCase())
-            .maybeSingle();
-
-        if (lookup != null && lookup['email'] != null) {
-          emailToUse = lookup['email'];
-        } else {
-          return const AuthResult.failure('No account found with this Staff/Admin ID.');
-        }
-      } catch (e) {
-        return AuthResult.failure('ID lookup failed: $e');
-      }
+      return const AuthResult.failure('Please sign in with your email address.');
     }
 
     // Authenticate through Supabase Auth
     try {
       final response = await client.auth.signInWithPassword(
-        email: emailToUse,
+        email: identifier,
         password: password,
       );
 

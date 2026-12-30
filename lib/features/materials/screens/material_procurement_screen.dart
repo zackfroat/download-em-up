@@ -100,6 +100,7 @@ class _MaterialProcurementScreenState extends State<MaterialProcurementScreen> {
       backgroundColor: Colors.transparent,
       builder: (ctx) => OrderDetailSheet(
         order: order,
+        isAdmin: widget.roleName.toLowerCase().contains('admin'),
         onUpdateOrder: (updated) {
           setState(() {
             final idx = _orders.indexWhere((o) => o.id == updated.id);

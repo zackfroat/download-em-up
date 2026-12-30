@@ -92,6 +92,7 @@ class _SafetyTrainingScreenState extends State<SafetyTrainingScreen> {
       backgroundColor: Colors.transparent,
       builder: (ctx) => SafetyIncidentDetailSheet(
         record: record,
+        isAdmin: widget.roleName.toLowerCase().contains('admin'),
         onUpdateRecord: (updated) {
           setState(() {
             final idx = _records.indexWhere((r) => r.id == updated.id);

@@ -10,6 +10,7 @@ import 'features/auth/services/auth_service.dart';
 import 'features/dashboard/screens/admin_dashboard_screen.dart';
 import 'features/dashboard/screens/staff_dashboard_screen.dart';
 import 'features/dashboard/screens/unauthorized_screen.dart';
+import 'features/projects/services/project_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -53,6 +54,8 @@ class _InsideTeamAppState extends State<InsideTeamApp> {
   }
 
   void _onAuthStateChanged() {
+    if (!_authService.isAuthenticated) ProjectService().clear();
+
     // If user was signed out externally, return to login
     if (!_authService.isAuthenticated &&
         _currentStage != AppStage.splash &&
