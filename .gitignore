@@ -52,3 +52,7 @@ app.*.map.json
 .env.*
 .agents/mcp_config.json
 
+
+# Firebase
+.firebase/
+firebase-debug.log*

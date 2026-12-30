@@ -90,6 +90,7 @@ class _DocumentationControlScreenState
       backgroundColor: Colors.transparent,
       builder: (ctx) => ControlledDrawingSheet(
         drawing: drawing,
+        isAdmin: widget.roleName.toLowerCase().contains('admin'),
         onUpdateDrawing: (updated) {
           setState(() {
             final idx = _drawings.indexWhere((d) => d.id == updated.id);
@@ -428,7 +429,8 @@ class _DocumentationControlScreenState
               return Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  titleRow,
+                  Expanded(child: titleRow),
+                  const SizedBox(width: 12),
                   button,
                 ],
               );

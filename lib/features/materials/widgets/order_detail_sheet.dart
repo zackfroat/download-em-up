@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/colors.dart';
+import '../../../../core/widgets/admin_only_notice.dart';
 import '../models/procurement_order.dart';
 
 /// Interactive modal sheet letting the user inspect and advance an order
@@ -7,11 +8,13 @@ import '../models/procurement_order.dart';
 class OrderDetailSheet extends StatefulWidget {
   final ProcurementOrder order;
   final Function(ProcurementOrder updated) onUpdateOrder;
+  final bool isAdmin;
 
   const OrderDetailSheet({
     super.key,
     required this.order,
     required this.onUpdateOrder,
+    required this.isAdmin,
   });
 
   @override
@@ -157,6 +160,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
           description:
               'PO has been approved by management. Notify procurement to contact supplier and request proposed delivery date.',
           buttonLabel: 'Supplier Contacted & Obtain Proposed Date',
+          adminOnly: true,
           onAction: () {
             final now = DateTime.now();
             _advanceToNextStage(
@@ -486,6 +490,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
     required String description,
     required String buttonLabel,
     required VoidCallback onAction,
+    bool adminOnly = false,
   }) {
     return Container(
       width: double.infinity,
@@ -524,27 +529,30 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
             ),
           ),
           const SizedBox(height: 14),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: onAction,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: color,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+          if (adminOnly && !widget.isAdmin)
+            AdminOnlyNotice(action: buttonLabel)
+          else
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: onAction,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: color,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-              ),
-              child: Text(
-                buttonLabel,
-                style: const TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
+                child: Text(
+                  buttonLabel,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );

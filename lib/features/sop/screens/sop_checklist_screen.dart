@@ -4,6 +4,7 @@ import '../../../core/widgets/app_footer.dart';
 import '../../documentation/models/drawing_verification_job.dart';
 import '../../documentation/widgets/drawing_viewer_sheet.dart';
 import '../../documentation/widgets/stub_flowchart_modal.dart';
+import '../../projects/widgets/job_drawings_section.dart';
 import '../models/sop_checklist.dart';
 import '../widgets/sop_detail_sheet.dart';
 
@@ -40,6 +41,7 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
       backgroundColor: Colors.transparent,
       builder: (ctx) => DrawingViewerSheet(
         job: job,
+        isAdmin: widget.roleName.toLowerCase().contains('admin'),
         onUpdateJob: (updated) {
           setState(() {
             final idx = _stubJobs.indexWhere((j) => j.id == updated.id);
@@ -59,6 +61,7 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
       backgroundColor: Colors.transparent,
       builder: (ctx) => SopDetailSheet(
         checklist: checklist,
+        isAdmin: widget.roleName.toLowerCase().contains('admin'),
         onUpdateChecklist: (updated) {
           setState(() {
             final idx = _checklists.indexWhere((c) => c.id == updated.id);
@@ -184,6 +187,15 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
                   // Stub Setting & Theodolite Protocol
                   _buildStubSettingBanner(),
                   const SizedBox(height: 16),
+                  JobDrawingsSection(
+                    isAdmin: widget.roleName.toLowerCase().contains('admin'),
+                  ),
+                  const SizedBox(height: 20),
+                  const Text(
+                    'Sample stub setting records (demo only, not saved)',
+                    style: TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+                  ),
+                  const SizedBox(height: 10),
                   ListView.separated(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),

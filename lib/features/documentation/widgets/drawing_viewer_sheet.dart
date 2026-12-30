@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/colors.dart';
+import '../../../../core/widgets/admin_only_notice.dart';
 import '../models/drawing_verification_job.dart';
 
 /// Modal sheet to inspect, access, verify, and advance a stub setting job through
@@ -7,11 +8,13 @@ import '../models/drawing_verification_job.dart';
 class DrawingViewerSheet extends StatefulWidget {
   final DrawingVerificationJob job;
   final Function(DrawingVerificationJob updated) onUpdateJob;
+  final bool isAdmin;
 
   const DrawingViewerSheet({
     super.key,
     required this.job,
     required this.onUpdateJob,
+    required this.isAdmin,
   });
 
   @override
@@ -240,6 +243,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
           description:
               'All field verification records, theodolite surveys, and concrete logs are awaiting senior consultant sign-off.',
           buttonLabel: 'Authorize Final Engineering Approval',
+          adminOnly: true,
           onAction: () {
             _advanceJob(
               job.copyWith(
@@ -622,6 +626,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
     required String description,
     required String buttonLabel,
     required VoidCallback onAction,
+    bool adminOnly = false,
   }) {
     return Container(
       width: double.infinity,
@@ -660,27 +665,30 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
             ),
           ),
           const SizedBox(height: 14),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: onAction,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: color,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+          if (adminOnly && !widget.isAdmin)
+            AdminOnlyNotice(action: buttonLabel)
+          else
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: onAction,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: color,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-              ),
-              child: Text(
-                buttonLabel,
-                style: const TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
+                child: Text(
+                  buttonLabel,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );

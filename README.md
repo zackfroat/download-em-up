@@ -5,13 +5,17 @@
 
 ---
 
-## 📥 Download Release
+## 📲 Install the App
 
-Get the latest Android release build directly from GitHub:
+InsideTeam is a Progressive Web App (PWA): open its URL in a browser and install it, with no app store or APK needed.
 
-[![Download APK](https://img.shields.io/badge/Download-InsideTeam%20v0.0.1%20APK-0D9488?style=for-the-badge&logo=android&logoColor=white)](https://github.com/zackfroat/download-em-up/releases/tag/v0.0.1)
+- **Android (Chrome)**: menu → **Add to Home screen** / **Install app**
+- **iPhone / iPad (Safari)**: Share → **Add to Home Screen**
+- **Desktop (Chrome / Edge)**: install icon in the address bar
 
-👉 **[Download InsideTeam v0.0.1 (APK)](https://github.com/zackfroat/download-em-up/releases/tag/v0.0.1)**
+After the first visit the app also opens offline. Signing in and live data still need a connection when Supabase is configured.
+
+The earlier Android build remains available as [v0.0.1 (APK)](https://github.com/zackfroat/download-em-up/releases/tag/v0.0.1).
 
 ---
 
@@ -40,9 +44,10 @@ InsideTeam features 8 core operational modules with role-based permissions (Staf
 
 ## 🔐 Role-Based Access Control (RBAC)
 
-The platform enforces strict role-based gating across all screens:
-- **Staff View**: Read-only operational visibility into records, checklists, work packages, and ledger items without destructive capabilities.
-- **Admin View**: Elevated permissions allowing director-level sign-offs, monthly disbursement authorizations, budget allocation edits, and safety audit status overrides.
+- **Staff**: day-to-day site work, such as completing checklists, issuing NCRs, creating orders and drawings, recording deliveries and shortages, and handling equipment maintenance. Budgets are read-only.
+- **Admin**: everything staff can do, plus SOP and engineering sign-off, safety audit passes, red cards, subcontractor memos, construction authorization, the procurement payment step, budget changes and monthly disbursement sign-off.
+
+Project access is enforced by Supabase Row Level Security. The other module checks run in the app only, so enforce them in Supabase too before those modules hold real data.
 
 ---
 
@@ -52,7 +57,7 @@ The platform enforces strict role-based gating across all screens:
 - **State Management**: Reactive state handling with `StatefulWidget` and `ChangeNotifier` services
 - **Backend / Auth**: [Supabase](https://supabase.com/) integration for authentication and remote storage
 - **UI & Design**: Custom Material 3 theme with cohesive slate/teal/amber color palette, custom responsive layouts, and interactive SVG/CustomPainter flowchart modals
-- **Platforms Supported**: Android (APK), Web (HTML5/CanvasKit), Windows, macOS, Linux
+- **Primary Platform**: Installable web app (PWA, CanvasKit) with offline start via `web/sw.js`
 
 ---
 
@@ -60,7 +65,7 @@ The platform enforces strict role-based gating across all screens:
 
 ### Prerequisites
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) (`^3.13.2` or later)
-- Android SDK / Android Studio (for Android builds)
+- Chrome or Edge
 - Git
 
 ### 1. Clone the repository
@@ -78,19 +83,37 @@ flutter pub get
 ```bash
 # Run on Web Server
 flutter run -d web-server --web-port=3000
-
-# Or run on connected Android Device / Emulator
-flutter run
 ```
 
-### 4. Build Release APK
+### 4. Build the PWA
 ```bash
-flutter build apk --release
+flutter build web --release
 ```
-The compiled APK will be generated at:
+Deploy the contents of `build/web/` to any static host. **HTTPS is required** for installing and offline use.
+
+Firebase Hosting is configured in `firebase.json`. After building:
+```bash
+firebase deploy --only hosting --project <your-project-id>
 ```
-build/app/outputs/flutter-apk/app-release.apk
+
+If the app is served from a sub-path, set it at build time:
+```bash
+flutter build web --release --base-href /download-em-up/
 ```
+
+Without extra options the build runs in mock mode with public test accounts, so do not use it for real data. To build against Supabase:
+
+```bash
+flutter build web --release --dart-define-from-file=config/supabase.json
+```
+
+### Supabase setup
+
+1. Run the files in `supabase/migrations/` in number order in the Supabase SQL Editor.
+2. Add accounts under Authentication > Users. Every new account starts as staff with no projects.
+3. Make the first admin in the SQL Editor: `update public.user_profiles set role = 'admin' where email = 'you@example.com';`
+
+Projects, staff assignments and job drawings are stored in Supabase, and the database enforces who can see them. The other modules still show sample data. `config/supabase.json` holds only the public URL and publishable key; never put a secret or service_role key there.
 
 ---
 

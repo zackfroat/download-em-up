@@ -87,6 +87,7 @@ class _SubcontractorSummaryScreenState extends State<SubcontractorSummaryScreen>
       backgroundColor: Colors.transparent,
       builder: (ctx) => SubcontractorDetailSheet(
         record: record,
+        isAdmin: widget.roleName.toLowerCase().contains('admin'),
         onUpdateRecord: (updated) {
           setState(() {
             final idx = _subcontractors.indexWhere((s) => s.id == updated.id);

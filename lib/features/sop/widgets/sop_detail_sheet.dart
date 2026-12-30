@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/colors.dart';
+import '../../../../core/widgets/admin_only_notice.dart';
+import '../../auth/services/auth_service.dart';
 import '../models/sop_checklist.dart';
 
 /// Interactive modal sheet to review, check off, and verify an SOP Checklist
 class SopDetailSheet extends StatefulWidget {
   final SopChecklist checklist;
   final Function(SopChecklist updated) onUpdateChecklist;
+  final bool isAdmin;
 
   const SopDetailSheet({
     super.key,
     required this.checklist,
     required this.onUpdateChecklist,
+    required this.isAdmin,
   });
 
   @override
@@ -26,7 +30,12 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
     _checklist = widget.checklist;
   }
 
+  /// Staff cannot change a checklist once an engineer has signed it.
+  bool get _isLocked =>
+      !widget.isAdmin && _checklist.status == SopStatus.verifiedAndPassed;
+
   void _updateItemStatus(int index, CheckItemStatus newStatus) {
+    if (_isLocked) return;
     setState(() {
       final updatedItems = List<SopCheckItem>.from(_checklist.items);
       updatedItems[index] = updatedItems[index].copyWith(status: newStatus);
@@ -38,11 +47,8 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
       } else if (updatedItems.every((i) =>
           i.status == CheckItemStatus.pass ||
           i.status == CheckItemStatus.notApplicable)) {
-        if (_checklist.verifyingEngineerName != null) {
-          status = SopStatus.verifiedAndPassed;
-        } else {
-          status = SopStatus.pendingVerification;
-        }
+        // Only _signOffEngineer may verify; any edit needs a fresh signature.
+        status = SopStatus.pendingVerification;
       } else {
         status = SopStatus.inProgress;
       }
@@ -56,9 +62,11 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
   }
 
   void _signOffEngineer() {
+    final signer = AuthService().currentUser;
+    if (!widget.isAdmin || signer == null) return;
     setState(() {
       _checklist = _checklist.copyWith(
-        verifyingEngineerName: 'Ir. Michael Chen (Resident Engineer)',
+        verifyingEngineerName: '${signer.fullName} (${signer.employeeId})',
         status: SopStatus.verifiedAndPassed,
         dateVerified: DateTime.now(),
       );
@@ -318,7 +326,8 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
                     ),
                   ),
                   Text(
-                    'Signed by ${checklist.verifyingEngineerName ?? "Engineer"}',
+                    'Signed by ${checklist.verifyingEngineerName ?? "Engineer"}'
+                    '${_isLocked ? "\nLocked: only Admin accounts can change it." : ""}',
                     style: const TextStyle(
                       fontSize: 12,
                       color: Color(0xFF047857),
@@ -378,22 +387,25 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
           ),
           if (allPassed) ...[
             const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _signOffEngineer,
-                icon: const Icon(Icons.draw_rounded, size: 18),
-                label: const Text('Sign Off & Authorize SOP Approval'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.teal,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+            if (!widget.isAdmin)
+              const AdminOnlyNotice(action: 'Sign Off & Authorize SOP Approval')
+            else
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: _signOffEngineer,
+                  icon: const Icon(Icons.draw_rounded, size: 18),
+                  label: const Text('Sign Off & Authorize SOP Approval'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.teal,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 13),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
                 ),
               ),
-            ),
           ],
         ],
       ),
@@ -479,34 +491,37 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
           const SizedBox(height: 10),
 
           // Action Chips: Pass, Fail, N/A (Wrap for mobile)
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: 8,
-            runSpacing: 6,
-            children: [
-              _buildChoiceButton(
-                label: 'Pass',
-                icon: Icons.check_circle_rounded,
-                isSelected: item.status == CheckItemStatus.pass,
-                activeColor: const Color(0xFF10B981),
-                onTap: () => _updateItemStatus(index, CheckItemStatus.pass),
-              ),
-              _buildChoiceButton(
-                label: 'Fail',
-                icon: Icons.cancel_rounded,
-                isSelected: item.status == CheckItemStatus.fail,
-                activeColor: const Color(0xFFEF4444),
-                onTap: () => _updateItemStatus(index, CheckItemStatus.fail),
-              ),
-              _buildChoiceButton(
-                label: 'N/A',
-                icon: Icons.remove_circle_outline_rounded,
-                isSelected: item.status == CheckItemStatus.notApplicable,
-                activeColor: const Color(0xFF64748B),
-                onTap: () =>
-                    _updateItemStatus(index, CheckItemStatus.notApplicable),
-              ),
-            ],
+          Opacity(
+            opacity: _isLocked ? 0.5 : 1,
+            child: Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                _buildChoiceButton(
+                  label: 'Pass',
+                  icon: Icons.check_circle_rounded,
+                  isSelected: item.status == CheckItemStatus.pass,
+                  activeColor: const Color(0xFF10B981),
+                  onTap: () => _updateItemStatus(index, CheckItemStatus.pass),
+                ),
+                _buildChoiceButton(
+                  label: 'Fail',
+                  icon: Icons.cancel_rounded,
+                  isSelected: item.status == CheckItemStatus.fail,
+                  activeColor: const Color(0xFFEF4444),
+                  onTap: () => _updateItemStatus(index, CheckItemStatus.fail),
+                ),
+                _buildChoiceButton(
+                  label: 'N/A',
+                  icon: Icons.remove_circle_outline_rounded,
+                  isSelected: item.status == CheckItemStatus.notApplicable,
+                  activeColor: const Color(0xFF64748B),
+                  onTap: () =>
+                      _updateItemStatus(index, CheckItemStatus.notApplicable),
+                ),
+              ],
+            ),
           ),
         ],
       ),

@@ -12,6 +12,7 @@ import '../../safety/screens/safety_training_screen.dart';
 import '../../subcontractors/screens/subcontractor_summary_screen.dart';
 import '../../budget/screens/budget_tracking_screen.dart';
 import '../../../core/widgets/app_footer.dart';
+import '../../projects/widgets/current_project_card.dart';
 import 'dashboard_header.dart';
 import 'module_card.dart';
 
@@ -62,6 +63,10 @@ class DashboardBody extends StatelessWidget {
                     children: [
                       // 2. Small summary section with welcome message & construction tagline
                       _buildSummarySection(),
+
+                      const SizedBox(height: 14),
+
+                      CurrentProjectCard(isAdmin: user.role.isAdmin),
 
                       const SizedBox(height: 24),
 

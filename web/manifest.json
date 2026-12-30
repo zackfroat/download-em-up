@@ -1,12 +1,14 @@
 {
-    "name": "insideteam",
-    "short_name": "insideteam",
+    "name": "InsideTeam",
+    "short_name": "InsideTeam",
+    "description": "Construction management and telecommunication infrastructure operations platform.",
     "start_url": ".",
+    "scope": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "orientation": "any",
+    "background_color": "#F8FAFC",
+    "theme_color": "#0D9488",
+    "categories": ["business", "productivity"],
     "prefer_related_applications": false,
     "icons": [
         {

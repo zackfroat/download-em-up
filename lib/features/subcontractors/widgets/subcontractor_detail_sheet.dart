@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/colors.dart';
+import '../../../../core/widgets/admin_only_notice.dart';
 import '../models/subcontractor_record.dart';
 
 /// Modal detail sheet to review a subcontractor across the 3 tracks:
@@ -9,11 +10,13 @@ import '../models/subcontractor_record.dart';
 class SubcontractorDetailSheet extends StatefulWidget {
   final SubcontractorRecord record;
   final Function(SubcontractorRecord updated) onUpdateRecord;
+  final bool isAdmin;
 
   const SubcontractorDetailSheet({
     super.key,
     required this.record,
     required this.onUpdateRecord,
+    required this.isAdmin,
   });
 
   @override
@@ -30,6 +33,7 @@ class _SubcontractorDetailSheetState extends State<SubcontractorDetailSheet> {
   }
 
   void _advanceTimelineMemo() {
+    if (!widget.isAdmin) return;
     setState(() {
       TimelineMemoStatus nextStatus = _record.timelineStatus;
       SubcontractorRating rating = _record.rating;
@@ -59,6 +63,7 @@ class _SubcontractorDetailSheetState extends State<SubcontractorDetailSheet> {
   }
 
   void _issueSafetyRedCard() {
+    if (!widget.isAdmin) return;
     setState(() {
       final newCount = _record.safetyRedCardCount + 1;
       _record = _record.copyWith(
@@ -73,6 +78,7 @@ class _SubcontractorDetailSheetState extends State<SubcontractorDetailSheet> {
   }
 
   void _issueResourceDeficiencyMemo() {
+    if (!widget.isAdmin) return;
     setState(() {
       final newCount = _record.nonComplianceMemoCount + 1;
       _record = _record.copyWith(
@@ -287,19 +293,22 @@ class _SubcontractorDetailSheetState extends State<SubcontractorDetailSheet> {
                         ),
                         _buildInfoRow('Timeline Stage', record.timelineStatus.name.toUpperCase()),
                         const SizedBox(height: 10),
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton.icon(
-                            onPressed: _advanceTimelineMemo,
-                            icon: const Icon(Icons.send_rounded, size: 16),
-                            label: const Text('Escalate Milestone Memo (4M -> 2M -> 1M RED)'),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFF59E0B),
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(vertical: 12),
+                        if (!widget.isAdmin)
+                          const AdminOnlyNotice(action: 'Escalate Milestone Memo')
+                        else
+                          SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton.icon(
+                              onPressed: _advanceTimelineMemo,
+                              icon: const Icon(Icons.send_rounded, size: 16),
+                              label: const Text('Escalate Milestone Memo (4M -> 2M -> 1M RED)'),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFFF59E0B),
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(vertical: 12),
+                              ),
                             ),
                           ),
-                        ),
                       ],
                     ),
                   ),
@@ -323,19 +332,22 @@ class _SubcontractorDetailSheetState extends State<SubcontractorDetailSheet> {
                           '${record.safetyRedCardCount} (Site removals logged)',
                         ),
                         const SizedBox(height: 10),
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton.icon(
-                            onPressed: _issueSafetyRedCard,
-                            icon: const Icon(Icons.assignment_late_rounded, size: 16),
-                            label: const Text('Issue Safety Memo & Red Card'),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFEF4444),
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(vertical: 12),
+                        if (!widget.isAdmin)
+                          const AdminOnlyNotice(action: 'Issue Safety Memo & Red Card')
+                        else
+                          SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton.icon(
+                              onPressed: _issueSafetyRedCard,
+                              icon: const Icon(Icons.assignment_late_rounded, size: 16),
+                              label: const Text('Issue Safety Memo & Red Card'),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFFEF4444),
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(vertical: 12),
+                              ),
                             ),
                           ),
-                        ),
                       ],
                     ),
                   ),
@@ -363,19 +375,22 @@ class _SubcontractorDetailSheetState extends State<SubcontractorDetailSheet> {
                           '${record.nonComplianceMemoCount} Memos on file',
                         ),
                         const SizedBox(height: 10),
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton.icon(
-                            onPressed: _issueResourceDeficiencyMemo,
-                            icon: const Icon(Icons.playlist_add_check_rounded, size: 16),
-                            label: const Text('Log Non-Compliance Memo'),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF0D9488),
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(vertical: 12),
+                        if (!widget.isAdmin)
+                          const AdminOnlyNotice(action: 'Log Non-Compliance Memo')
+                        else
+                          SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton.icon(
+                              onPressed: _issueResourceDeficiencyMemo,
+                              icon: const Icon(Icons.playlist_add_check_rounded, size: 16),
+                              label: const Text('Log Non-Compliance Memo'),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFF0D9488),
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(vertical: 12),
+                              ),
                             ),
                           ),
-                        ),
                       ],
                     ),
                   ),
