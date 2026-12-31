@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/colors.dart';
 
 enum BudgetStatus {
   onTrack,
@@ -21,7 +22,7 @@ extension BudgetStatusDetails on BudgetStatus {
   Color get color {
     switch (this) {
       case BudgetStatus.onTrack:
-        return const Color(0xFF10B981); // Emerald
+        return AppColors.successGreen; // Emerald
       case BudgetStatus.caution:
         return const Color(0xFFF59E0B); // Amber
       case BudgetStatus.exceeded:

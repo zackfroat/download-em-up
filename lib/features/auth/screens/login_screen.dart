@@ -133,32 +133,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   // App Brand Mark & Wordmark
-                  const InsideTeamLogo(size: 68),
-                  const SizedBox(height: 16),
-
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: const [
-                      Text(
-                        'Inside',
-                        style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.5,
-                          color: AppColors.darkText,
-                        ),
-                      ),
-                      Text(
-                        'Team',
-                        style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.5,
-                          color: AppColors.teal,
-                        ),
-                      ),
-                    ],
-                  ),
+                  const InsideTeamLogo(width: 270),
                   const SizedBox(height: 4),
 
                   const Text(
@@ -469,7 +444,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   style: OutlinedButton.styleFrom(
                                     backgroundColor: AppColors.staffBadgeBg,
                                     side: const BorderSide(
-                                      color: Color(0xFFBAE6FD),
+                                      color: AppColors.tealBorder,
                                     ),
                                     padding: const EdgeInsets.symmetric(
                                       vertical: 10,

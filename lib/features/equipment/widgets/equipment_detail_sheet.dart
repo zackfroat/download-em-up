@@ -69,12 +69,12 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF97316).withValues(alpha: 0.12),
+                    color: AppColors.teal.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Icon(
                     Icons.precision_manufacturing_rounded,
-                    color: Color(0xFFF97316),
+                    color: AppColors.teal,
                     size: 22,
                   ),
                 ),
@@ -115,7 +115,7 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
                   icon: const Icon(Icons.account_tree_rounded, size: 16),
                   label: const Text('Flowchart'),
                   style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFFF97316),
+                    foregroundColor: AppColors.teal,
                     textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -406,7 +406,7 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
         children: [
           Row(
             children: [
-              const Icon(Icons.event_available_rounded, size: 18, color: Color(0xFF16A34A)),
+              const Icon(Icons.event_available_rounded, size: 18, color: AppColors.successGreen),
               const SizedBox(width: 8),
               const Expanded(
                 child: Text(
@@ -419,18 +419,18 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF16A34A).withValues(alpha: 0.15),
+                    color: AppColors.successGreen.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.check_circle_rounded, size: 13, color: Color(0xFF16A34A)),
+                      Icon(Icons.check_circle_rounded, size: 13, color: AppColors.successGreen),
                       SizedBox(width: 4),
                       Text(
                         'CALENDAR SYNCED',
                         style: TextStyle(
-                          color: Color(0xFF16A34A),
+                          color: AppColors.successGreen,
                           fontSize: 10.5,
                           fontWeight: FontWeight.w800,
                         ),
@@ -578,21 +578,21 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFEEF2FF),
+        color: AppColors.tealLight,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFC7D2FE)),
+        border: Border.all(color: AppColors.tealBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.assignment_turned_in_rounded, size: 18, color: Color(0xFF4F46E5)),
+              const Icon(Icons.assignment_turned_in_rounded, size: 18, color: AppColors.teal),
               const SizedBox(width: 8),
               const Expanded(
                 child: Text(
                   'Equipment PIC Maintenance Request (Step 10)',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: Color(0xFF312E81)),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: AppColors.tealDark),
                 ),
               ),
               const SizedBox(width: 8),
@@ -600,14 +600,14 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: submitted
-                      ? const Color(0xFF10B981).withValues(alpha: 0.15)
+                      ? AppColors.successGreen.withValues(alpha: 0.15)
                       : const Color(0xFFF59E0B).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   submitted ? 'APPLICATION LOGGED' : 'ACTION REQUIRED',
                   style: TextStyle(
-                    color: submitted ? const Color(0xFF059669) : const Color(0xFFD97706),
+                    color: submitted ? AppColors.successGreen : const Color(0xFFD97706),
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                   ),
@@ -619,17 +619,17 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
           if (submitted) ...[
             Text(
               'Work Scope: ${_item.requestWorkScope ?? "Standard preventative maintenance & inspection"}',
-              style: const TextStyle(fontSize: 12.5, color: Color(0xFF312E81)),
+              style: const TextStyle(fontSize: 12.5, color: AppColors.tealDark),
             ),
             if (_item.requestSubmittedDate != null)
               Text(
                 'Submitted on: ${_formatDate(_item.requestSubmittedDate!)}',
-                style: const TextStyle(fontSize: 11, color: Color(0xFF4338CA)),
+                style: const TextStyle(fontSize: 11, color: AppColors.tealDark),
               ),
           ] else ...[
             const Text(
               'The Equipment PIC must formally submit the maintenance request to dispatch the maintenance team.',
-              style: TextStyle(fontSize: 12, color: Color(0xFF4338CA)),
+              style: TextStyle(fontSize: 12, color: AppColors.tealDark),
             ),
             const SizedBox(height: 10),
             TextField(
@@ -660,14 +660,14 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Maintenance request submitted! Maintenance Team dispatched.'),
-                    backgroundColor: Color(0xFF4F46E5),
+                    backgroundColor: AppColors.teal,
                   ),
                 );
               },
               icon: const Icon(Icons.send_rounded, size: 16),
               label: const Text('Submit Maintenance Request as PIC'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF4F46E5),
+                backgroundColor: AppColors.teal,
                 foregroundColor: Colors.white,
               ),
             ),
@@ -681,21 +681,21 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF7ED),
+        color: AppColors.tealLight,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFFFEDD5)),
+        border: Border.all(color: AppColors.tealBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.engineering_rounded, size: 18, color: Color(0xFFEA580C)),
+              const Icon(Icons.engineering_rounded, size: 18, color: AppColors.teal),
               const SizedBox(width: 8),
               const Expanded(
                 child: Text(
                   'Maintenance Team Execution & Form (Steps 11-13)',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: Color(0xFF7C2D12)),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: AppColors.tealDark),
                 ),
               ),
               const SizedBox(width: 8),
@@ -703,14 +703,14 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: _item.maintenanceFormUploaded
-                      ? const Color(0xFF10B981).withValues(alpha: 0.15)
-                      : const Color(0xFFEA580C).withValues(alpha: 0.15),
+                      ? AppColors.successGreen.withValues(alpha: 0.15)
+                      : AppColors.teal.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   _item.maintenanceFormUploaded ? 'FORM UPLOADED' : 'IN PROGRESS',
                   style: TextStyle(
-                    color: _item.maintenanceFormUploaded ? const Color(0xFF059669) : const Color(0xFFC2410C),
+                    color: _item.maintenanceFormUploaded ? AppColors.successGreen : AppColors.tealDark,
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                   ),
@@ -721,7 +721,7 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
           const SizedBox(height: 10),
           Text(
             'Assigned Team: ${_item.assignedMaintenanceTeam}',
-            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: Color(0xFF7C2D12)),
+            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.tealDark),
           ),
           const SizedBox(height: 6),
           if (_item.maintenanceFormUploaded) ...[
@@ -730,7 +730,7 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: const Color(0xFFFFD8A8)),
+                border: Border.all(color: AppColors.tealBorder),
               ),
               child: Row(
                 children: [
@@ -757,7 +757,7 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
           ] else ...[
             const Text(
               'Maintenance Team carries out servicing. Once completed, upload the signed maintenance form.',
-              style: TextStyle(fontSize: 12, color: Color(0xFF9A3412)),
+              style: TextStyle(fontSize: 12, color: AppColors.tealDark),
             ),
             const SizedBox(height: 10),
             OutlinedButton.icon(
@@ -774,15 +774,15 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Maintenance form uploaded! System notified Equipment PIC for verification.'),
-                    backgroundColor: Color(0xFFEA580C),
+                    backgroundColor: AppColors.teal,
                   ),
                 );
               },
               icon: const Icon(Icons.upload_file_rounded, size: 16),
               label: const Text('Upload Completed Maintenance Form into System'),
               style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFFEA580C),
-                side: const BorderSide(color: Color(0xFFEA580C)),
+                foregroundColor: AppColors.teal,
+                side: const BorderSide(color: AppColors.teal),
               ),
             ),
           ],
@@ -912,7 +912,7 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
                 icon: const Icon(Icons.check_circle_rounded, size: 18),
                 label: const Text('YES - Satisfactory'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF10B981),
+                  backgroundColor: AppColors.successGreen,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                 ),
@@ -970,7 +970,7 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
         content: Text(
           'Verified by PIC! Maintenance records and Next Calendar Cycle (${_formatDate(nextDate)}) updated.',
         ),
-        backgroundColor: const Color(0xFF10B981),
+        backgroundColor: AppColors.successGreen,
       ),
     );
   }
@@ -1045,33 +1045,33 @@ class _EquipmentDetailSheetState extends State<EquipmentDetailSheet> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFECFDF5),
+        color: const Color(0xFFF0FDF4),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFA7F3D0)),
+        border: Border.all(color: const Color(0xFFBBF7D0)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Row(
             children: [
-              Icon(Icons.task_alt_rounded, size: 20, color: Color(0xFF059669)),
+              Icon(Icons.task_alt_rounded, size: 20, color: AppColors.successGreen),
               SizedBox(width: 8),
               Text(
                 'Maintenance Records & Calendar Updated (Steps 15-16)',
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: Color(0xFF065F46)),
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: Color(0xFF166534)),
               ),
             ],
           ),
           const SizedBox(height: 8),
           Text(
             '✓ Verified and signed off by PIC on ${_formatDate(_item.picVerificationDate ?? DateTime.now())}',
-            style: const TextStyle(fontSize: 12, color: Color(0xFF047857)),
+            style: const TextStyle(fontSize: 12, color: Color(0xFF15803D)),
           ),
           if (_item.nextMaintenanceCycleDate != null) ...[
             const SizedBox(height: 4),
             Text(
               '✓ Next Scheduled Maintenance Cycle: ${_formatDate(_item.nextMaintenanceCycleDate!)} (Calendar Synced)',
-              style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Color(0xFF065F46)),
+              style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Color(0xFF166534)),
             ),
           ],
         ],

@@ -128,7 +128,7 @@ class WorkflowPipelineWidget extends StatelessWidget {
                   _buildMetricCard(
                     title: 'Scheduled',
                     count: '$scheduled',
-                    color: const Color(0xFF0D9488),
+                    color: AppColors.teal,
                     icon: Icons.calendar_month_rounded,
                   ),
                   _buildMetricCard(
@@ -140,7 +140,7 @@ class WorkflowPipelineWidget extends StatelessWidget {
                   _buildMetricCard(
                     title: 'Completed (POD)',
                     count: '$completed',
-                    color: const Color(0xFF10B981),
+                    color: AppColors.successGreen,
                     icon: Icons.verified_rounded,
                   ),
                 ],

@@ -15,6 +15,8 @@ import '../../../core/widgets/app_footer.dart';
 import '../../projects/widgets/current_project_card.dart';
 import 'dashboard_header.dart';
 import 'module_card.dart';
+import '../../../core/widgets/brand_banner.dart';
+import '../../../core/widgets/inside_team_logo.dart';
 
 /// Reusable layout for both Staff and Admin dashboards conforming strictly
 /// to the Original Enterprise design.
@@ -93,72 +95,11 @@ class DashboardBody extends StatelessWidget {
     );
   }
 
-  Widget _buildSummarySection() {
-    final isAdmin = user.role.isAdmin;
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderLight, width: 1.0),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x05000000),
-            blurRadius: 8,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: isAdmin
-                  ? AppColors.warmAmber.withValues(alpha: 0.15)
-                  : AppColors.teal.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              isAdmin
-                  ? Icons.corporate_fare_rounded
-                  : Icons.engineering_rounded,
-              color: isAdmin ? const Color(0xFFD97706) : AppColors.teal,
-              size: 24,
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  summaryGreeting,
-                  style: const TextStyle(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.darkText,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  summaryTagline,
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    color: AppColors.textMuted,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget _buildSummarySection() => BrandBanner(
+        leading: const InsideTeamMark(size: 48),
+        title: summaryGreeting,
+        text: summaryTagline,
+      );
 
   Widget _buildSectionHeading() {
     return Column(
@@ -197,10 +138,10 @@ class DashboardBody extends StatelessWidget {
 
         if (constraints.maxWidth > 920) {
           crossAxisCount = 4;
-          childAspectRatio = 1.05;
+          childAspectRatio = 1.45;
         } else if (constraints.maxWidth > 600) {
           crossAxisCount = 3;
-          childAspectRatio = 1.02;
+          childAspectRatio = 1.3;
         } else {
           crossAxisCount = 2;
           childAspectRatio = constraints.maxWidth < 360

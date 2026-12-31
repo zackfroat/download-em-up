@@ -35,12 +35,12 @@ class WorkflowDiagramDialog extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.emeraldAccent.withValues(alpha: 0.12),
+                      color: AppColors.teal.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
                       Icons.account_tree_rounded,
-                      color: AppColors.emeraldAccent,
+                      color: AppColors.teal,
                       size: 22,
                     ),
                   ),
@@ -243,7 +243,7 @@ class WorkflowDiagramDialog extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 7),
       decoration: BoxDecoration(
-        color: isEnd ? const Color(0xFF10B981) : const Color(0xFF0F766E),
+        color: isEnd ? AppColors.successGreen : AppColors.teal,
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [
           BoxShadow(
@@ -373,7 +373,7 @@ class WorkflowDiagramDialog extends StatelessWidget {
                   color: isYesActive ? const Color(0xFFDCFCE7) : Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
-                    color: isYesActive ? const Color(0xFF16A34A) : AppColors.borderLight,
+                    color: isYesActive ? AppColors.successGreen : AppColors.borderLight,
                     width: isYesActive ? 1.8 : 1.0,
                   ),
                 ),
@@ -384,7 +384,7 @@ class WorkflowDiagramDialog extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF16A34A),
+                        color: AppColors.successGreen,
                       ),
                     ),
                     const SizedBox(height: 4),

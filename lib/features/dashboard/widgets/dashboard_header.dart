@@ -60,7 +60,7 @@ class DashboardHeader extends StatelessWidget {
             const SizedBox(height: 16),
             _buildNotificationItem(
               icon: Icons.security_rounded,
-              color: AppColors.skyBlue,
+              color: AppColors.teal,
               title: 'Morning Safety Briefing Logged',
               time: 'Today • 08:00 AM',
               subtitle: 'Toolbox talk completed for Zone B steel fixers.',
@@ -172,7 +172,7 @@ class DashboardHeader extends StatelessWidget {
                   radius: 26,
                   backgroundColor: user.role.isAdmin
                       ? AppColors.warmAmber.withValues(alpha: 0.2)
-                      : AppColors.skyBlue.withValues(alpha: 0.2),
+                      : AppColors.teal.withValues(alpha: 0.2),
                   child: Text(
                     user.initials,
                     style: TextStyle(
@@ -180,7 +180,7 @@ class DashboardHeader extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                       color: user.role.isAdmin
                           ? const Color(0xFFB45309)
-                          : const Color(0xFF0284C7),
+                          : AppColors.teal,
                     ),
                   ),
                 ),
@@ -345,7 +345,7 @@ class DashboardHeader extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                           color: isAdmin
                               ? const Color(0xFFB45309)
-                              : const Color(0xFF0F766E),
+                              : AppColors.teal,
                         ),
                       ),
                     ),
@@ -357,7 +357,7 @@ class DashboardHeader extends StatelessWidget {
                       width: 12,
                       height: 12,
                       decoration: BoxDecoration(
-                        color: AppColors.emeraldAccent,
+                        color: AppColors.successGreen,
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.white, width: 2),
                       ),
@@ -432,7 +432,7 @@ class DashboardHeader extends StatelessWidget {
                       width: 8,
                       height: 8,
                       decoration: const BoxDecoration(
-                        color: AppColors.softCoral,
+                        color: AppColors.errorRed,
                         shape: BoxShape.circle,
                       ),
                     ),

@@ -6,6 +6,7 @@ import '../services/project_service.dart';
 import '../widgets/project_form_dialog.dart';
 import '../widgets/project_status_badge.dart';
 import '../widgets/project_team_sheet.dart';
+import '../../../core/widgets/module_app_bar.dart';
 
 /// Lists the user's projects. Everyone can switch project; admins can also
 /// create and edit projects and assign staff.
@@ -36,9 +37,9 @@ class ProjectsScreen extends StatelessWidget {
     final service = ProjectService();
     return Scaffold(
       backgroundColor: AppColors.offWhite,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        title: const Text('Projects'),
+      appBar: ModuleAppBar(
+        title: 'Projects',
+        subtitle: 'Pick your project',
         actions: [
           if (isAdmin)
             Padding(

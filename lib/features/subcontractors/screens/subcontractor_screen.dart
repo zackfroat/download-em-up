@@ -9,6 +9,7 @@ import '../widgets/contract_form.dart';
 import '../widgets/sub_widgets.dart';
 import '../widgets/subcontractor_flowchart_modal.dart';
 import 'subcontractor_detail_screen.dart';
+import '../../../core/widgets/module_app_bar.dart';
 
 /// Central performance dashboard for the current project's subcontractors.
 /// Opened from both the Safety and the Subcontractor modules.
@@ -124,19 +125,20 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
     final settings = _settings;
     return Scaffold(
       backgroundColor: AppColors.offWhite,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        title: Text(widget.initialTab == SubcontractorTab.safety ? 'Subcontractor Safety' : 'Subcontractors'),
+      appBar: ModuleAppBar(
+        title: widget.initialTab == SubcontractorTab.safety ? 'Subcontractor Safety' : 'Subcontractors',
+        code: widget.initialTab == SubcontractorTab.safety ? 'MOD-01' : 'MOD-05',
+        subtitle: 'Compliance and SPI',
         actions: [
           IconButton(
             tooltip: 'View flowchart',
-            icon: const Icon(Icons.account_tree_outlined),
+            icon: const Icon(Icons.account_tree_outlined, color: AppColors.teal),
             onPressed: () => showDialog(context: context, builder: (_) => const SubcontractorFlowchartModal()),
           ),
           if (widget.isAdmin && settings != null)
             IconButton(
               tooltip: 'SPI scoring',
-              icon: const Icon(Icons.tune_rounded),
+              icon: const Icon(Icons.tune_rounded, color: AppColors.teal),
               onPressed: () async {
                 if (await showSpiSettingsForm(context, settings)) await _load();
               },

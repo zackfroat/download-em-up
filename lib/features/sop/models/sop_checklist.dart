@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/colors.dart';
 
 enum SopStatus {
   inProgress,
@@ -28,7 +29,7 @@ extension SopStatusDetails on SopStatus {
       case SopStatus.pendingVerification:
         return const Color(0xFFF59E0B); // Amber
       case SopStatus.verifiedAndPassed:
-        return const Color(0xFF10B981); // Emerald
+        return AppColors.successGreen; // Emerald
       case SopStatus.remedialActionRequired:
         return const Color(0xFFEF4444); // Red
     }

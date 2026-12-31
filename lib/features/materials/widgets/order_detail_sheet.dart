@@ -155,7 +155,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
       case ProcurementWorkflowStage.poApproved:
         return _buildActionContainer(
           icon: Icons.payments_rounded,
-          color: const Color(0xFF6366F1),
+          color: AppColors.teal,
           title: 'Finance Proceeding with Payment',
           description:
               'PO has been approved by management. Notify procurement to contact supplier and request proposed delivery date.',
@@ -175,7 +175,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
       case ProcurementWorkflowStage.supplierContacted:
         return _buildActionContainer(
           icon: Icons.phone_in_talk_rounded,
-          color: const Color(0xFF0284C7),
+          color: AppColors.teal,
           title: 'Supplier Proposed Delivery Date Received',
           description:
               'Proposed Date: ${order.proposedDeliveryDate != null ? _formatDate(order.proposedDeliveryDate!) : "Pending"}.\nDiscuss proposed date with Site Project Team.',
@@ -245,7 +245,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
                         size: 18),
                     label: const Text('YES - Confirm Date'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF10B981),
+                      backgroundColor: AppColors.successGreen,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 16),
                       shape: RoundedRectangleBorder(
@@ -292,7 +292,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
       case ProcurementWorkflowStage.deliveryScheduled:
         return _buildActionContainer(
           icon: Icons.local_shipping_rounded,
-          color: const Color(0xFF0D9488),
+          color: AppColors.teal,
           title: 'Delivery Scheduled & Reminders Active',
           description:
               'Delivery scheduled for ${_formatDate(order.confirmedDeliveryDate ?? DateTime.now())}.\nCalendar notifications sent to project team and site PIC.',
@@ -311,9 +311,9 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
         return Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            color: const Color(0xFFF5F3FF),
+            color: AppColors.tealLight,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFDDD6FE), width: 1.2),
+            border: Border.all(color: AppColors.tealBorder, width: 1.2),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -321,14 +321,14 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
               const Row(
                 children: [
                   Icon(Icons.inventory_rounded,
-                      color: Color(0xFF7C3AED), size: 22),
+                      color: AppColors.teal, size: 22),
                   SizedBox(width: 10),
                   Text(
                     'Site Stock Take & Inspection',
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF5B21B6),
+                      color: AppColors.tealDark,
                     ),
                   ),
                 ],
@@ -336,7 +336,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
               const SizedBox(height: 6),
               const Text(
                 'Site team conducts physical count and verifies actual count against PO & Delivery Order (DO).',
-                style: TextStyle(fontSize: 13, color: Color(0xFF4C1D95)),
+                style: TextStyle(fontSize: 13, color: AppColors.tealDark),
               ),
               const SizedBox(height: 16),
               LayoutBuilder(
@@ -363,7 +363,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
                     icon: const Icon(Icons.done_all_rounded, size: 18),
                     label: const Text('Quantity 100% Complete'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF059669),
+                      backgroundColor: AppColors.successGreen,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 16),
                       shape: RoundedRectangleBorder(
@@ -436,7 +436,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
       case ProcurementWorkflowStage.doVerification:
         return _buildActionContainer(
           icon: Icons.verified_user_rounded,
-          color: const Color(0xFF059669),
+          color: AppColors.successGreen,
           title: 'Site PIC Confirms Material Receipt',
           description:
               'Actual quantities verified against PO. Now receive, inspect, and stamp physical Delivery Order (DO).',
@@ -448,14 +448,14 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
         return Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            color: const Color(0xFFECFDF5),
+            color: const Color(0xFFF0FDF4),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFA7F3D0), width: 1.2),
+            border: Border.all(color: const Color(0xFFBBF7D0), width: 1.2),
           ),
           child: const Row(
             children: [
               Icon(Icons.check_circle_rounded,
-                  color: Color(0xFF10B981), size: 28),
+                  color: AppColors.successGreen, size: 28),
               SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -466,13 +466,13 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
                       style: TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF065F46),
+                        color: Color(0xFF166534),
                       ),
                     ),
                     SizedBox(height: 2),
                     Text(
                       'All steps in the procurement monitoring workflow have been completed and verified.',
-                      style: TextStyle(fontSize: 12, color: Color(0xFF047857)),
+                      style: TextStyle(fontSize: 12, color: Color(0xFF15803D)),
                     ),
                   ],
                 ),
@@ -741,7 +741,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
                             fontSize: 11.5,
                             fontWeight: FontWeight.w700,
                             color: item.isComplete
-                                ? const Color(0xFF16A34A)
+                                ? AppColors.successGreen
                                 : const Color(0xFFDC2626),
                           ),
                         ),
@@ -1045,7 +1045,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
               _showFeedback('Workflow Finished! Order marked completed.');
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF10B981),
+              backgroundColor: AppColors.successGreen,
             ),
             child: const Text('Complete & Upload POD'),
           ),

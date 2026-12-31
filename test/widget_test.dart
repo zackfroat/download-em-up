@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:insideteam/core/widgets/inside_team_logo.dart';
 import 'package:insideteam/core/constants/strings.dart';
 import 'package:insideteam/features/auth/services/auth_service.dart';
 import 'package:insideteam/features/dashboard/models/dashboard_module.dart';
@@ -27,8 +28,7 @@ void main() {
     // Verify splash screen elements
     expect(find.text(AppStrings.appTagline), findsOneWidget);
     expect(find.text('ENTERPRISE CONSTRUCTION MANAGEMENT'), findsOneWidget);
-    expect(find.text('Inside'), findsOneWidget);
-    expect(find.text('Team'), findsOneWidget);
+    expect(find.byType(InsideTeamLogo), findsOneWidget);
   });
 
   testWidgets('InsideTeam transitions from splash to login screen', (WidgetTester tester) async {

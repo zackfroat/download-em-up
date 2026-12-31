@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../constants/colors.dart';
 import '../constants/strings.dart';
+import 'inside_team_logo.dart';
 
 /// Standard sticky bottom footer displaying InsideTeam branding and role information.
 /// Locks at the bottom of the screen across all application pages.
@@ -31,17 +32,20 @@ class AppFooter extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              AppStrings.companyFooter,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w500,
-                color: AppColors.textSubtle,
-                letterSpacing: 0.2,
-              ),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                InsideTeamMark(size: 16),
+                SizedBox(width: 7),
+                Flexible(
+                  child: Text(
+                    AppStrings.companyFooter,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500, color: AppColors.textMuted),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 2),
             Text(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../constants/colors.dart';
 
 /// Available design theme for the InsideTeam dashboard (Original Enterprise)
 enum DashboardThemeMode {
@@ -10,7 +11,7 @@ extension DashboardThemeDetails on DashboardThemeMode {
   String get description =>
       'Clean minimalist cards, subtle soft shadows, and corporate typography.';
   IconData get icon => Icons.business_center_rounded;
-  Color get previewColor => const Color(0xFF0F766E);
+  Color get previewColor => AppColors.teal;
 }
 
 /// Global observable Theme Controller pinned to Original Enterprise

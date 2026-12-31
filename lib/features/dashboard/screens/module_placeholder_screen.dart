@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/colors.dart';
 import '../../../core/widgets/app_footer.dart';
 import '../models/dashboard_module.dart';
+import '../../../core/widgets/module_app_bar.dart';
 
 // IMPORTANT: When building new module screens, follow the mobile-first
 // responsive guidelines in lib/core/guidelines/mobile_guidelines.dart.
@@ -22,19 +23,10 @@ class ModulePlaceholderScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.offWhite,
-      appBar: AppBar(
-        title: Text(
-          module.title,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: AppColors.darkText,
-          ),
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
-          onPressed: () => Navigator.pop(context),
-        ),
+      appBar: ModuleAppBar(
+        title: module.title,
+        code: module.shortCode,
+        subtitle: 'Coming soon',
       ),
       body: SafeArea(
         child: Center(

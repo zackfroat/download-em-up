@@ -160,7 +160,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
       case StubWorkflowStage.drawingRetrieved:
         return _buildActionBox(
           icon: Icons.cloud_download_rounded,
-          color: const Color(0xFF0284C7),
+          color: AppColors.teal,
           title: 'Approved Drawing Retrieved in System',
           description:
               'Approved AFC drawing is active. Download drawing file for offline reference at site, then identify correct stub setting number.',
@@ -189,7 +189,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
       case StubWorkflowStage.proceedConcreting:
         return _buildActionBox(
           icon: Icons.foundation_rounded,
-          color: const Color(0xFF0D9488),
+          color: AppColors.teal,
           title: 'Setting Verified: Proceed with Stub Setting Concreting',
           description:
               'Superior verification passed! Site crew is cleared to pour concrete around stub template.',
@@ -200,7 +200,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
       case StubWorkflowStage.finalInspection:
         return _buildActionBox(
           icon: Icons.checklist_rtl_rounded,
-          color: const Color(0xFF8B5CF6),
+          color: AppColors.teal,
           title: 'Concreting Poured: Conduct Final Inspection',
           description:
               'Check plumbness, diagonal tolerances, and stub setting coordinates post-concreting.',
@@ -238,7 +238,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
       case StubWorkflowStage.submittedForApproval:
         return _buildActionBox(
           icon: Icons.approval_rounded,
-          color: const Color(0xFF059669),
+          color: AppColors.successGreen,
           title: 'Submitted for Final Verification & Approval',
           description:
               'All field verification records, theodolite surveys, and concrete logs are awaiting senior consultant sign-off.',
@@ -259,14 +259,14 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
         return Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            color: const Color(0xFFECFDF5),
+            color: const Color(0xFFF0FDF4),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFA7F3D0), width: 1.2),
+            border: Border.all(color: const Color(0xFFBBF7D0), width: 1.2),
           ),
           child: Row(
             children: [
               const Icon(Icons.verified_rounded,
-                  color: Color(0xFF10B981), size: 28),
+                  color: AppColors.successGreen, size: 28),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -277,7 +277,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
                       style: TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF065F46),
+                        color: Color(0xFF166534),
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -285,7 +285,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
                       'Signed off by ${job.superiorVerifierName ?? "Resident Engineer"} on ${_formatDateTime(job.completedAt ?? DateTime.now())}.',
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF047857),
+                        color: Color(0xFF15803D),
                       ),
                     ),
                   ],
@@ -384,9 +384,9 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const Color(0xFFEEF2FF),
+        color: AppColors.tealLight,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFC7D2FE), width: 1.2),
+        border: Border.all(color: AppColors.tealBorder, width: 1.2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -394,14 +394,14 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
           const Row(
             children: [
               Icon(Icons.precision_manufacturing_rounded,
-                  color: Color(0xFF4F46E5), size: 20),
+                  color: AppColors.teal, size: 20),
               SizedBox(width: 8),
               Text(
                 'Step 2: Enter Stub Setting Number into Theodolite Machine',
                 style: TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF3730A3),
+                  color: AppColors.tealDark,
                 ),
               ),
             ],
@@ -412,7 +412,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF1E1B4B),
+              color: AppColors.tealDark,
             ),
           ),
           const SizedBox(height: 12),
@@ -439,7 +439,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
                     'Entered into Theodolite. Submitted for Superior Verification!');
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF4F46E5),
+                backgroundColor: AppColors.teal,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
@@ -512,7 +512,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
                   icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
                   label: const Text('YES - Verified'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF10B981),
+                    backgroundColor: AppColors.successGreen,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 13),
                   ),
@@ -739,7 +739,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
                           : Icons.cloud_outlined,
                       size: 14,
                       color: job.isDownloadedOffline
-                          ? const Color(0xFF16A34A)
+                          ? AppColors.successGreen
                           : AppColors.textMuted,
                     ),
                     const SizedBox(width: 4),
@@ -749,7 +749,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: job.isDownloadedOffline
-                            ? const Color(0xFF16A34A)
+                            ? AppColors.successGreen
                             : AppColors.textMuted,
                       ),
                     ),

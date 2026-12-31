@@ -100,49 +100,7 @@ class _SplashScreenState extends State<SplashScreen>
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        // Prominent Brand Logo
-                        Container(
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.teal.withValues(alpha: 0.12),
-                                blurRadius: 30,
-                                offset: const Offset(0, 10),
-                              ),
-                            ],
-                          ),
-                          child: const InsideTeamLogo(size: 96),
-                        ),
-
-                        const SizedBox(height: 28),
-
-                        // Application Name
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: const [
-                            Text(
-                              'Inside',
-                              style: TextStyle(
-                                fontSize: 32,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: -0.6,
-                                color: AppColors.darkText,
-                              ),
-                            ),
-                            Text(
-                              'Team',
-                              style: TextStyle(
-                                fontSize: 32,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: -0.6,
-                                color: AppColors.teal,
-                              ),
-                            ),
-                          ],
-                        ),
+                        const InsideTeamLogo(width: 320),
 
                         const SizedBox(height: 6),
 
@@ -153,7 +111,7 @@ class _SplashScreenState extends State<SplashScreen>
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 2.0,
-                            color: AppColors.skyBlue.withValues(alpha: 0.9),
+                            color: AppColors.teal.withValues(alpha: 0.9),
                           ),
                         ),
 
@@ -246,7 +204,7 @@ class _BlueprintPatternPainter extends CustomPainter {
 
     // Draw decorative isometric crosshairs
     final crosshairPaint = Paint()
-      ..color = AppColors.skyBlue.withValues(alpha: 0.20)
+      ..color = AppColors.teal.withValues(alpha: 0.20)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
 
