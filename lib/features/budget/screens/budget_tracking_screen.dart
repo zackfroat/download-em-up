@@ -3,6 +3,7 @@ import '../../../core/constants/colors.dart';
 import '../../../core/widgets/app_footer.dart';
 import '../models/budget_model.dart';
 import '../widgets/budget_detail_sheet.dart';
+import '../../../core/widgets/module_app_bar.dart';
 
 /// Full screen interface for MOD-04: Budget Tracking Dashboard & Monthly Cost Review
 /// aggregating project-wide expenditures across Materials (MOD-06), Subcontractors (MOD-05), and Equipment (MOD-07).
@@ -101,7 +102,7 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
               ? 'Monthly disbursement signed off by Project Director.'
               : 'Disbursement approval revoked.',
         ),
-        backgroundColor: const Color(0xFF10B981),
+        backgroundColor: AppColors.successGreen,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -113,51 +114,10 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.offWhite,
-      appBar: AppBar(
-        titleSpacing: 0,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
-          child: Divider(height: 1, color: AppColors.borderLight),
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.darkText),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF59E0B).withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: const Text(
-                'MOD-04',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFFF59E0B),
-                  letterSpacing: 0.5,
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            const Flexible(
-              child: Text(
-                'Budget Tracking & Cost Review',
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.darkText,
-                ),
-              ),
-            ),
-          ],
-        ),
+      appBar: ModuleAppBar(
+        title: 'Budget Tracking',
+        code: 'MOD-04',
+        subtitle: 'Budgets and monthly cost review',
       ),
       body: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
@@ -290,7 +250,7 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFF59E0B) : Colors.transparent,
+          color: isSelected ? AppColors.teal : Colors.transparent,
           borderRadius: BorderRadius.circular(9),
         ),
         child: Row(
@@ -423,7 +383,7 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
             _buildMetricTile(
               title: 'Total Project Budget',
               count: 'RM 24.5M',
-              color: const Color(0xFF0284C7),
+              color: AppColors.teal,
               icon: Icons.account_balance_rounded,
             ),
             _buildMetricTile(
@@ -435,13 +395,13 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
             _buildMetricTile(
               title: 'Actual Spent',
               count: 'RM 12.9M',
-              color: const Color(0xFF10B981),
+              color: AppColors.successGreen,
               icon: Icons.payments_rounded,
             ),
             _buildMetricTile(
               title: 'Remaining Contingency',
               count: 'RM 6.0M',
-              color: const Color(0xFF6366F1),
+              color: AppColors.teal,
               icon: Icons.savings_rounded,
             ),
           ],
@@ -616,11 +576,11 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: p.status.color,
+                            color: AppColors.teal,
                           ),
                         ),
                         const SizedBox(width: 4),
-                        Icon(Icons.arrow_forward_rounded, size: 14, color: p.status.color),
+                        Icon(Icons.arrow_forward_rounded, size: 14, color: AppColors.teal),
                       ],
                     ),
                   ],
@@ -672,7 +632,7 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     color: rev.isApprovedByDirector
-                        ? const Color(0xFF16A34A)
+                        ? AppColors.successGreen
                         : const Color(0xFFD97706),
                   ),
                 ),
@@ -704,7 +664,7 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
                       style: const TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF10B981),
+                        color: AppColors.successGreen,
                       ),
                     ),
                   ],

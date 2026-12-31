@@ -12,13 +12,17 @@ class AppTheme {
       primaryColor: AppColors.teal,
       colorScheme: const ColorScheme.light(
         primary: AppColors.teal,
-        secondary: AppColors.skyBlue,
+        secondary: AppColors.darkText,
         tertiary: AppColors.warmAmber,
         surface: AppColors.surfaceWhite,
         error: AppColors.errorRed,
         onPrimary: Colors.white,
         onSecondary: Colors.white,
         onSurface: AppColors.darkText,
+        outline: Color(0xFFCBD5E1),
+        outlineVariant: AppColors.borderLight,
+        secondaryContainer: Color(0xFFCCFBF1),
+        onSecondaryContainer: AppColors.tealDark,
       ),
       fontFamily: 'Segoe UI',
       appBarTheme: const AppBarTheme(
@@ -65,7 +69,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.skyBlue, width: 2),
+          borderSide: const BorderSide(color: AppColors.teal, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
@@ -92,6 +96,31 @@ class AppTheme {
             letterSpacing: 0.3,
           ),
         ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.teal,
+          side: const BorderSide(color: Color(0xFFCBD5E1)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        ),
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: AppColors.teal,
+        foregroundColor: Colors.white,
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: Colors.white,
+        selectedColor: AppColors.teal,
+        checkmarkColor: Colors.white,
+        labelStyle: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
+          color: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? Colors.white : AppColors.darkText,
+          ),
+        ),
+        side: const BorderSide(color: AppColors.borderLight),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(

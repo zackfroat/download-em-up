@@ -7,6 +7,7 @@ import '../../documentation/widgets/stub_flowchart_modal.dart';
 import '../../projects/widgets/job_drawings_section.dart';
 import '../models/sop_checklist.dart';
 import '../widgets/sop_detail_sheet.dart';
+import '../../../core/widgets/module_app_bar.dart';
 
 /// Screen for Module 02: SOP Verification Checklist
 /// Features general quality checklists AND the specialized Stub Setting & Theodolite Concreting SOP Protocol.
@@ -85,59 +86,17 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.offWhite,
-      appBar: AppBar(
-        titleSpacing: 0,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
-          child: Divider(height: 1, color: AppColors.borderLight),
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.darkText),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: AppColors.teal.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: const Text(
-                'MOD-02',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.teal,
-                  letterSpacing: 0.5,
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            const Expanded(
-              child: Text(
-                'SOP Verification Checklist',
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 16.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.darkText,
-                ),
-              ),
-            ),
-          ],
-        ),
+      appBar: ModuleAppBar(
+        title: 'SOP Verification Checklist',
+        code: 'MOD-02',
+        subtitle: 'Site checks and job drawings',
         actions: [
           IconButton(
             tooltip: 'View Stub Setting Flowchart',
             icon: const Icon(Icons.account_tree_outlined,
-                color: AppColors.darkText),
+                color: AppColors.teal),
             onPressed: _openStubFlowchart,
           ),
-          const SizedBox(width: 8),
         ],
       ),
       body: SingleChildScrollView(

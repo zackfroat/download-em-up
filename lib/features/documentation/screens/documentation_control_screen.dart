@@ -4,6 +4,7 @@ import '../../../core/widgets/app_footer.dart';
 import '../models/controlled_drawing.dart';
 import '../widgets/controlled_drawing_sheet.dart';
 import '../widgets/doc_control_flowchart_modal.dart';
+import '../../../core/widgets/module_app_bar.dart';
 
 /// Main screen for Module 03: Centralized Documentation Control System
 /// implementing the official Drawing Intake, Superseding, Offline Caching & AFC workflow.
@@ -209,56 +210,15 @@ class _DocumentationControlScreenState
 
     return Scaffold(
       backgroundColor: AppColors.offWhite,
-      appBar: AppBar(
-        titleSpacing: 0,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
-          child: Divider(height: 1, color: AppColors.borderLight),
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.darkText),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: AppColors.indigoAccent.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: const Text(
-                'MOD-03',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.indigoAccent,
-                  letterSpacing: 0.5,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            const Expanded(
-              child: Text(
-                'Document Control',
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.darkText,
-                ),
-              ),
-            ),
-          ],
-        ),
+      appBar: ModuleAppBar(
+        title: 'Document Control',
+        code: 'MOD-03',
+        subtitle: 'Drawings, revisions and approvals',
         actions: [
           IconButton(
             tooltip: 'View Document Control Flowchart',
             icon: const Icon(Icons.account_tree_outlined,
-                color: AppColors.darkText),
+                color: AppColors.teal),
             onPressed: () => _openFlowchartDialog(),
           ),
           Builder(
@@ -266,7 +226,7 @@ class _DocumentationControlScreenState
               final isMobile = MediaQuery.of(context).size.width < 500;
               if (isMobile) {
                 return IconButton(
-                  icon: const Icon(Icons.add_circle_rounded, color: AppColors.indigoAccent),
+                  icon: const Icon(Icons.add_circle_rounded, color: AppColors.teal),
                   tooltip: 'Intake Drawing',
                   onPressed: _promptUploadNewDrawing,
                 );
@@ -278,7 +238,7 @@ class _DocumentationControlScreenState
                   icon: const Icon(Icons.add_rounded, size: 18),
                   label: const Text('Intake Drawing'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.indigoAccent,
+                    backgroundColor: AppColors.teal,
                     foregroundColor: Colors.white,
                     padding:
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 0),
@@ -380,7 +340,7 @@ class _DocumentationControlScreenState
                 children: const [
                   Icon(
                     Icons.snippet_folder_rounded,
-                    color: AppColors.indigoAccent,
+                    color: AppColors.teal,
                     size: 22,
                   ),
                   SizedBox(width: 10),
@@ -404,9 +364,9 @@ class _DocumentationControlScreenState
                 icon: const Icon(Icons.account_tree_rounded, size: 16),
                 label: const Text('View Flowchart'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.indigoAccent,
+                  foregroundColor: AppColors.teal,
                   side: const BorderSide(
-                      color: AppColors.indigoAccent, width: 1.2),
+                      color: AppColors.teal, width: 1.2),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   shape: RoundedRectangleBorder(
@@ -456,7 +416,7 @@ class _DocumentationControlScreenState
                   _buildMetricTile(
                     title: 'Drawings in DMS',
                     count: '$total',
-                    color: const Color(0xFF6366F1),
+                    color: AppColors.teal,
                     icon: Icons.folder_shared_rounded,
                   ),
                   _buildMetricTile(
@@ -468,13 +428,13 @@ class _DocumentationControlScreenState
                   _buildMetricTile(
                     title: 'Site Offline Cache',
                     count: '$offlineReady',
-                    color: const Color(0xFF8B5CF6),
+                    color: AppColors.teal,
                     icon: Icons.offline_pin_rounded,
                   ),
                   _buildMetricTile(
                     title: 'Active for Construction',
                     count: '$afcActive',
-                    color: const Color(0xFF10B981),
+                    color: AppColors.successGreen,
                     icon: Icons.verified_rounded,
                   ),
                 ],
@@ -593,11 +553,11 @@ class _DocumentationControlScreenState
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                     color: isSelected ? Colors.white : AppColors.darkText,
                   ),
-                  selectedColor: AppColors.indigoAccent,
+                  selectedColor: AppColors.teal,
                   backgroundColor: Colors.white,
                   side: BorderSide(
                     color: isSelected
-                        ? AppColors.indigoAccent
+                        ? AppColors.teal
                         : AppColors.borderLight,
                     width: 1.0,
                   ),
@@ -650,7 +610,7 @@ class _DocumentationControlScreenState
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(Icons.picture_as_pdf_rounded,
-                            size: 18, color: AppColors.indigoAccent),
+                            size: 18, color: AppColors.teal),
                         const SizedBox(width: 8),
                         ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 160),
@@ -780,7 +740,7 @@ class _DocumentationControlScreenState
                               : Icons.cloud_outlined,
                           size: 15,
                           color: drawing.isAccessibleOffline
-                              ? const Color(0xFF16A34A)
+                              ? AppColors.successGreen
                               : AppColors.textSubtle,
                         ),
                         const SizedBox(width: 4),
@@ -791,7 +751,7 @@ class _DocumentationControlScreenState
                           style: TextStyle(
                             fontSize: 11.5,
                             color: drawing.isAccessibleOffline
-                                ? const Color(0xFF16A34A)
+                                ? AppColors.successGreen
                                 : AppColors.textSubtle,
                             fontWeight: FontWeight.w600,
                           ),
@@ -806,14 +766,14 @@ class _DocumentationControlScreenState
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
-                            color: drawing.stage.badgeColor,
+                            color: AppColors.teal,
                           ),
                         ),
                         const SizedBox(width: 4),
                         Icon(
                           Icons.arrow_forward_rounded,
                           size: 15,
-                          color: drawing.stage.badgeColor,
+                          color: AppColors.teal,
                         ),
                       ],
                     ),

@@ -76,7 +76,7 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('SOP Checklist Verified and Digitally Signed Off!'),
-        backgroundColor: Color(0xFF10B981),
+        backgroundColor: AppColors.successGreen,
       ),
     );
   }
@@ -304,14 +304,14 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFFECFDF5),
+          color: const Color(0xFFF0FDF4),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFA7F3D0)),
+          border: Border.all(color: const Color(0xFFBBF7D0)),
         ),
         child: Row(
           children: [
             const Icon(Icons.verified_rounded,
-                color: Color(0xFF10B981), size: 26),
+                color: AppColors.successGreen, size: 26),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -322,7 +322,7 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
                     style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF065F46),
+                      color: Color(0xFF166534),
                     ),
                   ),
                   Text(
@@ -330,7 +330,7 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
                     '${_isLocked ? "\nLocked: only Admin accounts can change it." : ""}',
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF047857),
+                      color: Color(0xFF15803D),
                     ),
                   ),
                 ],
@@ -502,7 +502,7 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
                   label: 'Pass',
                   icon: Icons.check_circle_rounded,
                   isSelected: item.status == CheckItemStatus.pass,
-                  activeColor: const Color(0xFF10B981),
+                  activeColor: AppColors.successGreen,
                   onTap: () => _updateItemStatus(index, CheckItemStatus.pass),
                 ),
                 _buildChoiceButton(

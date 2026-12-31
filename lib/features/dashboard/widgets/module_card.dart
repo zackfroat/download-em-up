@@ -146,7 +146,7 @@ class _ModuleCardState extends State<ModuleCard> {
               // Title
               Text(
                 module.title,
-                maxLines: 2,
+                maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   fontSize: 14,

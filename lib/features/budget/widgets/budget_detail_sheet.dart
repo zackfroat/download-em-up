@@ -39,7 +39,7 @@ class _BudgetDetailSheetState extends State<BudgetDetailSheet> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
           children: const [
-            Icon(Icons.edit_note_rounded, color: Color(0xFFF59E0B)),
+            Icon(Icons.edit_note_rounded, color: AppColors.teal),
             SizedBox(width: 8),
             Text('Adjust Contract Budget', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           ],
@@ -99,13 +99,13 @@ class _BudgetDetailSheetState extends State<BudgetDetailSheet> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Budget allocation adjusted successfully.'),
-                    backgroundColor: Color(0xFF10B981),
+                    backgroundColor: AppColors.successGreen,
                   ),
                 );
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFF59E0B),
+              backgroundColor: AppColors.teal,
               foregroundColor: Colors.white,
             ),
             child: const Text('Save Allocation'),
@@ -207,7 +207,7 @@ class _BudgetDetailSheetState extends State<BudgetDetailSheet> {
                       children: [
                         Icon(
                           isAdmin ? Icons.admin_panel_settings_rounded : Icons.visibility_rounded,
-                          color: isAdmin ? const Color(0xFFD97706) : const Color(0xFF16A34A),
+                          color: isAdmin ? const Color(0xFFD97706) : AppColors.successGreen,
                           size: 18,
                         ),
                         const SizedBox(width: 8),
@@ -305,7 +305,7 @@ class _BudgetDetailSheetState extends State<BudgetDetailSheet> {
                                 icon: const Icon(Icons.tune_rounded, size: 14),
                                 label: const Text('Adjust Allocation'),
                                 style: TextButton.styleFrom(
-                                  foregroundColor: const Color(0xFFF59E0B),
+                                  foregroundColor: AppColors.teal,
                                   visualDensity: VisualDensity.compact,
                                 ),
                               ),
@@ -335,22 +335,22 @@ class _BudgetDetailSheetState extends State<BudgetDetailSheet> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFECFDF5),
+                      color: const Color(0xFFF0FDF4),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: const Color(0xFFA7F3D0)),
+                      border: Border.all(color: const Color(0xFFBBF7D0)),
                     ),
                     child: const Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Icon(Icons.verified_user_rounded,
-                            color: Color(0xFF10B981), size: 20),
+                            color: AppColors.successGreen, size: 20),
                         SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             'Cross-referenced with MOD-05 Subcontractor Claims & MOD-06 Material Invoices. All disbursements require Resident Engineer digital sign-off.',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF065F46),
+                              color: Color(0xFF166534),
                               height: 1.35,
                             ),
                           ),
@@ -391,7 +391,7 @@ class _BudgetDetailSheetState extends State<BudgetDetailSheet> {
                     fontWeight: FontWeight.w600,
                     color: isPositive == null
                         ? AppColors.darkText
-                        : (isPositive ? const Color(0xFF10B981) : const Color(0xFFDC2626)),
+                        : (isPositive ? AppColors.successGreen : const Color(0xFFDC2626)),
                   ),
                 ),
               ),

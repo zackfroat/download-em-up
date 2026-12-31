@@ -5,6 +5,8 @@ import '../models/equipment_maintenance_item.dart';
 import '../widgets/equipment_detail_sheet.dart';
 import '../widgets/equipment_flowchart_modal.dart';
 import '../widgets/register_equipment_modal.dart';
+import '../../../core/widgets/module_app_bar.dart';
+import '../../../core/widgets/brand_banner.dart';
 
 /// Full screen interface for MOD-07: Equipment Maintenance Schedule
 /// faithfully implementing the user's uploaded Equipment & Machinery Maintenance Flowchart.
@@ -126,7 +128,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Registered ${newItem.equipmentCode} and synced to Master Calendar!'),
-              backgroundColor: const Color(0xFFF97316),
+              backgroundColor: AppColors.teal,
             ),
           );
         },
@@ -145,83 +147,15 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-        titleSpacing: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.darkText),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text(
-                    'Equipment Maintenance',
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.darkText,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF97316).withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                  child: const Text(
-                    'MOD-07',
-                    style: TextStyle(
-                      color: Color(0xFFEA580C),
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const Text(
-              'Machinery Lifecycle SOP & Reminders',
-              style: TextStyle(fontSize: 11, color: AppColors.textMuted),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
-        ),
+      appBar: ModuleAppBar(
+        title: 'Equipment Maintenance',
+        code: 'MOD-07',
+        subtitle: 'Schedules, reminders and repairs',
         actions: [
           IconButton(
-            icon: const Icon(Icons.account_tree_rounded, color: Color(0xFFEA580C)),
+            icon: const Icon(Icons.account_tree_rounded, color: AppColors.teal),
             tooltip: 'View Equipment SOP Flowchart',
             onPressed: () => _openFlowchartDialog(),
-          ),
-          Builder(
-            builder: (context) {
-              final screenWidth = MediaQuery.of(context).size.width;
-              if (screenWidth < 400) {
-                return const SizedBox(width: 6);
-              }
-              return Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: Chip(
-                  label: Text(
-                    widget.roleName,
-                    style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700),
-                  ),
-                  backgroundColor: AppColors.staffBadgeBg,
-                  labelPadding: const EdgeInsets.symmetric(horizontal: 4),
-                  visualDensity: VisualDensity.compact,
-                ),
-              );
-            },
           ),
         ],
       ),
@@ -278,7 +212,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _openRegisterModal,
-        backgroundColor: const Color(0xFFF97316),
+        backgroundColor: AppColors.teal,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add_rounded),
         label: const Text('Register Equipment (Step 1)'),
@@ -288,149 +222,23 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
   }
 
   Widget _buildFlowchartHeroBanner() {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final isMobile = constraints.maxWidth < 640;
-
-        if (isMobile) {
-          return Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF0F172A), Color(0xFF1E293B)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF334155)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF97316).withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFFF97316).withValues(alpha: 0.4)),
-                      ),
-                      child: const Icon(
-                        Icons.schema_rounded,
-                        color: Color(0xFFF97316),
-                        size: 22,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    const Expanded(
-                      child: Text(
-                        'Equipment Maintenance SOP Flowchart',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Follows full lifecycle: Store Schedule -> Automated Reminders (1 Mo/1 Wk/3 Days) -> PIC Application -> Form Upload -> Decision Gateway -> Next Cycle Sync',
-                  style: TextStyle(
-                    color: Color(0xFF94A3B8),
-                    fontSize: 11.5,
-                  ),
-                ),
-                const SizedBox(height: 14),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    onPressed: () => _openFlowchartDialog(),
-                    icon: const Icon(Icons.visibility_rounded, size: 16),
-                    label: const Text('View Flowchart Diagram'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFF97316),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        }
-
-        return Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF0F172A), Color(0xFF1E293B)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFF334155)),
-          ),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF97316).withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFF97316).withValues(alpha: 0.4)),
-                ),
-                child: const Icon(
-                  Icons.schema_rounded,
-                  color: Color(0xFFF97316),
-                  size: 28,
-                ),
-              ),
-              const SizedBox(width: 16),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Equipment Maintenance Standard Operating Flowchart',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      'Follows full lifecycle: Store Schedule -> Automated Reminders (1 Mo/1 Wk/3 Days) -> PIC Application -> Form Upload -> Decision Gateway -> Next Cycle Sync',
-                      style: TextStyle(
-                        color: Color(0xFF94A3B8),
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              ElevatedButton.icon(
-                onPressed: () => _openFlowchartDialog(),
-                icon: const Icon(Icons.visibility_rounded, size: 16),
-                label: const Text('View Flowchart Diagram'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFF97316),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
+    return BrandBanner(
+      leading: Container(
+        padding: const EdgeInsets.all(11),
+        decoration: BoxDecoration(
+          color: AppColors.tealOnDark.withValues(alpha: 0.16),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: const Icon(Icons.schema_rounded, color: AppColors.tealOnDark, size: 26),
+      ),
+      title: 'How equipment maintenance works',
+      text: 'Schedule → Reminders (1 month, 1 week, 3 days) → PIC request → Form upload → PIC decision → Next cycle',
+      action: ElevatedButton.icon(
+        onPressed: () => _openFlowchartDialog(),
+        icon: const Icon(Icons.visibility_rounded, size: 18),
+        label: const Text('View Flowchart'),
+        style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14)),
+      ),
     );
   }
 
@@ -443,10 +251,10 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
 
     final metrics = [
       {'label': 'Total Fleet', 'count': '$total', 'icon': Icons.precision_manufacturing_rounded, 'color': const Color(0xFF64748B)},
-      {'label': 'In Maintenance', 'count': '$inProgress', 'icon': Icons.engineering_rounded, 'color': const Color(0xFFF97316)},
-      {'label': 'Awaiting Decision', 'count': '$awaitingDecision', 'icon': Icons.gavel_rounded, 'color': const Color(0xFF8B5CF6)},
+      {'label': 'In Maintenance', 'count': '$inProgress', 'icon': Icons.engineering_rounded, 'color': AppColors.teal},
+      {'label': 'Awaiting Decision', 'count': '$awaitingDecision', 'icon': Icons.gavel_rounded, 'color': const Color(0xFFF59E0B)},
       {'label': 'Issues / Rework', 'count': '$issuesCount', 'icon': Icons.report_problem_rounded, 'color': const Color(0xFFEF4444)},
-      {'label': 'Cycles Synced', 'count': '$completed', 'icon': Icons.task_alt_rounded, 'color': const Color(0xFF10B981)},
+      {'label': 'Cycles Synced', 'count': '$completed', 'icon': Icons.task_alt_rounded, 'color': AppColors.successGreen},
     ];
 
     return LayoutBuilder(
@@ -583,7 +391,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
                   onSelected: (val) {
                     if (val) setState(() => _selectedFilterIndex = idx);
                   },
-                  selectedColor: const Color(0xFFF97316),
+                  selectedColor: AppColors.teal,
                   labelStyle: TextStyle(
                     color: isSelected ? Colors.white : AppColors.darkText,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
@@ -591,7 +399,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
                   ),
                   backgroundColor: Colors.white,
                   side: BorderSide(
-                    color: isSelected ? const Color(0xFFF97316) : AppColors.borderLight,
+                    color: isSelected ? AppColors.teal : AppColors.borderLight,
                   ),
                 ),
               );
@@ -614,7 +422,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
           color: stage == EquipmentMaintenanceStage.issuesReported
               ? const Color(0xFFEF4444).withValues(alpha: 0.5)
               : (stage == EquipmentMaintenanceStage.formUploaded
-                  ? const Color(0xFF8B5CF6).withValues(alpha: 0.5)
+                  ? const Color(0xFFF59E0B).withValues(alpha: 0.5)
                   : AppColors.borderLight),
           width: (stage == EquipmentMaintenanceStage.issuesReported || stage == EquipmentMaintenanceStage.formUploaded)
               ? 1.5
@@ -664,7 +472,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
                           style: const TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFFEA580C),
+                            color: AppColors.teal,
                             letterSpacing: 0.4,
                           ),
                         ),

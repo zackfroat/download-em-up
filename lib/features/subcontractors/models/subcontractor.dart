@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/colors.dart';
 
 typedef DbRow = Map<String, dynamic>;
 
 enum SpiGrade {
-  a('A', 'Grade A - Preferred Partner', Color(0xFF059669)),
-  b('B', 'Grade B - Active Partner', Color(0xFF0284C7)),
+  a('A', 'Grade A - Preferred Partner', AppColors.successGreen),
+  b('B', 'Grade B - Active Partner', AppColors.teal),
   red('red', 'Red Alert - Intervention', Color(0xFFDC2626)),
   unrated('unrated', 'Not rated yet', Color(0xFF64748B));
 

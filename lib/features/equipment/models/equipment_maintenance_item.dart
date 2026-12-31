@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/colors.dart';
 
 /// The exact lifecycle stages matching the user's Equipment Maintenance Schedule flowchart.
 enum EquipmentMaintenanceStage {
@@ -65,20 +66,20 @@ extension EquipmentMaintenanceStageDetails on EquipmentMaintenanceStage {
       case EquipmentMaintenanceStage.registration:
         return const Color(0xFF64748B); // Slate
       case EquipmentMaintenanceStage.scheduleRecorded:
-        return const Color(0xFF0284C7); // Sky
+        return AppColors.teal; // Sky
       case EquipmentMaintenanceStage.reminderActive:
         return const Color(0xFFF59E0B); // Amber
       case EquipmentMaintenanceStage.requestSubmitted:
-        return const Color(0xFF6366F1); // Indigo
+        return AppColors.teal; // Indigo
       case EquipmentMaintenanceStage.maintenanceInProgress:
-        return const Color(0xFFF97316); // Orange
+        return AppColors.teal; // Orange
       case EquipmentMaintenanceStage.formUploaded:
-        return const Color(0xFF8B5CF6); // Purple
+        return const Color(0xFFF59E0B); // Purple
       case EquipmentMaintenanceStage.issuesReported:
         return const Color(0xFFEF4444); // Red
       case EquipmentMaintenanceStage.picVerified:
       case EquipmentMaintenanceStage.cycleUpdated:
-        return const Color(0xFF10B981); // Emerald
+        return AppColors.successGreen; // Emerald
     }
   }
 }
@@ -106,9 +107,9 @@ enum WearAndTearStatus {
   Color get color {
     switch (this) {
       case WearAndTearStatus.good:
-        return const Color(0xFF10B981);
+        return AppColors.successGreen;
       case WearAndTearStatus.minorWear:
-        return const Color(0xFF0284C7);
+        return AppColors.teal;
       case WearAndTearStatus.moderateWear:
         return const Color(0xFFF59E0B);
       case WearAndTearStatus.criticalWear:

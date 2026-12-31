@@ -115,12 +115,12 @@ class _RegisterEquipmentModalState extends State<RegisterEquipmentModal> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF97316).withValues(alpha: 0.12),
+                      color: AppColors.teal.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
                       Icons.add_to_photos_rounded,
-                      color: Color(0xFFF97316),
+                      color: AppColors.teal,
                       size: 22,
                     ),
                   ),
@@ -424,7 +424,7 @@ class _RegisterEquipmentModalState extends State<RegisterEquipmentModal> {
                           ),
                           child: const Row(
                             children: [
-                              Icon(Icons.calendar_month_rounded, color: Color(0xFF16A34A), size: 18),
+                              Icon(Icons.calendar_month_rounded, color: AppColors.successGreen, size: 18),
                               SizedBox(width: 8),
                               Expanded(
                                 child: Text(
@@ -460,7 +460,7 @@ class _RegisterEquipmentModalState extends State<RegisterEquipmentModal> {
                                 ),
                                 child: const Row(
                                   children: [
-                                    Icon(Icons.calendar_month_rounded, color: Color(0xFF16A34A), size: 18),
+                                    Icon(Icons.calendar_month_rounded, color: AppColors.successGreen, size: 18),
                                     SizedBox(width: 8),
                                     Expanded(
                                       child: Text(
@@ -582,7 +582,7 @@ class _RegisterEquipmentModalState extends State<RegisterEquipmentModal> {
                     icon: const Icon(Icons.check_rounded, size: 18),
                     label: const Text('Register & Sync to Calendar'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFF97316),
+                      backgroundColor: AppColors.teal,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                     ),

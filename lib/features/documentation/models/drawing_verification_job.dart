@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/colors.dart';
 
 /// Exact lifecycle states corresponding to the Stub Setting & Approved Drawing Flowchart
 enum StubWorkflowStage {
@@ -45,23 +46,23 @@ extension StubWorkflowStageDetails on StubWorkflowStage {
       case StubWorkflowStage.enterAccessCode:
         return const Color(0xFF64748B); // Slate
       case StubWorkflowStage.drawingRetrieved:
-        return const Color(0xFF0284C7); // Sky blue
+        return AppColors.teal; // Sky blue
       case StubWorkflowStage.theodoliteEntry:
-        return const Color(0xFF6366F1); // Indigo
+        return AppColors.teal; // Indigo
       case StubWorkflowStage.superiorVerification:
         return const Color(0xFFF59E0B); // Amber
       case StubWorkflowStage.correctionRequired:
         return const Color(0xFFEF4444); // Red
       case StubWorkflowStage.proceedConcreting:
-        return const Color(0xFF0D9488); // Teal
+        return AppColors.teal; // Teal
       case StubWorkflowStage.finalInspection:
-        return const Color(0xFF8B5CF6); // Purple
+        return AppColors.teal; // Purple
       case StubWorkflowStage.uploadRecords:
         return const Color(0xFFD97706); // Orange
       case StubWorkflowStage.submittedForApproval:
-        return const Color(0xFF059669); // Emerald
+        return AppColors.successGreen; // Emerald
       case StubWorkflowStage.completed:
-        return const Color(0xFF10B981); // Green
+        return AppColors.successGreen; // Green
     }
   }
 }

@@ -1,102 +1,54 @@
 import 'package:flutter/material.dart';
 import '../constants/colors.dart';
 
-/// InsideTeam logo widget using the new comic-style telecom tower image.
-/// Falls back to a teal circle icon if the asset is unavailable.
-class InsideTeamLogo extends StatelessWidget {
+/// The crane symbol on its teal tile, drawn as shapes so it stays sharp at
+/// every size. Artwork and usage rules: design/logo-kit.
+class InsideTeamMark extends StatelessWidget {
   final double size;
-  final bool showText;
-  final bool isLightOnDark;
-  final double? fontSize;
 
-  const InsideTeamLogo({
-    super.key,
-    this.size = 64,
-    this.showText = false,
-    this.isLightOnDark = false,
-    this.fontSize,
-  });
+  const InsideTeamMark({super.key, this.size = 32});
 
   @override
-  Widget build(BuildContext context) {
-    final mark = SizedBox(
-      width: size,
-      height: size,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(size * 0.18),
-        child: Image.asset(
-          'assets/images/app_logo.jpg',
-          width: size,
-          height: size,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stack) => Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              color: AppColors.teal,
-              borderRadius: BorderRadius.circular(size * 0.18),
-            ),
-            child: Icon(
-              Icons.cell_tower_rounded,
-              color: Colors.white,
-              size: size * 0.55,
-            ),
-          ),
-        ),
-      ),
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: CustomPaint(size: Size.square(size), painter: const _CranePainter()),
+      );
+}
+
+/// The symbol with the InsideTeam name, for light backgrounds.
+class InsideTeamLogo extends StatelessWidget {
+  final double width;
+
+  const InsideTeamLogo({super.key, this.width = 260});
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+        'assets/images/logo_horizontal.png',
+        width: width,
+        semanticLabel: 'InsideTeam',
+        filterQuality: FilterQuality.medium,
+      );
+}
+
+class _CranePainter extends CustomPainter {
+  const _CranePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 256);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(const Rect.fromLTWH(0, 0, 256, 256), const Radius.circular(56)),
+      Paint()..color = AppColors.teal,
     );
-
-    if (!showText) {
-      return mark;
-    }
-
-    final double titleSize = fontSize ?? (size * 0.35).clamp(16.0, 32.0);
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        mark,
-        SizedBox(width: size * 0.22),
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'Inside',
-                  style: TextStyle(
-                    fontSize: titleSize,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,
-                    color: isLightOnDark ? Colors.white : AppColors.darkText,
-                  ),
-                ),
-                Text(
-                  'Team',
-                  style: TextStyle(
-                    fontSize: titleSize,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,
-                    color: AppColors.teal,
-                  ),
-                ),
-              ],
-            ),
-            Text(
-              'CONSTRUCTION MANAGEMENT',
-              style: TextStyle(
-                fontSize: (titleSize * 0.32).clamp(8.0, 12.0),
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.6,
-                color: isLightOnDark ? AppColors.skyBlue : AppColors.textMuted,
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
+    canvas.translate(41, 41);
+    canvas.scale(0.68);
+    final crane = Path()
+      ..addRect(const Rect.fromLTRB(24, 28, 232, 80))
+      ..addRect(const Rect.fromLTRB(70, 79, 126, 228))
+      ..addRect(const Rect.fromLTRB(178, 79, 198, 129));
+    canvas.drawPath(crane, Paint()..color = Colors.white);
+    canvas.drawRect(const Rect.fromLTRB(154, 128, 222, 184), Paint()..color = AppColors.warmAmber);
   }
+
+  @override
+  bool shouldRepaint(_CranePainter oldDelegate) => false;
 }

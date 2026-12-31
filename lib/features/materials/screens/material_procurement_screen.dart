@@ -6,6 +6,7 @@ import '../widgets/create_order_modal.dart';
 import '../widgets/order_detail_sheet.dart';
 import '../widgets/workflow_diagram_dialog.dart';
 import '../widgets/workflow_pipeline_widget.dart';
+import '../../../core/widgets/module_app_bar.dart';
 
 /// Full screen interface for Module 06: Material Tracking & Procurement Monitoring System
 /// adhering to the exact workflow flowchart.
@@ -146,56 +147,15 @@ class _MaterialProcurementScreenState extends State<MaterialProcurementScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.offWhite,
-      appBar: AppBar(
-        titleSpacing: 0,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
-          child: Divider(height: 1, color: AppColors.borderLight),
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.darkText),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: AppColors.emeraldAccent.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: const Text(
-                'MOD-06',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.emeraldAccent,
-                  letterSpacing: 0.5,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            const Expanded(
-              child: Text(
-                'Material Tracking',
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.darkText,
-                ),
-              ),
-            ),
-          ],
-        ),
+      appBar: ModuleAppBar(
+        title: 'Material Tracking',
+        code: 'MOD-06',
+        subtitle: 'Orders, deliveries and stock',
         actions: [
           IconButton(
             tooltip: 'View Flowchart Workflow',
             icon: const Icon(Icons.account_tree_outlined,
-                color: AppColors.darkText),
+                color: AppColors.teal),
             onPressed: () => _openWorkflowDiagram(),
           ),
           Builder(
@@ -584,14 +544,14 @@ class _MaterialProcurementScreenState extends State<MaterialProcurementScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: order.stage.badgeColor,
+                            color: AppColors.teal,
                           ),
                         ),
                         const SizedBox(width: 3),
                         Icon(
                           Icons.arrow_forward_rounded,
                           size: 14,
-                          color: order.stage.badgeColor,
+                          color: AppColors.teal,
                         ),
                       ],
                     ),

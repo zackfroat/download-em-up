@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/colors.dart';
 
 enum ProjectStatus {
-  planning('planning', 'Planning', Color(0xFF6366F1)),
-  active('active', 'Active', Color(0xFF0D9488)),
+  planning('planning', 'Planning', AppColors.textMuted),
+  active('active', 'Active', AppColors.teal),
   onHold('on_hold', 'On Hold', Color(0xFFD97706)),
   completed('completed', 'Completed', Color(0xFF64748B));
 

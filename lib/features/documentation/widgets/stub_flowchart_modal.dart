@@ -34,12 +34,12 @@ class StubFlowchartModal extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.indigoAccent.withValues(alpha: 0.12),
+                      color: AppColors.teal.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
                       Icons.account_tree_rounded,
-                      color: AppColors.indigoAccent,
+                      color: AppColors.teal,
                       size: 22,
                     ),
                   ),
@@ -188,7 +188,7 @@ class StubFlowchartModal extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 7),
       decoration: BoxDecoration(
-        color: isEnd ? const Color(0xFF10B981) : const Color(0xFF4F46E5),
+        color: isEnd ? AppColors.successGreen : AppColors.teal,
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [
           BoxShadow(
@@ -233,11 +233,11 @@ class StubFlowchartModal extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: isActive
-            ? AppColors.indigoAccent.withValues(alpha: 0.08)
+            ? AppColors.teal.withValues(alpha: 0.08)
             : Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isActive ? AppColors.indigoAccent : AppColors.borderLight,
+          color: isActive ? AppColors.teal : AppColors.borderLight,
           width: isActive ? 2.0 : 1.0,
         ),
         boxShadow: const [
@@ -256,7 +256,7 @@ class StubFlowchartModal extends StatelessWidget {
             style: TextStyle(
               fontSize: 13.5,
               fontWeight: isActive ? FontWeight.w700 : FontWeight.w600,
-              color: isActive ? AppColors.indigoAccent : AppColors.darkText,
+              color: isActive ? AppColors.teal : AppColors.darkText,
             ),
           ),
           const SizedBox(height: 2),
@@ -318,7 +318,7 @@ class StubFlowchartModal extends StatelessWidget {
                   color: isYesActive ? const Color(0xFFDCFCE7) : Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
-                    color: isYesActive ? const Color(0xFF16A34A) : AppColors.borderLight,
+                    color: isYesActive ? AppColors.successGreen : AppColors.borderLight,
                     width: isYesActive ? 1.8 : 1.0,
                   ),
                 ),
@@ -329,7 +329,7 @@ class StubFlowchartModal extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF16A34A),
+                        color: AppColors.successGreen,
                       ),
                     ),
                     const SizedBox(height: 4),

@@ -162,7 +162,7 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
       case DocControlStage.uploadedToDms:
         return _buildActionBox(
           icon: Icons.cloud_upload_rounded,
-          color: const Color(0xFF0284C7),
+          color: AppColors.teal,
           title: 'Uploaded into Document Management System',
           description:
               'Drawing is archived into system repository. Next: Verify drawing number, revision status, and engineering approval stamp.',
@@ -232,7 +232,7 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
                           size: 18),
                       label: const Text('NO - Maintain Approved'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF10B981),
+                        backgroundColor: AppColors.successGreen,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                       ),
@@ -273,7 +273,7 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
       case DocControlStage.maintainedCurrent:
         return _buildActionBox(
           icon: Icons.campaign_rounded,
-          color: const Color(0xFF0D9488),
+          color: AppColors.teal,
           title: 'Drawing Verified: Notify Site Construction Team',
           description:
               'Current approved revision confirmed in system. Send formal notification to field engineers and supervisors.',
@@ -312,7 +312,7 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
       case DocControlStage.downloadedOffline:
         return _buildActionBox(
           icon: Icons.construction_rounded,
-          color: const Color(0xFF8B5CF6),
+          color: AppColors.teal,
           title: 'Offline Cache Verified: Authorize for Active Construction',
           description:
               'Drawing is verified offline. Site team can now formally build per this latest Approved for Construction (AFC) revision.',
@@ -334,14 +334,14 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
         return Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            color: const Color(0xFFECFDF5),
+            color: const Color(0xFFF0FDF4),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFA7F3D0), width: 1.2),
+            border: Border.all(color: const Color(0xFFBBF7D0), width: 1.2),
           ),
           child: const Row(
             children: [
               Icon(Icons.verified_rounded,
-                  color: Color(0xFF10B981), size: 28),
+                  color: AppColors.successGreen, size: 28),
               SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -352,13 +352,13 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
                       style: TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF065F46),
+                        color: Color(0xFF166534),
                       ),
                     ),
                     SizedBox(height: 2),
                     Text(
                       'Site team is actively executing construction strictly according to this approved revision. Full protocol completed.',
-                      style: TextStyle(fontSize: 12, color: Color(0xFF047857)),
+                      style: TextStyle(fontSize: 12, color: Color(0xFF15803D)),
                     ),
                   ],
                 ),

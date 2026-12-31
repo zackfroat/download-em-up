@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/colors.dart';
 
 /// Exact lifecycle stages from the Document Control Flowchart
 enum DocControlStage {
@@ -39,19 +40,19 @@ extension DocControlStageDetails on DocControlStage {
       case DocControlStage.adminReceived:
         return const Color(0xFF64748B); // Slate
       case DocControlStage.uploadedToDms:
-        return const Color(0xFF0284C7); // Sky Blue
+        return AppColors.teal; // Sky Blue
       case DocControlStage.verifyingStatus:
-        return const Color(0xFF6366F1); // Indigo
+        return AppColors.teal; // Indigo
       case DocControlStage.resubmissionRequired:
         return const Color(0xFFEF4444); // Red
       case DocControlStage.maintainedCurrent:
-        return const Color(0xFF0D9488); // Teal
+        return AppColors.teal; // Teal
       case DocControlStage.siteNotified:
         return const Color(0xFFF59E0B); // Amber
       case DocControlStage.downloadedOffline:
-        return const Color(0xFF8B5CF6); // Purple
+        return AppColors.teal; // Purple
       case DocControlStage.activeConstruction:
-        return const Color(0xFF10B981); // Emerald Green
+        return AppColors.successGreen; // Emerald Green
     }
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/colors.dart';
 
 /// Distinct lifecycle steps representing the user's exact flowchart
 enum ProcurementWorkflowStage {
@@ -58,21 +59,21 @@ extension ProcurementWorkflowStageDetails on ProcurementWorkflowStage {
   Color get badgeColor {
     switch (this) {
       case ProcurementWorkflowStage.poApproved:
-        return const Color(0xFF6366F1); // Indigo
+        return AppColors.teal; // Indigo
       case ProcurementWorkflowStage.supplierContacted:
-        return const Color(0xFF0284C7); // Sky blue
+        return AppColors.teal; // Sky blue
       case ProcurementWorkflowStage.siteReadinessCheck:
         return const Color(0xFFF59E0B); // Amber
       case ProcurementWorkflowStage.deliveryScheduled:
-        return const Color(0xFF0D9488); // Teal
+        return AppColors.teal; // Teal
       case ProcurementWorkflowStage.siteStockTake:
-        return const Color(0xFF8B5CF6); // Purple
+        return AppColors.teal; // Purple
       case ProcurementWorkflowStage.shortageHandling:
         return const Color(0xFFEF4444); // Error Red
       case ProcurementWorkflowStage.doVerification:
-        return const Color(0xFF059669); // Emerald
+        return AppColors.successGreen; // Emerald
       case ProcurementWorkflowStage.completed:
-        return const Color(0xFF10B981); // Green
+        return AppColors.successGreen; // Green
     }
   }
 }
