@@ -66,13 +66,13 @@ extension EquipmentMaintenanceStageDetails on EquipmentMaintenanceStage {
       case EquipmentMaintenanceStage.registration:
         return const Color(0xFF64748B); // Slate
       case EquipmentMaintenanceStage.scheduleRecorded:
-        return AppColors.teal; // Sky
+        return AppColors.inProgress;
       case EquipmentMaintenanceStage.reminderActive:
         return const Color(0xFFF59E0B); // Amber
       case EquipmentMaintenanceStage.requestSubmitted:
-        return AppColors.teal; // Indigo
+        return AppColors.inProgress;
       case EquipmentMaintenanceStage.maintenanceInProgress:
-        return AppColors.teal; // Orange
+        return AppColors.inProgress;
       case EquipmentMaintenanceStage.formUploaded:
         return const Color(0xFFF59E0B); // Purple
       case EquipmentMaintenanceStage.issuesReported:
@@ -109,7 +109,7 @@ enum WearAndTearStatus {
       case WearAndTearStatus.good:
         return AppColors.successGreen;
       case WearAndTearStatus.minorWear:
-        return AppColors.teal;
+        return AppColors.inProgress;
       case WearAndTearStatus.moderateWear:
         return const Color(0xFFF59E0B);
       case WearAndTearStatus.criticalWear:

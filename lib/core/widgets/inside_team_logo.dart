@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../constants/colors.dart';
 
-/// The crane symbol on its teal tile, drawn as shapes so it stays sharp at
+/// The crane symbol on its orange tile, drawn as shapes so it stays sharp at
 /// every size. Artwork and usage rules: design/logo-kit.
 class InsideTeamMark extends StatelessWidget {
   final double size;
@@ -37,7 +37,7 @@ class _CranePainter extends CustomPainter {
     canvas.scale(size.width / 256);
     canvas.drawRRect(
       RRect.fromRectAndRadius(const Rect.fromLTWH(0, 0, 256, 256), const Radius.circular(56)),
-      Paint()..color = AppColors.teal,
+      Paint()..color = AppColors.brand,
     );
     canvas.translate(41, 41);
     canvas.scale(0.68);
@@ -46,7 +46,7 @@ class _CranePainter extends CustomPainter {
       ..addRect(const Rect.fromLTRB(70, 79, 126, 228))
       ..addRect(const Rect.fromLTRB(178, 79, 198, 129));
     canvas.drawPath(crane, Paint()..color = Colors.white);
-    canvas.drawRect(const Rect.fromLTRB(154, 128, 222, 184), Paint()..color = AppColors.warmAmber);
+    canvas.drawRect(const Rect.fromLTRB(154, 128, 222, 184), Paint()..color = AppColors.darkText);
   }
 
   @override

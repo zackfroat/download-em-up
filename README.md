@@ -56,7 +56,7 @@ Project access is enforced by Supabase Row Level Security. The other module chec
 - **Framework**: [Flutter](https://flutter.dev/) (Channel stable, Dart 3.x)
 - **State Management**: Reactive state handling with `StatefulWidget` and `ChangeNotifier` services
 - **Backend / Auth**: [Supabase](https://supabase.com/) integration for authentication and remote storage
-- **UI & Design**: Custom Material 3 theme with cohesive slate/teal/amber color palette, custom responsive layouts, and interactive SVG/CustomPainter flowchart modals
+- **UI & Design**: Custom Material 3 theme with cohesive slate/orange color palette, custom responsive layouts, and interactive SVG/CustomPainter flowchart modals
 - **Primary Platform**: Installable web app (PWA, CanvasKit) with offline start via `web/sw.js`
 
 ---

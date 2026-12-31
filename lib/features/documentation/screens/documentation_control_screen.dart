@@ -218,7 +218,7 @@ class _DocumentationControlScreenState
           IconButton(
             tooltip: 'View Document Control Flowchart',
             icon: const Icon(Icons.account_tree_outlined,
-                color: AppColors.teal),
+                color: AppColors.brand),
             onPressed: () => _openFlowchartDialog(),
           ),
           Builder(
@@ -226,7 +226,7 @@ class _DocumentationControlScreenState
               final isMobile = MediaQuery.of(context).size.width < 500;
               if (isMobile) {
                 return IconButton(
-                  icon: const Icon(Icons.add_circle_rounded, color: AppColors.teal),
+                  icon: const Icon(Icons.add_circle_rounded, color: AppColors.brand),
                   tooltip: 'Intake Drawing',
                   onPressed: _promptUploadNewDrawing,
                 );
@@ -238,7 +238,7 @@ class _DocumentationControlScreenState
                   icon: const Icon(Icons.add_rounded, size: 18),
                   label: const Text('Intake Drawing'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.teal,
+                    backgroundColor: AppColors.brand,
                     foregroundColor: Colors.white,
                     padding:
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 0),
@@ -340,7 +340,7 @@ class _DocumentationControlScreenState
                 children: const [
                   Icon(
                     Icons.snippet_folder_rounded,
-                    color: AppColors.teal,
+                    color: AppColors.brand,
                     size: 22,
                   ),
                   SizedBox(width: 10),
@@ -364,9 +364,9 @@ class _DocumentationControlScreenState
                 icon: const Icon(Icons.account_tree_rounded, size: 16),
                 label: const Text('View Flowchart'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.teal,
+                  foregroundColor: AppColors.brand,
                   side: const BorderSide(
-                      color: AppColors.teal, width: 1.2),
+                      color: AppColors.brand, width: 1.2),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   shape: RoundedRectangleBorder(
@@ -416,7 +416,7 @@ class _DocumentationControlScreenState
                   _buildMetricTile(
                     title: 'Drawings in DMS',
                     count: '$total',
-                    color: AppColors.teal,
+                    color: AppColors.inProgress,
                     icon: Icons.folder_shared_rounded,
                   ),
                   _buildMetricTile(
@@ -428,7 +428,7 @@ class _DocumentationControlScreenState
                   _buildMetricTile(
                     title: 'Site Offline Cache',
                     count: '$offlineReady',
-                    color: AppColors.teal,
+                    color: AppColors.inProgress,
                     icon: Icons.offline_pin_rounded,
                   ),
                   _buildMetricTile(
@@ -553,11 +553,11 @@ class _DocumentationControlScreenState
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                     color: isSelected ? Colors.white : AppColors.darkText,
                   ),
-                  selectedColor: AppColors.teal,
+                  selectedColor: AppColors.brand,
                   backgroundColor: Colors.white,
                   side: BorderSide(
                     color: isSelected
-                        ? AppColors.teal
+                        ? AppColors.brand
                         : AppColors.borderLight,
                     width: 1.0,
                   ),
@@ -610,7 +610,7 @@ class _DocumentationControlScreenState
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(Icons.picture_as_pdf_rounded,
-                            size: 18, color: AppColors.teal),
+                            size: 18, color: AppColors.brand),
                         const SizedBox(width: 8),
                         ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 160),
@@ -766,14 +766,14 @@ class _DocumentationControlScreenState
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.teal,
+                            color: AppColors.brand,
                           ),
                         ),
                         const SizedBox(width: 4),
                         Icon(
                           Icons.arrow_forward_rounded,
                           size: 15,
-                          color: AppColors.teal,
+                          color: AppColors.brand,
                         ),
                       ],
                     ),

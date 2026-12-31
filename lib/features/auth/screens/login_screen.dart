@@ -71,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
-            Icon(Icons.lock_reset_rounded, color: AppColors.teal),
+            Icon(Icons.lock_reset_rounded, color: AppColors.brand),
             SizedBox(width: 10),
             Text(
               'Reset Password',
@@ -95,7 +95,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.teal,
+              backgroundColor: AppColors.brand,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -324,7 +324,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 style: TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w600,
-                                  color: AppColors.teal,
+                                  color: AppColors.brand,
                                 ),
                               ),
                             ),
@@ -444,7 +444,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   style: OutlinedButton.styleFrom(
                                     backgroundColor: AppColors.staffBadgeBg,
                                     side: const BorderSide(
-                                      color: AppColors.tealBorder,
+                                      color: Color(0xFFCBD5E1),
                                     ),
                                     padding: const EdgeInsets.symmetric(
                                       vertical: 10,

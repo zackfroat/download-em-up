@@ -39,7 +39,7 @@ class DashboardHeader extends StatelessWidget {
                 const Row(
                   children: [
                     Icon(Icons.notifications_active_rounded,
-                        color: AppColors.teal),
+                        color: AppColors.brand),
                     SizedBox(width: 10),
                     Text(
                       'Site Notifications',
@@ -60,7 +60,7 @@ class DashboardHeader extends StatelessWidget {
             const SizedBox(height: 16),
             _buildNotificationItem(
               icon: Icons.security_rounded,
-              color: AppColors.teal,
+              color: AppColors.brand,
               title: 'Morning Safety Briefing Logged',
               time: 'Today • 08:00 AM',
               subtitle: 'Toolbox talk completed for Zone B steel fixers.',
@@ -68,7 +68,7 @@ class DashboardHeader extends StatelessWidget {
             const Divider(height: 20, color: AppColors.borderLight),
             _buildNotificationItem(
               icon: Icons.checklist_rounded,
-              color: AppColors.teal,
+              color: AppColors.brand,
               title: 'SOP Verification Sign-off Required',
               time: 'Yesterday • 04:30 PM',
               subtitle:
@@ -172,7 +172,7 @@ class DashboardHeader extends StatelessWidget {
                   radius: 26,
                   backgroundColor: user.role.isAdmin
                       ? AppColors.warmAmber.withValues(alpha: 0.2)
-                      : AppColors.teal.withValues(alpha: 0.2),
+                      : AppColors.staffBadgeBg,
                   child: Text(
                     user.initials,
                     style: TextStyle(
@@ -180,7 +180,7 @@ class DashboardHeader extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                       color: user.role.isAdmin
                           ? const Color(0xFFB45309)
-                          : AppColors.teal,
+                          : AppColors.staffBadgeText,
                     ),
                   ),
                 ),
@@ -329,7 +329,7 @@ class DashboardHeader extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: isAdmin ? AppColors.warmAmber : AppColors.teal,
+                        color: isAdmin ? AppColors.warmAmber : AppColors.staffBadgeText,
                         width: 2,
                       ),
                     ),
@@ -337,7 +337,7 @@ class DashboardHeader extends StatelessWidget {
                       radius: 22,
                       backgroundColor: isAdmin
                           ? AppColors.warmAmber.withValues(alpha: 0.18)
-                          : AppColors.teal.withValues(alpha: 0.15),
+                          : AppColors.staffBadgeBg,
                       child: Text(
                         user.initials,
                         style: TextStyle(
@@ -345,7 +345,7 @@ class DashboardHeader extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                           color: isAdmin
                               ? const Color(0xFFB45309)
-                              : AppColors.teal,
+                              : AppColors.staffBadgeText,
                         ),
                       ),
                     ),

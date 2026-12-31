@@ -5,7 +5,7 @@
 //
 // Strategy: network first, so a new deployment shows up on the next load, with
 // the last good copy used when the network is down or too slow.
-const CACHE = 'insideteam-v2';
+const CACHE = 'insideteam-v3';
 const NETWORK_TIMEOUT_MS = 5000;
 const FONT_HOST = 'fonts.gstatic.com';
 const SHELL = new URL('./', self.registration.scope).href;

@@ -40,12 +40,12 @@ class SubcontractorFlowchartModal extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.tealOnDark.withValues(alpha: 0.20),
+                      color: AppColors.brandOnDark.withValues(alpha: 0.20),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
                       Icons.groups_2_rounded,
-                      color: AppColors.tealOnDark,
+                      color: AppColors.brandOnDark,
                       size: 20,
                     ),
                   ),
@@ -94,21 +94,21 @@ class SubcontractorFlowchartModal extends StatelessWidget {
                       'Register Subcontractor & Contract Requirements',
                       'Scope of work, completion date, required manpower & machinery specs',
                       Icons.how_to_reg_rounded,
-                      AppColors.tealOnDark,
+                      AppColors.brandOnDark,
                     ),
                     _buildConnector(),
                     _buildStepNode(
                       'Synchronize Project Timeline with Calendar',
                       'Milestones, intermediate deadlines, and automated alert triggers synced',
                       Icons.calendar_month_rounded,
-                      AppColors.tealOnDark,
+                      AppColors.brandOnDark,
                     ),
                     _buildConnector(),
                     _buildStepNode(
                       'Monitor Subcontractor Performance Across 3 Simultaneous Tracks',
                       'Continuous tracking of Timeline, Safety, and Manpower/Machinery',
                       Icons.speed_rounded,
-                      AppColors.tealOnDark,
+                      AppColors.brandOnDark,
                     ),
                     _buildConnector(),
 
@@ -148,7 +148,7 @@ class SubcontractorFlowchartModal extends StatelessWidget {
                               const SizedBox(height: 12),
                               _buildTrackCard(
                                 title: '3. MANPOWER & MACHINERY',
-                                color: AppColors.tealOnDark,
+                                color: AppColors.brandOnDark,
                                 icon: Icons.precision_manufacturing_rounded,
                                 items: [
                                   'Verify Actual vs Contractual Quotas',
@@ -199,7 +199,7 @@ class SubcontractorFlowchartModal extends StatelessWidget {
                             Expanded(
                               child: _buildTrackCard(
                                 title: '3. RESOURCES TRACK',
-                                color: AppColors.tealOnDark,
+                                color: AppColors.brandOnDark,
                                 icon: Icons.precision_manufacturing_rounded,
                                 items: [
                                   'Verify Headcount',
@@ -221,7 +221,7 @@ class SubcontractorFlowchartModal extends StatelessWidget {
                       'System Consolidates All Performance Records',
                       'Automated aggregation of timeline delays, safety infractions, and resource quotas',
                       Icons.integration_instructions_rounded,
-                      AppColors.tealOnDark,
+                      AppColors.brandOnDark,
                     ),
                     _buildConnector(),
                     _buildStepNode(
@@ -235,7 +235,7 @@ class SubcontractorFlowchartModal extends StatelessWidget {
                       'Management Reviews Performance and Takes Contractual Action',
                       'Vendor performance review, contract award eligibility, or intervention recovery',
                       Icons.gavel_rounded,
-                      AppColors.tealOnDark,
+                      AppColors.brandOnDark,
                     ),
                     _buildConnector(),
                     _buildPillNode('FINISH (RATING FINALIZED)', const Color(0xFF10B981)),

@@ -115,12 +115,12 @@ class _RegisterEquipmentModalState extends State<RegisterEquipmentModal> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.teal.withValues(alpha: 0.12),
+                      color: AppColors.brand.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
                       Icons.add_to_photos_rounded,
-                      color: AppColors.teal,
+                      color: AppColors.brand,
                       size: 22,
                     ),
                   ),
@@ -582,7 +582,7 @@ class _RegisterEquipmentModalState extends State<RegisterEquipmentModal> {
                     icon: const Icon(Icons.check_rounded, size: 18),
                     label: const Text('Register & Sync to Calendar'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.teal,
+                      backgroundColor: AppColors.brand,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                     ),

@@ -57,7 +57,7 @@ class _CurrentProjectCardState extends State<CurrentProjectCard> {
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Row(
                 children: [
-                  const Icon(Icons.location_city_rounded, color: AppColors.teal, size: 24),
+                  const Icon(Icons.location_city_rounded, color: AppColors.brand, size: 24),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(

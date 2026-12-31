@@ -5,7 +5,7 @@ typedef DbRow = Map<String, dynamic>;
 
 enum SpiGrade {
   a('A', 'Grade A - Preferred Partner', AppColors.successGreen),
-  b('B', 'Grade B - Active Partner', AppColors.teal),
+  b('B', 'Grade B - Active Partner', AppColors.inProgress),
   red('red', 'Red Alert - Intervention', Color(0xFFDC2626)),
   unrated('unrated', 'Not rated yet', Color(0xFF64748B));
 

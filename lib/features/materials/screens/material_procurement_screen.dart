@@ -155,7 +155,7 @@ class _MaterialProcurementScreenState extends State<MaterialProcurementScreen> {
           IconButton(
             tooltip: 'View Flowchart Workflow',
             icon: const Icon(Icons.account_tree_outlined,
-                color: AppColors.teal),
+                color: AppColors.brand),
             onPressed: () => _openWorkflowDiagram(),
           ),
           Builder(
@@ -163,7 +163,7 @@ class _MaterialProcurementScreenState extends State<MaterialProcurementScreen> {
               final isMobile = MediaQuery.of(context).size.width < 500;
               if (isMobile) {
                 return IconButton(
-                  icon: const Icon(Icons.add_circle_rounded, color: AppColors.teal),
+                  icon: const Icon(Icons.add_circle_rounded, color: AppColors.brand),
                   tooltip: 'New PO Order',
                   onPressed: _openCreateOrderDialog,
                 );
@@ -175,7 +175,7 @@ class _MaterialProcurementScreenState extends State<MaterialProcurementScreen> {
                   icon: const Icon(Icons.add_rounded, size: 18),
                   label: const Text('New PO Order'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.teal,
+                    backgroundColor: AppColors.brand,
                     foregroundColor: Colors.white,
                     padding:
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 0),
@@ -305,10 +305,10 @@ class _MaterialProcurementScreenState extends State<MaterialProcurementScreen> {
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                     color: isSelected ? Colors.white : AppColors.darkText,
                   ),
-                  selectedColor: AppColors.teal,
+                  selectedColor: AppColors.brand,
                   backgroundColor: Colors.white,
                   side: BorderSide(
-                    color: isSelected ? AppColors.teal : AppColors.borderLight,
+                    color: isSelected ? AppColors.brand : AppColors.borderLight,
                     width: 1.0,
                   ),
                   shape: RoundedRectangleBorder(
@@ -514,13 +514,13 @@ class _MaterialProcurementScreenState extends State<MaterialProcurementScreen> {
                       children: [
                         if (order.isCalendarNotified) ...[
                           const Icon(Icons.event_available_rounded,
-                              size: 15, color: AppColors.teal),
+                              size: 15, color: AppColors.successGreen),
                           const SizedBox(width: 4),
                           const Text(
                             'Calendar Synced',
                             style: TextStyle(
                               fontSize: 11,
-                              color: AppColors.teal,
+                              color: AppColors.successGreen,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -544,14 +544,14 @@ class _MaterialProcurementScreenState extends State<MaterialProcurementScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.teal,
+                            color: AppColors.brand,
                           ),
                         ),
                         const SizedBox(width: 3),
                         Icon(
                           Icons.arrow_forward_rounded,
                           size: 14,
-                          color: AppColors.teal,
+                          color: AppColors.brand,
                         ),
                       ],
                     ),

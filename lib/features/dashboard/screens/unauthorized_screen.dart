@@ -80,7 +80,7 @@ class UnauthorizedScreen extends StatelessWidget {
                         icon: const Icon(Icons.dashboard_rounded, size: 18),
                         label: const Text('Return to Staff Workspace'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.teal,
+                          backgroundColor: AppColors.brand,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(

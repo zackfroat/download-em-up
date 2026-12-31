@@ -111,7 +111,7 @@ class _SplashScreenState extends State<SplashScreen>
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 2.0,
-                            color: AppColors.teal.withValues(alpha: 0.9),
+                            color: AppColors.brand.withValues(alpha: 0.9),
                           ),
                         ),
 
@@ -154,7 +154,7 @@ class _SplashScreenState extends State<SplashScreen>
                               minHeight: 4,
                               backgroundColor: Color(0xFFE2E8F0),
                               valueColor: AlwaysStoppedAnimation<Color>(
-                                AppColors.teal,
+                                AppColors.brand,
                               ),
                             ),
                           ),
@@ -204,7 +204,7 @@ class _BlueprintPatternPainter extends CustomPainter {
 
     // Draw decorative isometric crosshairs
     final crosshairPaint = Paint()
-      ..color = AppColors.teal.withValues(alpha: 0.20)
+      ..color = AppColors.brand.withValues(alpha: 0.20)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
 

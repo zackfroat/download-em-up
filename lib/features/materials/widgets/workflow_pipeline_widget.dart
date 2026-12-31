@@ -55,7 +55,7 @@ class WorkflowPipelineWidget extends StatelessWidget {
                 children: const [
                   Icon(
                     Icons.schema_rounded,
-                    color: AppColors.teal,
+                    color: AppColors.brand,
                     size: 22,
                   ),
                   SizedBox(width: 10),
@@ -75,8 +75,8 @@ class WorkflowPipelineWidget extends StatelessWidget {
                 icon: const Icon(Icons.account_tree_rounded, size: 16),
                 label: const Text('View Flowchart'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.teal,
-                  side: const BorderSide(color: AppColors.teal, width: 1.2),
+                  foregroundColor: AppColors.brand,
+                  side: const BorderSide(color: AppColors.brand, width: 1.2),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   shape: RoundedRectangleBorder(
@@ -128,7 +128,7 @@ class WorkflowPipelineWidget extends StatelessWidget {
                   _buildMetricCard(
                     title: 'Scheduled',
                     count: '$scheduled',
-                    color: AppColors.teal,
+                    color: AppColors.inProgress,
                     icon: Icons.calendar_month_rounded,
                   ),
                   _buildMetricCard(

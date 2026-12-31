@@ -34,12 +34,12 @@ class StubFlowchartModal extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.teal.withValues(alpha: 0.12),
+                      color: AppColors.brand.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
                       Icons.account_tree_rounded,
-                      color: AppColors.teal,
+                      color: AppColors.brand,
                       size: 22,
                     ),
                   ),
@@ -188,7 +188,7 @@ class StubFlowchartModal extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 7),
       decoration: BoxDecoration(
-        color: isEnd ? AppColors.successGreen : AppColors.teal,
+        color: isEnd ? AppColors.successGreen : AppColors.brand,
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [
           BoxShadow(
@@ -233,11 +233,11 @@ class StubFlowchartModal extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: isActive
-            ? AppColors.teal.withValues(alpha: 0.08)
+            ? AppColors.brand.withValues(alpha: 0.08)
             : Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isActive ? AppColors.teal : AppColors.borderLight,
+          color: isActive ? AppColors.brand : AppColors.borderLight,
           width: isActive ? 2.0 : 1.0,
         ),
         boxShadow: const [
@@ -256,7 +256,7 @@ class StubFlowchartModal extends StatelessWidget {
             style: TextStyle(
               fontSize: 13.5,
               fontWeight: isActive ? FontWeight.w700 : FontWeight.w600,
-              color: isActive ? AppColors.teal : AppColors.darkText,
+              color: isActive ? AppColors.brand : AppColors.darkText,
             ),
           ),
           const SizedBox(height: 2),

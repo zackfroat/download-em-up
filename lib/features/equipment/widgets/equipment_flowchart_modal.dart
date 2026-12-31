@@ -38,15 +38,15 @@ class EquipmentFlowchartModal extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.tealOnDark.withValues(alpha: 0.18),
+                      color: AppColors.brandOnDark.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: AppColors.tealOnDark.withValues(alpha: 0.4),
+                        color: AppColors.brandOnDark.withValues(alpha: 0.4),
                       ),
                     ),
                     child: const Icon(
                       Icons.build_circle_rounded,
-                      color: AppColors.tealOnDark,
+                      color: AppColors.brandOnDark,
                       size: 24,
                     ),
                   ),
@@ -148,7 +148,7 @@ class EquipmentFlowchartModal extends StatelessWidget {
                           title: 'System Sends First Reminder: 1 Month Before Maintenance',
                           subtitle: 'Automated 30-day early notification to Plant Manager & Procurement for spare parts',
                           isActive: activeStage == EquipmentMaintenanceStage.reminderActive,
-                          accentColor: AppColors.tealOnDark,
+                          accentColor: AppColors.brandOnDark,
                           badgeNumber: '6',
                         ),
                         _buildConnectorArrow(),
@@ -168,7 +168,7 @@ class EquipmentFlowchartModal extends StatelessWidget {
                           title: 'System Sends Third Reminder: 3 Days Before Maintenance',
                           subtitle: '72-hour final reminder: Site preparation & machine staging notification',
                           isActive: activeStage == EquipmentMaintenanceStage.reminderActive,
-                          accentColor: AppColors.tealOnDark,
+                          accentColor: AppColors.brandOnDark,
                           badgeNumber: '8',
                         ),
                         _buildConnectorArrow(),
@@ -196,7 +196,7 @@ class EquipmentFlowchartModal extends StatelessWidget {
                           title: 'Maintenance Team Carries Out Equipment Maintenance',
                           subtitle: 'Technicians execute mechanical overhaul, oil/filter replacement, electrical & safety checks',
                           isActive: activeStage == EquipmentMaintenanceStage.maintenanceInProgress,
-                          accentColor: AppColors.tealOnDark,
+                          accentColor: AppColors.brandOnDark,
                           badgeNumber: '11',
                           highlightLoopTarget: true,
                         ),
@@ -305,7 +305,7 @@ class EquipmentFlowchartModal extends StatelessWidget {
     String? badgeNumber,
     bool highlightLoopTarget = false,
   }) {
-    final effectiveColor = accentColor ?? (isActive ? AppColors.tealOnDark : AppColors.tealOnDark);
+    final effectiveColor = accentColor ?? (isActive ? AppColors.brandOnDark : AppColors.brandOnDark);
 
     return Container(
       width: double.infinity,
@@ -319,7 +319,7 @@ class EquipmentFlowchartModal extends StatelessWidget {
           color: isActive
               ? effectiveColor
               : (highlightLoopTarget
-                  ? AppColors.tealOnDark.withValues(alpha: 0.5)
+                  ? AppColors.brandOnDark.withValues(alpha: 0.5)
                   : const Color(0xFF334155)),
           width: isActive ? 2 : 1,
         ),
@@ -377,13 +377,13 @@ class EquipmentFlowchartModal extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: AppColors.tealOnDark.withValues(alpha: 0.2),
+                          color: AppColors.brandOnDark.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: const Text(
                           '↺ Loop Re-entry',
                           style: TextStyle(
-                            color: AppColors.tealOnDark,
+                            color: AppColors.brandOnDark,
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                           ),

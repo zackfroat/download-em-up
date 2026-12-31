@@ -162,7 +162,7 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
       case DocControlStage.uploadedToDms:
         return _buildActionBox(
           icon: Icons.cloud_upload_rounded,
-          color: AppColors.teal,
+          color: AppColors.brand,
           title: 'Uploaded into Document Management System',
           description:
               'Drawing is archived into system repository. Next: Verify drawing number, revision status, and engineering approval stamp.',
@@ -273,7 +273,7 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
       case DocControlStage.maintainedCurrent:
         return _buildActionBox(
           icon: Icons.campaign_rounded,
-          color: AppColors.teal,
+          color: AppColors.brand,
           title: 'Drawing Verified: Notify Site Construction Team',
           description:
               'Current approved revision confirmed in system. Send formal notification to field engineers and supervisors.',
@@ -312,7 +312,7 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
       case DocControlStage.downloadedOffline:
         return _buildActionBox(
           icon: Icons.construction_rounded,
-          color: AppColors.teal,
+          color: AppColors.brand,
           title: 'Offline Cache Verified: Authorize for Active Construction',
           description:
               'Drawing is verified offline. Site team can now formally build per this latest Approved for Construction (AFC) revision.',
@@ -524,7 +524,7 @@ class _ControlledDrawingSheetState extends State<ControlledDrawingSheet> {
       children: [
         Icon(
           isDone ? Icons.check_circle_rounded : Icons.radio_button_unchecked,
-          color: isDone ? AppColors.teal : AppColors.textSubtle,
+          color: isDone ? AppColors.brand : AppColors.textSubtle,
           size: 20,
         ),
         const SizedBox(width: 10),
