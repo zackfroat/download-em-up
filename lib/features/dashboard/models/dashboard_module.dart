@@ -34,8 +34,8 @@ class DashboardModule {
           description:
               'Safety training programs, site audits, hazard reporting, and regulatory compliance inspection management.',
           icon: Icons.health_and_safety_rounded,
-          accentColor: AppColors.teal,
-          lightBackgroundColor: AppColors.tealLight,
+          accentColor: AppColors.brand,
+          lightBackgroundColor: AppColors.brandLight,
         ),
         const DashboardModule(
           id: 2,
@@ -44,8 +44,8 @@ class DashboardModule {
           description:
               'Standard Operating Procedure verification, daily digital site checklists, and quality sign-offs.',
           icon: Icons.checklist_rtl_rounded,
-          accentColor: AppColors.teal,
-          lightBackgroundColor: AppColors.tealLight,
+          accentColor: AppColors.brand,
+          lightBackgroundColor: AppColors.brandLight,
         ),
         const DashboardModule(
           id: 3,
@@ -54,8 +54,8 @@ class DashboardModule {
           description:
               'Centralized construction blueprints, engineer drawings, permits, site memos, and revision archives.',
           icon: Icons.folder_shared_rounded,
-          accentColor: AppColors.teal,
-          lightBackgroundColor: AppColors.tealLight,
+          accentColor: AppColors.brand,
+          lightBackgroundColor: AppColors.brandLight,
         ),
         const DashboardModule(
           id: 4,
@@ -64,8 +64,8 @@ class DashboardModule {
           description:
               'Comprehensive project budgeting, milestone disbursements, expense variance, and monthly cost reviews.',
           icon: Icons.query_stats_rounded,
-          accentColor: AppColors.teal,
-          lightBackgroundColor: AppColors.tealLight,
+          accentColor: AppColors.brand,
+          lightBackgroundColor: AppColors.brandLight,
         ),
         const DashboardModule(
           id: 5,
@@ -74,8 +74,8 @@ class DashboardModule {
           description:
               'Subcontractor directory, work order progress, safety compliance rating, and performance tracking.',
           icon: Icons.groups_2_rounded,
-          accentColor: AppColors.teal,
-          lightBackgroundColor: AppColors.tealLight,
+          accentColor: AppColors.brand,
+          lightBackgroundColor: AppColors.brandLight,
         ),
         const DashboardModule(
           id: 6,
@@ -84,8 +84,8 @@ class DashboardModule {
           description:
               'On-site material inventory, purchase orders, delivery manifests, batch tests, and storage management.',
           icon: Icons.inventory_2_rounded,
-          accentColor: AppColors.teal,
-          lightBackgroundColor: AppColors.tealLight,
+          accentColor: AppColors.brand,
+          lightBackgroundColor: AppColors.brandLight,
         ),
         const DashboardModule(
           id: 7,
@@ -94,8 +94,8 @@ class DashboardModule {
           description:
               'Machinery operating hours, preventive maintenance logs, inspection schedules, and breakdown reporting.',
           icon: Icons.build_circle_rounded,
-          accentColor: AppColors.teal,
-          lightBackgroundColor: AppColors.tealLight,
+          accentColor: AppColors.brand,
+          lightBackgroundColor: AppColors.brandLight,
         ),
         const DashboardModule(
           id: 8,

@@ -257,7 +257,7 @@ class _DrawingRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = drawing.isApproved ? AppColors.teal : const Color(0xFFD97706);
+    final color = drawing.isApproved ? AppColors.brand : const Color(0xFFD97706);
     final sent = drawing.submittedAt;
     return Container(
       padding: const EdgeInsets.all(14),

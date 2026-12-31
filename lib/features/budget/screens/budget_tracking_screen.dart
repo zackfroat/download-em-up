@@ -250,7 +250,7 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.teal : Colors.transparent,
+          color: isSelected ? AppColors.brand : Colors.transparent,
           borderRadius: BorderRadius.circular(9),
         ),
         child: Row(
@@ -383,7 +383,7 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
             _buildMetricTile(
               title: 'Total Project Budget',
               count: 'RM 24.5M',
-              color: AppColors.teal,
+              color: AppColors.inProgress,
               icon: Icons.account_balance_rounded,
             ),
             _buildMetricTile(
@@ -401,7 +401,7 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
             _buildMetricTile(
               title: 'Remaining Contingency',
               count: 'RM 6.0M',
-              color: AppColors.teal,
+              color: AppColors.inProgress,
               icon: Icons.savings_rounded,
             ),
           ],
@@ -576,11 +576,11 @@ class _BudgetTrackingScreenState extends State<BudgetTrackingScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.teal,
+                            color: AppColors.brand,
                           ),
                         ),
                         const SizedBox(width: 4),
-                        Icon(Icons.arrow_forward_rounded, size: 14, color: AppColors.teal),
+                        Icon(Icons.arrow_forward_rounded, size: 14, color: AppColors.brand),
                       ],
                     ),
                   ],

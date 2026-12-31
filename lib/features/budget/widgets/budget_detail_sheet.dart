@@ -39,7 +39,7 @@ class _BudgetDetailSheetState extends State<BudgetDetailSheet> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
           children: const [
-            Icon(Icons.edit_note_rounded, color: AppColors.teal),
+            Icon(Icons.edit_note_rounded, color: AppColors.brand),
             SizedBox(width: 8),
             Text('Adjust Contract Budget', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           ],
@@ -105,7 +105,7 @@ class _BudgetDetailSheetState extends State<BudgetDetailSheet> {
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.teal,
+              backgroundColor: AppColors.brand,
               foregroundColor: Colors.white,
             ),
             child: const Text('Save Allocation'),
@@ -305,7 +305,7 @@ class _BudgetDetailSheetState extends State<BudgetDetailSheet> {
                                 icon: const Icon(Icons.tune_rounded, size: 14),
                                 label: const Text('Adjust Allocation'),
                                 style: TextButton.styleFrom(
-                                  foregroundColor: AppColors.teal,
+                                  foregroundColor: AppColors.brand,
                                   visualDensity: VisualDensity.compact,
                                 ),
                               ),

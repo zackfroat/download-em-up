@@ -128,7 +128,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Registered ${newItem.equipmentCode} and synced to Master Calendar!'),
-              backgroundColor: AppColors.teal,
+              backgroundColor: AppColors.brand,
             ),
           );
         },
@@ -153,7 +153,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
         subtitle: 'Schedules, reminders and repairs',
         actions: [
           IconButton(
-            icon: const Icon(Icons.account_tree_rounded, color: AppColors.teal),
+            icon: const Icon(Icons.account_tree_rounded, color: AppColors.brand),
             tooltip: 'View Equipment SOP Flowchart',
             onPressed: () => _openFlowchartDialog(),
           ),
@@ -212,7 +212,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _openRegisterModal,
-        backgroundColor: AppColors.teal,
+        backgroundColor: AppColors.brand,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add_rounded),
         label: const Text('Register Equipment (Step 1)'),
@@ -226,10 +226,10 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
       leading: Container(
         padding: const EdgeInsets.all(11),
         decoration: BoxDecoration(
-          color: AppColors.tealOnDark.withValues(alpha: 0.16),
+          color: AppColors.brandOnDark.withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: const Icon(Icons.schema_rounded, color: AppColors.tealOnDark, size: 26),
+        child: const Icon(Icons.schema_rounded, color: AppColors.brandOnDark, size: 26),
       ),
       title: 'How equipment maintenance works',
       text: 'Schedule → Reminders (1 month, 1 week, 3 days) → PIC request → Form upload → PIC decision → Next cycle',
@@ -251,7 +251,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
 
     final metrics = [
       {'label': 'Total Fleet', 'count': '$total', 'icon': Icons.precision_manufacturing_rounded, 'color': const Color(0xFF64748B)},
-      {'label': 'In Maintenance', 'count': '$inProgress', 'icon': Icons.engineering_rounded, 'color': AppColors.teal},
+      {'label': 'In Maintenance', 'count': '$inProgress', 'icon': Icons.engineering_rounded, 'color': AppColors.inProgress},
       {'label': 'Awaiting Decision', 'count': '$awaitingDecision', 'icon': Icons.gavel_rounded, 'color': const Color(0xFFF59E0B)},
       {'label': 'Issues / Rework', 'count': '$issuesCount', 'icon': Icons.report_problem_rounded, 'color': const Color(0xFFEF4444)},
       {'label': 'Cycles Synced', 'count': '$completed', 'icon': Icons.task_alt_rounded, 'color': AppColors.successGreen},
@@ -391,7 +391,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
                   onSelected: (val) {
                     if (val) setState(() => _selectedFilterIndex = idx);
                   },
-                  selectedColor: AppColors.teal,
+                  selectedColor: AppColors.brand,
                   labelStyle: TextStyle(
                     color: isSelected ? Colors.white : AppColors.darkText,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
@@ -399,7 +399,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
                   ),
                   backgroundColor: Colors.white,
                   side: BorderSide(
-                    color: isSelected ? AppColors.teal : AppColors.borderLight,
+                    color: isSelected ? AppColors.brand : AppColors.borderLight,
                   ),
                 ),
               );
@@ -472,7 +472,7 @@ class _EquipmentMaintenanceScreenState extends State<EquipmentMaintenanceScreen>
                           style: const TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.teal,
+                            color: AppColors.brand,
                             letterSpacing: 0.4,
                           ),
                         ),

@@ -188,7 +188,7 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
                         style: const TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.teal,
+                          color: AppColors.brand,
                         ),
                       ),
                     ],
@@ -346,11 +346,11 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: allPassed
-            ? AppColors.teal.withValues(alpha: 0.08)
+            ? AppColors.brand.withValues(alpha: 0.08)
             : const Color(0xFFFFFBEB),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: allPassed ? AppColors.teal : const Color(0xFFFDE68A),
+          color: allPassed ? AppColors.brand : const Color(0xFFFDE68A),
         ),
       ),
       child: Column(
@@ -360,7 +360,7 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
             children: [
               Icon(
                 allPassed ? Icons.task_alt_rounded : Icons.info_outline_rounded,
-                color: allPassed ? AppColors.teal : const Color(0xFFD97706),
+                color: allPassed ? AppColors.brand : const Color(0xFFD97706),
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -372,7 +372,7 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: allPassed ? AppColors.teal : const Color(0xFF92400E),
+                    color: allPassed ? AppColors.brand : const Color(0xFF92400E),
                   ),
                 ),
               ),
@@ -397,7 +397,7 @@ class _SopDetailSheetState extends State<SopDetailSheet> {
                   icon: const Icon(Icons.draw_rounded, size: 18),
                   label: const Text('Sign Off & Authorize SOP Approval'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.teal,
+                    backgroundColor: AppColors.brand,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 13),
                     shape: RoundedRectangleBorder(

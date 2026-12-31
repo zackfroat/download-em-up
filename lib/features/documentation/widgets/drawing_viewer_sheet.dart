@@ -160,7 +160,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
       case StubWorkflowStage.drawingRetrieved:
         return _buildActionBox(
           icon: Icons.cloud_download_rounded,
-          color: AppColors.teal,
+          color: AppColors.brand,
           title: 'Approved Drawing Retrieved in System',
           description:
               'Approved AFC drawing is active. Download drawing file for offline reference at site, then identify correct stub setting number.',
@@ -189,7 +189,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
       case StubWorkflowStage.proceedConcreting:
         return _buildActionBox(
           icon: Icons.foundation_rounded,
-          color: AppColors.teal,
+          color: AppColors.brand,
           title: 'Setting Verified: Proceed with Stub Setting Concreting',
           description:
               'Superior verification passed! Site crew is cleared to pour concrete around stub template.',
@@ -200,7 +200,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
       case StubWorkflowStage.finalInspection:
         return _buildActionBox(
           icon: Icons.checklist_rtl_rounded,
-          color: AppColors.teal,
+          color: AppColors.brand,
           title: 'Concreting Poured: Conduct Final Inspection',
           description:
               'Check plumbness, diagonal tolerances, and stub setting coordinates post-concreting.',
@@ -315,7 +315,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
         children: [
           const Row(
             children: [
-              Icon(Icons.lock_rounded, color: AppColors.teal, size: 20),
+              Icon(Icons.lock_rounded, color: AppColors.brand, size: 20),
               SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -363,7 +363,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
                 icon: const Icon(Icons.key_rounded, size: 18),
                 label: const Text('Retrieve Drawing'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.teal,
+                  backgroundColor: AppColors.brand,
                   foregroundColor: Colors.white,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
@@ -384,9 +384,9 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppColors.tealLight,
+        color: AppColors.brandLight,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.tealBorder, width: 1.2),
+        border: Border.all(color: AppColors.brandBorder, width: 1.2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -394,14 +394,14 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
           const Row(
             children: [
               Icon(Icons.precision_manufacturing_rounded,
-                  color: AppColors.teal, size: 20),
+                  color: AppColors.brand, size: 20),
               SizedBox(width: 8),
               Text(
                 'Step 2: Enter Stub Setting Number into Theodolite Machine',
                 style: TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.tealDark,
+                  color: AppColors.brandDark,
                 ),
               ),
             ],
@@ -412,7 +412,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: AppColors.tealDark,
+              color: AppColors.brandDark,
             ),
           ),
           const SizedBox(height: 12),
@@ -439,7 +439,7 @@ class _DrawingViewerSheetState extends State<DrawingViewerSheet> {
                     'Entered into Theodolite. Submitted for Superior Verification!');
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.teal,
+                backgroundColor: AppColors.brand,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),

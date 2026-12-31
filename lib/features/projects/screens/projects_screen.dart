@@ -146,7 +146,7 @@ class _ProjectTile extends StatelessWidget {
         color: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: isSelected ? AppColors.teal : AppColors.borderLight, width: isSelected ? 1.6 : 1),
+          side: BorderSide(color: isSelected ? AppColors.brand : AppColors.borderLight, width: isSelected ? 1.6 : 1),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -166,7 +166,7 @@ class _ProjectTile extends StatelessWidget {
                     if (isSelected)
                       const Text(
                         'Current',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.teal),
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.brand),
                       ),
                   ],
                 ),

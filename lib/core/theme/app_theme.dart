@@ -9,9 +9,9 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: AppColors.offWhite,
-      primaryColor: AppColors.teal,
+      primaryColor: AppColors.brand,
       colorScheme: const ColorScheme.light(
-        primary: AppColors.teal,
+        primary: AppColors.brand,
         secondary: AppColors.darkText,
         tertiary: AppColors.warmAmber,
         surface: AppColors.surfaceWhite,
@@ -21,8 +21,8 @@ class AppTheme {
         onSurface: AppColors.darkText,
         outline: Color(0xFFCBD5E1),
         outlineVariant: AppColors.borderLight,
-        secondaryContainer: Color(0xFFCCFBF1),
-        onSecondaryContainer: AppColors.tealDark,
+        secondaryContainer: Color(0xFFFFEDD5),
+        onSecondaryContainer: AppColors.brandDark,
       ),
       fontFamily: 'Segoe UI',
       appBarTheme: const AppBarTheme(
@@ -69,7 +69,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.teal, width: 2),
+          borderSide: const BorderSide(color: AppColors.brand, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
@@ -82,7 +82,7 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.teal,
+          backgroundColor: AppColors.brand,
           foregroundColor: Colors.white,
           elevation: 0,
           shadowColor: Colors.transparent,
@@ -99,18 +99,18 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.teal,
+          foregroundColor: AppColors.brand,
           side: const BorderSide(color: Color(0xFFCBD5E1)),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: AppColors.teal,
+        backgroundColor: AppColors.brand,
         foregroundColor: Colors.white,
       ),
       chipTheme: ChipThemeData(
         backgroundColor: Colors.white,
-        selectedColor: AppColors.teal,
+        selectedColor: AppColors.brand,
         checkmarkColor: Colors.white,
         labelStyle: TextStyle(
           fontSize: 13,
@@ -124,7 +124,7 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.teal,
+          foregroundColor: AppColors.brand,
           textStyle: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,

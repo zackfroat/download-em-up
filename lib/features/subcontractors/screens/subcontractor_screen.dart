@@ -90,7 +90,7 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
           children: [
             SimpleDialogOption(
               onPressed: () => Navigator.pop(context, 'new'),
-              child: const Text('Register a new company', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.teal)),
+              child: const Text('Register a new company', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.brand)),
             ),
             for (final c in available)
               SimpleDialogOption(
@@ -132,13 +132,13 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
         actions: [
           IconButton(
             tooltip: 'View flowchart',
-            icon: const Icon(Icons.account_tree_outlined, color: AppColors.teal),
+            icon: const Icon(Icons.account_tree_outlined, color: AppColors.brand),
             onPressed: () => showDialog(context: context, builder: (_) => const SubcontractorFlowchartModal()),
           ),
           if (widget.isAdmin && settings != null)
             IconButton(
               tooltip: 'SPI scoring',
-              icon: const Icon(Icons.tune_rounded, color: AppColors.teal),
+              icon: const Icon(Icons.tune_rounded, color: AppColors.brand),
               onPressed: () async {
                 if (await showSpiSettingsForm(context, settings)) await _load();
               },
@@ -149,7 +149,7 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
       floatingActionButton: widget.isAdmin && _contracts != null
           ? FloatingActionButton.extended(
               onPressed: _register,
-              backgroundColor: AppColors.teal,
+              backgroundColor: AppColors.brand,
               foregroundColor: Colors.white,
               icon: const Icon(Icons.add_rounded),
               label: const Text('Add Subcontractor'),

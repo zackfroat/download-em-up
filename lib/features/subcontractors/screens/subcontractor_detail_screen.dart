@@ -117,8 +117,8 @@ class _SubcontractorDetailScreenState extends State<SubcontractorDetailScreen> {
           bottom: const TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,
-            labelColor: AppColors.teal,
-            indicatorColor: AppColors.teal,
+            labelColor: AppColors.brand,
+            indicatorColor: AppColors.brand,
             dividerColor: AppColors.borderLight,
             tabs: [Tab(text: 'Summary'), Tab(text: 'Safety'), Tab(text: 'Timeline'), Tab(text: 'Resources')],
           ),

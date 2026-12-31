@@ -40,17 +40,17 @@ extension DocControlStageDetails on DocControlStage {
       case DocControlStage.adminReceived:
         return const Color(0xFF64748B); // Slate
       case DocControlStage.uploadedToDms:
-        return AppColors.teal; // Sky Blue
+        return AppColors.inProgress;
       case DocControlStage.verifyingStatus:
-        return AppColors.teal; // Indigo
+        return AppColors.inProgress;
       case DocControlStage.resubmissionRequired:
         return const Color(0xFFEF4444); // Red
       case DocControlStage.maintainedCurrent:
-        return AppColors.teal; // Teal
+        return AppColors.inProgress;
       case DocControlStage.siteNotified:
         return const Color(0xFFF59E0B); // Amber
       case DocControlStage.downloadedOffline:
-        return AppColors.teal; // Purple
+        return AppColors.inProgress;
       case DocControlStage.activeConstruction:
         return AppColors.successGreen; // Emerald Green
     }

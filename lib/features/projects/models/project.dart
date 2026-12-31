@@ -3,7 +3,7 @@ import '../../../core/constants/colors.dart';
 
 enum ProjectStatus {
   planning('planning', 'Planning', AppColors.textMuted),
-  active('active', 'Active', AppColors.teal),
+  active('active', 'Active', AppColors.successGreen),
   onHold('on_hold', 'On Hold', Color(0xFFD97706)),
   completed('completed', 'Completed', Color(0xFF64748B));
 

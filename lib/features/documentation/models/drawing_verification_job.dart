@@ -46,17 +46,17 @@ extension StubWorkflowStageDetails on StubWorkflowStage {
       case StubWorkflowStage.enterAccessCode:
         return const Color(0xFF64748B); // Slate
       case StubWorkflowStage.drawingRetrieved:
-        return AppColors.teal; // Sky blue
+        return AppColors.inProgress;
       case StubWorkflowStage.theodoliteEntry:
-        return AppColors.teal; // Indigo
+        return AppColors.inProgress;
       case StubWorkflowStage.superiorVerification:
         return const Color(0xFFF59E0B); // Amber
       case StubWorkflowStage.correctionRequired:
         return const Color(0xFFEF4444); // Red
       case StubWorkflowStage.proceedConcreting:
-        return AppColors.teal; // Teal
+        return AppColors.inProgress;
       case StubWorkflowStage.finalInspection:
-        return AppColors.teal; // Purple
+        return AppColors.inProgress;
       case StubWorkflowStage.uploadRecords:
         return const Color(0xFFD97706); // Orange
       case StubWorkflowStage.submittedForApproval:

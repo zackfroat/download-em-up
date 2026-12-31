@@ -60,7 +60,7 @@ class ModuleAppBar extends StatelessWidget implements PreferredSizeWidget {
                     if (code != null)
                       TextSpan(
                         text: '$code  ',
-                        style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.teal),
+                        style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.brand),
                       ),
                     TextSpan(text: subtitle),
                   ]),

@@ -94,7 +94,7 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
           IconButton(
             tooltip: 'View Stub Setting Flowchart',
             icon: const Icon(Icons.account_tree_outlined,
-                color: AppColors.teal),
+                color: AppColors.brand),
             onPressed: _openStubFlowchart,
           ),
         ],
@@ -203,7 +203,7 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.teal : Colors.transparent,
+          color: isSelected ? AppColors.brand : Colors.transparent,
           borderRadius: BorderRadius.circular(9),
         ),
         child: Row(
@@ -275,8 +275,8 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
                     icon: const Icon(Icons.account_tree_rounded, size: 16),
                     label: const Text('View Flowchart'),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.teal,
-                      side: const BorderSide(color: AppColors.teal),
+                      foregroundColor: AppColors.brand,
+                      side: const BorderSide(color: AppColors.brand),
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 10),
                     ),
@@ -315,8 +315,8 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
                 icon: const Icon(Icons.account_tree_rounded, size: 16),
                 label: const Text('View Flowchart'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.teal,
-                  side: const BorderSide(color: AppColors.teal),
+                  foregroundColor: AppColors.brand,
+                  side: const BorderSide(color: AppColors.brand),
                   padding: const EdgeInsets.symmetric(
                       horizontal: 14, vertical: 10),
                 ),
@@ -434,7 +434,7 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.teal,
+                            color: AppColors.brand,
                           ),
                         ),
                       ],
@@ -542,7 +542,7 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.teal,
+                        color: AppColors.brand,
                       ),
                     ),
                     const Row(
@@ -553,12 +553,12 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.teal,
+                            color: AppColors.brand,
                           ),
                         ),
                         SizedBox(width: 4),
                         Icon(Icons.arrow_forward_rounded,
-                            size: 15, color: AppColors.teal),
+                            size: 15, color: AppColors.brand),
                       ],
                     ),
                   ],

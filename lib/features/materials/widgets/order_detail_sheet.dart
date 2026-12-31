@@ -155,7 +155,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
       case ProcurementWorkflowStage.poApproved:
         return _buildActionContainer(
           icon: Icons.payments_rounded,
-          color: AppColors.teal,
+          color: AppColors.brand,
           title: 'Finance Proceeding with Payment',
           description:
               'PO has been approved by management. Notify procurement to contact supplier and request proposed delivery date.',
@@ -175,7 +175,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
       case ProcurementWorkflowStage.supplierContacted:
         return _buildActionContainer(
           icon: Icons.phone_in_talk_rounded,
-          color: AppColors.teal,
+          color: AppColors.brand,
           title: 'Supplier Proposed Delivery Date Received',
           description:
               'Proposed Date: ${order.proposedDeliveryDate != null ? _formatDate(order.proposedDeliveryDate!) : "Pending"}.\nDiscuss proposed date with Site Project Team.',
@@ -292,7 +292,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
       case ProcurementWorkflowStage.deliveryScheduled:
         return _buildActionContainer(
           icon: Icons.local_shipping_rounded,
-          color: AppColors.teal,
+          color: AppColors.brand,
           title: 'Delivery Scheduled & Reminders Active',
           description:
               'Delivery scheduled for ${_formatDate(order.confirmedDeliveryDate ?? DateTime.now())}.\nCalendar notifications sent to project team and site PIC.',
@@ -311,9 +311,9 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
         return Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            color: AppColors.tealLight,
+            color: AppColors.brandLight,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.tealBorder, width: 1.2),
+            border: Border.all(color: AppColors.brandBorder, width: 1.2),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -321,14 +321,14 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
               const Row(
                 children: [
                   Icon(Icons.inventory_rounded,
-                      color: AppColors.teal, size: 22),
+                      color: AppColors.brand, size: 22),
                   SizedBox(width: 10),
                   Text(
                     'Site Stock Take & Inspection',
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.tealDark,
+                      color: AppColors.brandDark,
                     ),
                   ),
                 ],
@@ -336,7 +336,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
               const SizedBox(height: 6),
               const Text(
                 'Site team conducts physical count and verifies actual count against PO & Delivery Order (DO).',
-                style: TextStyle(fontSize: 13, color: AppColors.tealDark),
+                style: TextStyle(fontSize: 13, color: AppColors.brandDark),
               ),
               const SizedBox(height: 16),
               LayoutBuilder(
@@ -805,7 +805,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
       children: [
         Icon(
           isDone ? Icons.check_circle_rounded : Icons.radio_button_unchecked,
-          color: isDone ? AppColors.teal : AppColors.textSubtle,
+          color: isDone ? AppColors.brand : AppColors.textSubtle,
           size: 20,
         ),
         const SizedBox(width: 10),
@@ -1011,7 +1011,7 @@ class _OrderDetailSheetState extends State<OrderDetailSheet> {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.attachment_rounded, color: AppColors.teal),
+                  Icon(Icons.attachment_rounded, color: AppColors.brand),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(

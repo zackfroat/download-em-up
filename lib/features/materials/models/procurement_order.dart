@@ -59,15 +59,15 @@ extension ProcurementWorkflowStageDetails on ProcurementWorkflowStage {
   Color get badgeColor {
     switch (this) {
       case ProcurementWorkflowStage.poApproved:
-        return AppColors.teal; // Indigo
+        return AppColors.inProgress;
       case ProcurementWorkflowStage.supplierContacted:
-        return AppColors.teal; // Sky blue
+        return AppColors.inProgress;
       case ProcurementWorkflowStage.siteReadinessCheck:
         return const Color(0xFFF59E0B); // Amber
       case ProcurementWorkflowStage.deliveryScheduled:
-        return AppColors.teal; // Teal
+        return AppColors.inProgress;
       case ProcurementWorkflowStage.siteStockTake:
-        return AppColors.teal; // Purple
+        return AppColors.inProgress;
       case ProcurementWorkflowStage.shortageHandling:
         return const Color(0xFFEF4444); // Error Red
       case ProcurementWorkflowStage.doVerification:
