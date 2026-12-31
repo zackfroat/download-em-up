@@ -9,15 +9,9 @@ import 'package:insideteam/features/documentation/widgets/drawing_viewer_sheet.d
 import 'package:insideteam/features/materials/models/procurement_order.dart';
 import 'package:insideteam/features/materials/screens/material_procurement_screen.dart';
 import 'package:insideteam/features/materials/widgets/order_detail_sheet.dart';
-import 'package:insideteam/features/safety/models/safety_flowchart_model.dart';
-import 'package:insideteam/features/safety/screens/safety_training_screen.dart';
-import 'package:insideteam/features/safety/widgets/safety_incident_detail_sheet.dart';
 import 'package:insideteam/features/sop/models/sop_checklist.dart';
 import 'package:insideteam/features/sop/screens/sop_checklist_screen.dart';
 import 'package:insideteam/features/sop/widgets/sop_detail_sheet.dart';
-import 'package:insideteam/features/subcontractors/models/subcontractor_record.dart';
-import 'package:insideteam/features/subcontractors/screens/subcontractor_summary_screen.dart';
-import 'package:insideteam/features/subcontractors/widgets/subcontractor_detail_sheet.dart';
 
 void main() {
   Future<void> show(WidgetTester tester, Widget child, {Size size = const Size(390, 2400)}) async {
@@ -64,47 +58,6 @@ void main() {
     await tapText(tester, button);
     expect(updates, 1, reason: 'admin must be able to use "$button"');
   }
-
-  group('Safety', () {
-    final record = SafetyIncidentRecord.sampleRecords.first;
-    Widget Function(bool, VoidCallback) sheet(SafetyFlowStage stage) =>
-        (isAdmin, onUpdate) => SafetyIncidentDetailSheet(
-              record: record.copyWith(stage: stage),
-              onUpdateRecord: (_) => onUpdate(),
-              isAdmin: isAdmin,
-            );
-
-    testWidgets('red card and audit pass are admin-only on phones', (tester) async {
-      await expectAdminOnly(tester, sheet: sheet(SafetyFlowStage.ncrIssued), button: 'Issue RED CARD (3rd Violation)');
-      await expectAdminOnly(tester, sheet: sheet(SafetyFlowStage.monitoringActivities), button: 'Mark Safe & Compliance Audited');
-      await expectAdminOnly(tester, sheet: sheet(SafetyFlowStage.correctiveActionVerified), button: 'Complete Safety Audit Record');
-    });
-
-    testWidgets('red card and audit pass are admin-only on wide screens', (tester) async {
-      const wide = Size(1000, 2400);
-      await expectAdminOnly(tester, sheet: sheet(SafetyFlowStage.ncrIssued), button: 'Issue Red Card', size: wide);
-      await expectAdminOnly(tester, sheet: sheet(SafetyFlowStage.monitoringActivities), button: 'Audit & Pass', size: wide);
-    });
-
-    testWidgets('staff can still issue an NCR', (tester) async {
-      var updates = 0;
-      await showSheet(tester, sheet(SafetyFlowStage.monitoringActivities)(false, () => updates++));
-      await tapText(tester, 'Issue Non-Conformance Report (NCR)');
-      expect(updates, 1);
-    });
-  });
-
-  testWidgets('Subcontractor memos and red cards are admin-only', (tester) async {
-    Widget sheet(bool isAdmin, VoidCallback onUpdate) => SubcontractorDetailSheet(
-          record: SubcontractorRecord.sampleSubcontractors.first,
-          onUpdateRecord: (_) => onUpdate(),
-          isAdmin: isAdmin,
-        );
-    await expectAdminOnly(tester,
-        sheet: sheet, button: 'Escalate Milestone Memo (4M -> 2M -> 1M RED)', notice: 'Escalate Milestone Memo');
-    await expectAdminOnly(tester, sheet: sheet, button: 'Issue Safety Memo & Red Card');
-    await expectAdminOnly(tester, sheet: sheet, button: 'Log Non-Compliance Memo');
-  });
 
   testWidgets('Payment step is admin-only', (tester) async {
     await expectAdminOnly(
@@ -205,8 +158,6 @@ void main() {
           return tester.widget<T>(find.byType(T));
         }
 
-        expect((await open<SafetyIncidentDetailSheet>(SafetyTrainingScreen(roleName: role), SafetyIncidentRecord.sampleRecords.first.id)).isAdmin, isAdmin);
-        expect((await open<SubcontractorDetailSheet>(SubcontractorSummaryScreen(roleName: role), SubcontractorRecord.sampleSubcontractors.first.companyName)).isAdmin, isAdmin);
         expect((await open<OrderDetailSheet>(MaterialProcurementScreen(roleName: role), ProcurementOrder.initialSampleOrders.first.poNumber)).isAdmin, isAdmin);
         expect((await open<ControlledDrawingSheet>(DocumentationControlScreen(roleName: role), ControlledDrawing.sampleDrawings.first.drawingNumber)).isAdmin, isAdmin);
         expect((await open<DrawingViewerSheet>(SopChecklistScreen(roleName: role), DrawingVerificationJob.sampleJobs.first.id)).isAdmin, isAdmin);

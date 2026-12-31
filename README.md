@@ -113,7 +113,7 @@ flutter build web --release --dart-define-from-file=config/supabase.json
 2. Add accounts under Authentication > Users. Every new account starts as staff with no projects.
 3. Make the first admin in the SQL Editor: `update public.user_profiles set role = 'admin' where email = 'you@example.com';`
 
-Projects, staff assignments and job drawings are stored in Supabase, and the database enforces who can see them. The other modules still show sample data. `config/supabase.json` holds only the public URL and publishable key; never put a secret or service_role key there.
+Projects, staff assignments, job drawings and subcontractor records (safety, timeline, resources and SPI) are stored in Supabase, and the database enforces who can see them. The other modules still show sample data. `config/supabase.json` holds only the public URL and publishable key; never put a secret or service_role key there.
 
 ---
 
