@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../auth/models/user_profile.dart';
 import '../widgets/dashboard_body.dart';
 
-/// Staff Dashboard Screen
+/// Dashboard for every role except admin
 class StaffDashboardScreen extends StatelessWidget {
   final UserProfile user;
   final VoidCallback onSignOut;
@@ -18,7 +18,7 @@ class StaffDashboardScreen extends StatelessWidget {
     return DashboardBody(
       user: user,
       onSignOut: onSignOut,
-      roleBadgeTitle: 'Staff',
+      roleBadgeTitle: user.role.displayName,
       summaryGreeting: 'Welcome to your Site Operations Hub',
       summaryTagline: 'Build Safer. Work Smarter. Together.',
     );

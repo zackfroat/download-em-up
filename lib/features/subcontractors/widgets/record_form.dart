@@ -3,7 +3,10 @@ import '../../../core/constants/colors.dart';
 import '../../projects/services/project_repository.dart';
 import '../models/subcontractor.dart';
 
-enum FieldType { text, multiline, number, date, choice }
+/// [money] gives the amount as text, such as "12.50", so no sen are lost.
+enum FieldType { text, multiline, number, money, date, choice }
+
+final moneyPattern = RegExp(r'^\d{1,10}(\.\d{1,2})?$');
 
 class FormFieldSpec {
   final String key;
@@ -128,15 +131,22 @@ class _RecordFormState extends State<_RecordForm> {
             ),
           ),
         );
-      case FieldType.text || FieldType.multiline || FieldType.number:
+      case FieldType.text || FieldType.multiline || FieldType.number || FieldType.money:
         return TextFormField(
           initialValue: f.initial?.toString(),
           maxLines: f.type == FieldType.multiline ? 3 : 1,
-          keyboardType: f.type == FieldType.number ? TextInputType.number : null,
+          keyboardType: switch (f.type) {
+            FieldType.number => TextInputType.number,
+            FieldType.money => const TextInputType.numberWithOptions(decimal: true),
+            _ => null,
+          },
           decoration: decoration,
           validator: (_) =>
               required(_values[f.key]) ??
-              (f.type == FieldType.number && _values[f.key] is String ? 'Enter a whole number, 0 or more' : null),
+              (f.type == FieldType.number && _values[f.key] is String ? 'Enter a whole number, 0 or more' : null) ??
+              (f.type == FieldType.money && _values[f.key] != null && !moneyPattern.hasMatch('${_values[f.key]}')
+                  ? 'Enter an amount such as 1250.00'
+                  : null),
           onChanged: (text) {
             final trimmed = text.trim();
             final number = f.type == FieldType.number ? int.tryParse(trimmed) : null;

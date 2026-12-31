@@ -9,7 +9,7 @@ import '../../documentation/screens/documentation_control_screen.dart';
 import '../../sop/screens/sop_checklist_screen.dart';
 import '../../equipment/screens/equipment_maintenance_screen.dart';
 import '../../subcontractors/screens/subcontractor_screen.dart';
-import '../../budget/screens/budget_tracking_screen.dart';
+import '../../budget/screens/budget_screen.dart';
 import '../../../core/widgets/app_footer.dart';
 import '../../projects/widgets/current_project_card.dart';
 import 'dashboard_header.dart';
@@ -37,7 +37,8 @@ class DashboardBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final modules = DashboardModule.standardModules;
+    // Finance has no access to site records, so it gets the budget module only.
+    final modules = DashboardModule.standardModules.where((m) => !user.role.isFinance || m.id == 4).toList();
 
     return Scaffold(
       backgroundColor: AppColors.offWhite,
@@ -188,9 +189,7 @@ class DashboardBody extends StatelessWidget {
                 if (module.id == 4) {
                   Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (context) => BudgetTrackingScreen(
-                        roleName: roleBadgeTitle,
-                      ),
+                      builder: (context) => BudgetScreen(user: user),
                     ),
                   );
                   return;

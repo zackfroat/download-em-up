@@ -49,10 +49,10 @@ class DashboardModule {
         ),
         const DashboardModule(
           id: 4,
-          title: 'Budget Tracking Dashboard & Monthly Cost Review',
+          title: 'Budget Monitoring & Monthly Review',
           shortCode: 'MOD-04',
           description:
-              'Comprehensive project budgeting, milestone disbursements, expense variance, and monthly cost reviews.',
+              'Expense claims, Finance verification, monthly budgets, and monthly and yearly reviews.',
           icon: Icons.query_stats_rounded,
           accentColor: AppColors.brand,
           lightBackgroundColor: AppColors.brandLight,

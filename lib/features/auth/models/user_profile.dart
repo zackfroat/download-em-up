@@ -30,8 +30,7 @@ class UserProfile {
 
   /// Formatted identifier string for UI (e.g. "Staff ID: D1CDIM2625C")
   String get formattedId {
-    final prefix = role.isAdmin ? 'Admin ID' : 'Staff ID';
-    return '$prefix: $employeeId';
+    return '${role.displayName} ID: $employeeId';
   }
 
   factory UserProfile.fromMap(Map<String, dynamic> map, {String? fallbackEmail}) {
