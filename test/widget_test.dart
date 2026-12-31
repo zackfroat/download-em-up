@@ -64,7 +64,7 @@ void main() {
     expect(find.text('Please enter your Email or Staff/Admin ID'), findsOneWidget);
   });
 
-  testWidgets('Staff login authenticates and redirects to Staff Dashboard with 8 modules', (WidgetTester tester) async {
+  testWidgets('Staff login authenticates and redirects to Staff Dashboard with 7 modules', (WidgetTester tester) async {
     setDeviceSize(tester);
     await tester.pumpWidget(const InsideTeamApp());
     await tester.pump(const Duration(milliseconds: 2000));
@@ -91,7 +91,7 @@ void main() {
     expect(find.text('Staff'), findsWidgets);
     expect(find.text(AppStrings.workspaceHeading), findsOneWidget);
 
-    // Verify all 8 dashboard modules are rendered
+    // Verify all dashboard modules are rendered
     for (final module in DashboardModule.standardModules) {
       expect(find.text(module.title), findsOneWidget);
     }
@@ -127,7 +127,7 @@ void main() {
     expect(find.text('Admin'), findsWidgets);
     expect(find.text('Project Directorate & Executive Overview'), findsOneWidget);
 
-    // Verify all 8 dashboard modules are present on admin dashboard
+    // Verify all dashboard modules are present on admin dashboard
     for (final module in DashboardModule.standardModules) {
       expect(find.text(module.title), findsOneWidget);
     }

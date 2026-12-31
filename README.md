@@ -27,15 +27,14 @@ The earlier Android build remains available as [v0.0.1 (APK)](https://github.com
 
 ## 🚀 Key Modules & Capabilities
 
-InsideTeam features 8 core operational modules with role-based permissions (Staff vs Admin):
+InsideTeam features 7 core operational modules with role-based permissions (Staff vs Admin):
 
 | Module Code | Module Name | Description & Key Functions |
 | :--- | :--- | :--- |
-| **MOD-01** | **Safety & Training** | Site safety induction, monthly safety campaigns, incident logging, NCR tracking, and interactive safety workflow audit flowcharts. |
 | **MOD-02** | **Document Control** | Controlled engineering drawings, verification approval stages, version revisions, and document distribution registers. |
 | **MOD-03** | **SOP & Compliance** | Quality assurance checklists, step-by-step Standard Operating Procedures, verification sign-offs, and site audits. |
 | **MOD-04** | **Budget Tracking & Cost Review** | Work package budget breakdown, financial variance analytics, monthly disbursement reviews with Director sign-off gating. |
-| **MOD-05** | **Subcontractor Management** | Subcontractor performance scoring (SPI), contract timeline milestones, machinery/manpower compliance memos, and SLA tracking. |
+| **MOD-05** | **Subcontractor Safety & Performance** | Site safety induction, campaigns, NCRs and red cards. Subcontractor performance scoring (SPI), contract timeline milestones, machinery/manpower compliance memos, and SLA tracking. |
 | **MOD-06** | **Material Procurement** | Procurement order tracking, automated step-by-step workflow pipeline, supplier verification, and delivery receiving. |
 | **MOD-07** | **Equipment & Maintenance** | Machinery & tools registry, preventative maintenance schedules, operational status, and certification renewal alerts. |
 | **MOD-08** | **Site Progress & Scheduling** | Milestone tracking, baseline progress comparisons, project calendar synchronization, and delay mitigations. |
