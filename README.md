@@ -33,7 +33,7 @@ InsideTeam features 7 core operational modules with role-based permissions (Staf
 | :--- | :--- | :--- |
 | **MOD-02** | **Document Control** | Controlled engineering drawings, verification approval stages, version revisions, and document distribution registers. |
 | **MOD-03** | **SOP & Compliance** | Quality assurance checklists, step-by-step Standard Operating Procedures, verification sign-offs, and site audits. |
-| **MOD-04** | **Budget Tracking & Cost Review** | Work package budget breakdown, financial variance analytics, monthly disbursement reviews with Director sign-off gating. |
+| **MOD-04** | **Budget Monitoring & Monthly Review** | Expense claims with receipts, Finance verification, monthly budgets per project, graphs, monthly and yearly reviews with PDF and Excel export. |
 | **MOD-05** | **Subcontractor Safety & Performance** | Site safety induction, campaigns, NCRs and red cards. Subcontractor performance scoring (SPI), contract timeline milestones, machinery/manpower compliance memos, and SLA tracking. |
 | **MOD-06** | **Material Procurement** | Procurement order tracking, automated step-by-step workflow pipeline, supplier verification, and delivery receiving. |
 | **MOD-07** | **Equipment & Maintenance** | Machinery & tools registry, preventative maintenance schedules, operational status, and certification renewal alerts. |
@@ -43,8 +43,9 @@ InsideTeam features 7 core operational modules with role-based permissions (Staf
 
 ## 🔐 Role-Based Access Control (RBAC)
 
-- **Staff**: day-to-day site work, such as completing checklists, issuing NCRs, creating orders and drawings, recording deliveries and shortages, and handling equipment maintenance. Budgets are read-only.
-- **Admin**: everything staff can do, plus SOP and engineering sign-off, safety audit passes, red cards, subcontractor memos, construction authorization, the procurement payment step, budget changes and monthly disbursement sign-off.
+- **Staff**: day-to-day site work, such as completing checklists, issuing NCRs, creating orders and drawings, recording deliveries and shortages, and handling equipment maintenance. They send expense claims and see only their own.
+- **Admin**: everything staff can do, plus SOP and engineering sign-off, safety audit passes, red cards, subcontractor memos, construction authorization, the procurement payment step, monthly budgets and monthly budget reviews. Admins cannot verify claims.
+- **Finance**: checks paper receipts and verifies, rejects or undoes claims from every project, and reads the budget reviews. It opens Budget Monitoring only.
 
 Project access is enforced by Supabase Row Level Security. The other module checks run in the app only, so enforce them in Supabase too before those modules hold real data.
 
@@ -111,8 +112,9 @@ flutter build web --release --dart-define-from-file=config/supabase.json
 1. Run the files in `supabase/migrations/` in number order in the Supabase SQL Editor.
 2. Add accounts under Authentication > Users. Every new account starts as staff with no projects.
 3. Make the first admin in the SQL Editor: `update public.user_profiles set role = 'admin' where email = 'you@example.com';`
+4. Make at least one Finance account the same way with `role = 'finance'`. Only Finance can verify claims, and never their own, so two accounts are needed if Finance staff also claim.
 
-Projects, staff assignments, job drawings and subcontractor records (safety, timeline, resources and SPI) are stored in Supabase, and the database enforces who can see them. The other modules still show sample data. `config/supabase.json` holds only the public URL and publishable key; never put a secret or service_role key there.
+Projects, staff assignments, job drawings, subcontractor records (safety, timeline, resources and SPI), and expense claims, receipts and budgets are stored in Supabase, and the database enforces who can see them. The other modules still show sample data. `config/supabase.json` holds only the public URL and publishable key; never put a secret or service_role key there.
 
 ---
 

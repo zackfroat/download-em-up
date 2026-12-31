@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/colors.dart';
 import '../../../core/widgets/app_footer.dart';
+import '../../auth/services/auth_service.dart';
 import '../models/project.dart';
 import '../services/project_service.dart';
 import '../widgets/project_form_dialog.dart';
@@ -52,7 +53,7 @@ class ProjectsScreen extends StatelessWidget {
             ),
         ],
       ),
-      bottomNavigationBar: AppFooter(roleName: isAdmin ? 'Admin' : 'Staff'),
+      bottomNavigationBar: AppFooter(roleName: AuthService().currentUser?.role.displayName ?? (isAdmin ? 'Admin' : 'Staff')),
       body: ListenableBuilder(
         listenable: service,
         builder: (context, _) {
