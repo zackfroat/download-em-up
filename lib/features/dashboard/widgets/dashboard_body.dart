@@ -8,8 +8,8 @@ import '../../materials/screens/material_procurement_screen.dart';
 import '../../documentation/screens/documentation_control_screen.dart';
 import '../../sop/screens/sop_checklist_screen.dart';
 import '../../equipment/screens/equipment_maintenance_screen.dart';
-import '../../safety/screens/safety_training_screen.dart';
-import '../../subcontractors/screens/subcontractor_summary_screen.dart';
+import '../../subcontractors/screens/subcontractor_detail_screen.dart';
+import '../../subcontractors/screens/subcontractor_screen.dart';
 import '../../budget/screens/budget_tracking_screen.dart';
 import '../../../core/widgets/app_footer.dart';
 import '../../projects/widgets/current_project_card.dart';
@@ -228,8 +228,9 @@ class DashboardBody extends StatelessWidget {
                 if (module.id == 1) {
                   Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (context) => SafetyTrainingScreen(
-                        roleName: roleBadgeTitle,
+                      builder: (context) => SubcontractorScreen(
+                        isAdmin: user.role.isAdmin,
+                        initialTab: SubcontractorTab.safety,
                       ),
                     ),
                   );
@@ -268,8 +269,8 @@ class DashboardBody extends StatelessWidget {
                 if (module.id == 5) {
                   Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (context) => SubcontractorSummaryScreen(
-                        roleName: roleBadgeTitle,
+                      builder: (context) => SubcontractorScreen(
+                        isAdmin: user.role.isAdmin,
                       ),
                     ),
                   );

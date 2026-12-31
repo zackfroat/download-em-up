@@ -80,6 +80,7 @@ Future<T> guardSupabase<T>(
     throw ProjectException(switch (e.code) {
       '23505' => duplicateMessage,
       '42501' || 'PGRST116' => 'Your account is not allowed to do this.',
+      '23514' => 'One of the values is not allowed. Check the form and try again.',
       'PGRST202' || 'PGRST205' => 'The database has not been set up for this yet.',
       'P0001' => e.message,
       _ => 'The database rejected the request: ${e.message}',

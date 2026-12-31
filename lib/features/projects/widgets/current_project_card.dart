@@ -88,7 +88,7 @@ class _CurrentProjectCardState extends State<CurrentProjectCard> {
                         ),
                         const SizedBox(height: 3),
                         const Text(
-                          'Job Drawings (in SOP) belong to this project. Other module records are sample data.',
+                          'Safety, subcontractors and Job Drawings (in SOP) belong to this project. Other records are sample data.',
                           style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
                         ),
                       ],
