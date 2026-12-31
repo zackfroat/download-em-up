@@ -8,6 +8,9 @@ import 'package:insideteam/features/subcontractors/screens/subcontractor_detail_
 import 'package:insideteam/features/subcontractors/screens/subcontractor_screen.dart';
 import 'package:insideteam/features/subcontractors/services/subcontractor_api.dart';
 import 'package:insideteam/features/subcontractors/services/summary_report.dart';
+import 'package:insideteam/features/subcontractors/screens/subcontractor_audit_screen.dart';
+import 'package:insideteam/features/subcontractors/screens/subcontractor_company_screen.dart';
+import 'package:insideteam/features/subcontractors/widgets/spi_trend.dart';
 
 DbRow contract({DbRow performance = const {}, DbRow extra = const {}}) => {
       'id': 'c1', 'contract_number': 'C-1', 'start_date': '2026-01-01', 'completion_date': '2027-12-31',
@@ -31,9 +34,14 @@ void main() {
     SubcontractorApi.rpc = (function, params) async {
       calls.add((function, params));
       return switch (function) {
-        'sub_overview' => <String, dynamic>{'contracts': [current], 'settings': <String, dynamic>{'weight_safety': 40}},
+        'sub_dashboard' => <String, dynamic>{'contracts': [current], 'settings': <String, dynamic>{'weight_safety': 40}},
         'sub_detail' => current,
         'sub_companies' => <dynamic>[],
+        'sub_company' => <String, dynamic>{...current['company'] as DbRow, 'contracts': [current]},
+        'sub_audit' => <dynamic>[
+            <String, dynamic>{'id': 2, 'changed_at': '2026-12-30T02:00:00Z', 'user_name': 'Test Admin', 'table_name': 'subcontractor_contracts',
+              'action': 'UPDATE', 'old_values': <String, dynamic>{'required_manpower': 10}, 'new_values': <String, dynamic>{'required_manpower': 1}},
+          ],
         _ => null,
       };
     };
@@ -78,6 +86,8 @@ void main() {
     expect(find.text('Mega <Piling>'), findsOneWidget);
     expect(find.text('Add Subcontractor'), findsNothing);
     expect(find.byTooltip('SPI scoring'), findsNothing);
+    expect(find.text('Change History'), findsNothing);
+    expect(find.text('Download Report'), findsOneWidget);
   });
 
   testWidgets('safety actions follow the role', (tester) async {
@@ -124,6 +134,62 @@ void main() {
     await pump(tester, detail(isAdmin: true, tab: SubcontractorTab.safety));
     expect(find.textContaining('Excluded from this site'), findsOneWidget);
     expect(find.text('Add Record'), findsNothing);
+  });
+
+  final full = <String, dynamic>{
+    'project': 'Tower', 'completion_date': '2026-01-15', 'open_ncrs': 1, 'inspections_passed': 2, 'inspections_failed': 1,
+    'memos_issued': ['4M'], 'plan_actions': ['Retrain <crew>'],
+    'red_cards': [<String, dynamic>{'record_date': '2026-03-01', 'details': 'Fighting', 'worker_name': 'Abu', 'worker_id': 'W2'}],
+    'open_items': [<String, dynamic>{'kind': 'ncr', 'details': 'No harness', 'status': 'open', 'due_date': '2026-01-01'}],
+    'trend': [<String, dynamic>{'date': '2026-01-01', 'spi': 80}, <String, dynamic>{'date': '2026-01-02', 'spi': null}, <String, dynamic>{'date': '2026-02-01', 'spi': 92.5}],
+  };
+
+  testWidgets('company profile gathers actions, Red Cards and trend; only admins change it', (tester) async {
+    current = contract(extra: full);
+    await pump(tester, const SubcontractorCompanyScreen(companyId: 's1', companyName: 'Mega', isAdmin: false));
+    expect(find.text('Tower: NCR, overdue'), findsOneWidget);
+    expect(find.text('Tower: 2M Red Memo not issued'), findsOneWidget);
+    expect(find.text('Tower: 4M Red Memo not issued'), findsNothing);
+    expect(find.text('Tower: Abu (W2)'), findsOneWidget);
+    expect(find.textContaining('Up 12.5'), findsOneWidget);
+    expect(find.text('Mark as Inactive'), findsNothing);
+    expect(find.text('Change History'), findsNothing);
+
+    await pump(tester, const SubcontractorCompanyScreen(companyId: 's1', companyName: 'Mega', isAdmin: true));
+    await tap(tester, find.text('Mark as Inactive'));
+    await tester.enterText(find.widgetWithText(TextFormField, 'Reason'), 'Closed down');
+    await tap(tester, find.widgetWithText(ElevatedButton, 'Mark as Inactive'));
+    expect(calls.singleWhere((c) => c.$1 == 'sub_set_active').$2, {'p_company': 's1', 'p_active': false, 'p_reason': 'Closed down'});
+  });
+
+  testWidgets('change history shows the old and new value', (tester) async {
+    await pump(tester, const SubcontractorAuditScreen(title: 'Mega', companyId: 's1'));
+    expect(find.text('Contract changed'), findsOneWidget);
+    expect(find.text('Required manpower: 10 → 1'), findsOneWidget);
+  });
+
+  testWidgets('training needs a worker and reaches the safety passport', (tester) async {
+    current = contract(extra: {
+      'safety_records': [
+        <String, dynamic>{'id': 'r2', 'kind': 'training', 'record_date': '2026-06-01', 'details': 'Working at height', 'worker_name': 'Ali', 'worker_id': 'w1', 'expires_on': '2099-01-01'},
+        <String, dynamic>{'id': 'r1', 'kind': 'induction', 'record_date': '2026-01-05', 'details': 'Site', 'worker_name': 'Ali', 'worker_id': 'W1', 'expires_on': '2026-02-01'},
+      ],
+    });
+    await pump(tester, detail(isAdmin: false, tab: SubcontractorTab.safety));
+    expect(find.text('Ali (w1)'), findsOneWidget);
+    expect(find.textContaining('EXPIRED 1/2/2026'), findsWidgets);
+    await tap(tester, find.widgetWithText(OutlinedButton, 'Training'));
+    await tap(tester, find.widgetWithText(ElevatedButton, 'Save'));
+    expect(find.text('Worker Name required'), findsOneWidget);
+  });
+
+  test('project report escapes text and lists outstanding work', () {
+    final html = buildProjectReport([SubcontractorContract.fromMap(contract(extra: full))], 'P & Q');
+    for (final text in ['P &amp; Q', 'Mega &lt;Piling&gt;', 'No harness', 'Retrain &lt;crew&gt;', 'Fighting']) {
+      expect(html, contains(text));
+    }
+    expect(html, isNot(contains('null')));
+    expect(trendPoints(full['trend'].cast<DbRow>() as List<DbRow>).length, 2);
   });
 
   test('memo dates stay inside short months', () {

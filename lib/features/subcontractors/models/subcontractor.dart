@@ -55,6 +55,8 @@ class Performance {
         manpower = map['manpower'] as int?,
         machinery = map['machinery'] as int?;
 
+  bool get isBehind => actual != null && actual! < planned;
+
   static double? _double(Object? value) => (value as num?)?.toDouble();
 }
 
@@ -78,6 +80,33 @@ class SubcontractorContract {
   int get requiredManpower => row['required_manpower'] as int;
   int get requiredMachinery => row['required_machinery'] as int;
   bool get isCompleted => row['completed_on'] != null;
+  bool get isInactive => company['inactive_on'] != null;
+  String get projectName => row['project'] as String? ?? '';
+
+  // Filled in on the dashboard and company profile.
+  int get openNcrs => row['open_ncrs'] as int? ?? 0;
+  int get inspectionsPassed => row['inspections_passed'] as int? ?? 0;
+  int get inspectionsFailed => row['inspections_failed'] as int? ?? 0;
+
+  /// Memos (4, 2 or 1 months) that can be issued now and have not been.
+  List<int> get memosDue {
+    if (isCompleted) return const [];
+    final issued = (row['memos_issued'] as List?) ?? [for (final m in rows('memos')) m['stage']];
+    return [
+      for (final m in const [4, 2, 1])
+        if (!issued.contains('${m}M') && !DateTime.now().isBefore(memoDue(m))) m,
+    ];
+  }
+
+  /// One passport per worker, from their inductions, training and violations.
+  List<WorkerPassport> get workers {
+    final byId = <String, List<DbRow>>{};
+    for (final r in rows('safety_records')) {
+      final id = r['worker_id'] as String?;
+      if (id != null && r['voided_at'] == null) (byId[id.toLowerCase()] ??= []).add(r);
+    }
+    return [for (final records in byId.values) WorkerPassport(records)]..sort((a, b) => a.name.compareTo(b.name));
+  }
 
   /// Record lists; filled in only when the contract is opened.
   List<DbRow> rows(String key) => ((row[key] as List?) ?? const []).cast<DbRow>();
@@ -89,6 +118,46 @@ class SubcontractorContract {
     return DateTime(end.year, end.month - monthsBefore, end.day < lastDay ? end.day : lastDay);
   }
 }
+
+/// A worker's safety record on one contract. [records] is newest first.
+class WorkerPassport {
+  final List<DbRow> records;
+
+  WorkerPassport(this.records);
+
+  Iterable<DbRow> _of(String kind) => records.where((r) => r['kind'] == kind);
+
+  String get id => records.first['worker_id'] as String;
+  String get name => records.map((r) => r['worker_name'] as String?).nonNulls.firstOrNull ?? id;
+  DbRow? get induction => _of('induction').firstOrNull;
+  List<DbRow> get training => _of('training').toList();
+  int get violations => _of('ncr').length;
+  bool get hasRedCard => _of('red_card').isNotEmpty;
+}
+
+const safetyKinds = {
+  'induction': 'Induction',
+  'training': 'Training',
+  'campaign': 'Monthly Campaign',
+  'inspection': 'Inspection',
+  'hazard': 'Hazard',
+  'ncr': 'NCR',
+  'red_card': 'Red Card',
+};
+
+bool _isPast(Object? date) {
+  if (date == null) return false;
+  final now = DateTime.now();
+  return DateTime.parse(date as String).isBefore(DateTime(now.year, now.month, now.day));
+}
+
+/// An open hazard or NCR past its fix-by date.
+bool isOverdue(DbRow record) => record['status'] != 'closed' && _isPast(record['due_date']);
+
+/// "expires 1/2/2027", "EXPIRED 1/2/2026", or "no expiry date".
+String expiryLabel(DbRow record) => record['expires_on'] == null
+    ? 'no expiry date'
+    : '${_isPast(record['expires_on']) ? 'EXPIRED' : 'expires'} ${formatDate(record['expires_on'])}';
 
 String formatScore(double? score) => score == null ? '-' : score.toStringAsFixed(1);
 

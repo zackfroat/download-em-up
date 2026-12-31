@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import '../../../core/constants/colors.dart';
 import '../../projects/services/project_repository.dart';
@@ -8,7 +6,9 @@ import '../services/subcontractor_api.dart';
 import '../services/summary_report.dart';
 import '../widgets/contract_form.dart';
 import '../widgets/record_form.dart';
+import '../widgets/spi_trend.dart';
 import '../widgets/sub_widgets.dart';
+import 'subcontractor_company_screen.dart';
 
 enum SubcontractorTab { summary, safety, timeline, resources }
 
@@ -96,8 +96,7 @@ class _SubcontractorDetailScreenState extends State<SubcontractorDetailScreen> {
 
   Future<void> _saveSummary(SubcontractorContract c) async {
     try {
-      final name = '${c.companyName.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-')}-summary.html';
-      await XFile.fromData(utf8.encode(buildSummaryReport(c, widget.projectName)), name: name, mimeType: 'text/html').saveTo(name);
+      await saveReport(c.companyName, buildSummaryReport(c, widget.projectName));
     } catch (_) {
       if (mounted) setState(() => _error = 'This device could not save the file.');
     }
@@ -189,6 +188,11 @@ class _SubcontractorDetailScreenState extends State<SubcontractorDetailScreen> {
             child: Text('Grade A or B needs at least one record in all three tracks.', style: subMuted),
           ),
       ]),
+      for (final m in c.memosDue)
+        SubNotice(
+          'The ${m}M Red Memo date has passed and it is not issued. ${widget.isAdmin ? 'Issue it on the Timeline tab.' : 'An admin issues it.'}',
+          color: p.isBehind ? SpiGrade.red.color : AppColors.inProgress,
+        ),
       for (final plan in c.rows('plans')) _plan(plan, canEdit),
       SubCard(title: 'Profile', children: [
         for (final (label, value) in [
@@ -202,6 +206,7 @@ class _SubcontractorDetailScreenState extends State<SubcontractorDetailScreen> {
         ])
           if (value != null) Padding(padding: const EdgeInsets.only(bottom: 4), child: Text('$label: $value')),
         Wrap(spacing: 8, children: [
+          TextButton(onPressed: () => _openCompany(c), child: const Text('All Projects')),
           TextButton(onPressed: () => _saveSummary(c), child: const Text('Download Summary')),
           if (canEdit)
             TextButton(
@@ -225,7 +230,8 @@ class _SubcontractorDetailScreenState extends State<SubcontractorDetailScreen> {
         ]),
       ]),
       SubCard(title: 'SPI History', children: [
-        if (c.rows('history').isEmpty) const Text('None yet.', style: subMuted),
+        SpiTrend(trendPoints(c.rows('history'))),
+        const SizedBox(height: 10),
         for (final h in c.rows('history').take(30))
           Text(
             '${formatDate(h['date'])}: ${h['spi'] ?? '-'} (${SpiGrade.fromDb(h['grade'] as String?).label})',
@@ -233,6 +239,17 @@ class _SubcontractorDetailScreenState extends State<SubcontractorDetailScreen> {
           ),
       ]),
     ];
+  }
+
+  Future<void> _openCompany(SubcontractorContract c) async {
+    await Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => SubcontractorCompanyScreen(
+        companyId: c.company['id'] as String,
+        companyName: c.companyName,
+        isAdmin: widget.isAdmin,
+      ),
+    ));
+    await _load();
   }
 
   Widget _plan(DbRow plan, bool canEdit) {
@@ -275,19 +292,11 @@ class _SubcontractorDetailScreenState extends State<SubcontractorDetailScreen> {
 
   // Track 1: Safety -------------------------------------------------------------
 
-  static const _kinds = {
-    'induction': 'Induction',
-    'campaign': 'Monthly Campaign',
-    'inspection': 'Inspection',
-    'hazard': 'Hazard',
-    'ncr': 'NCR',
-    'red_card': 'Red Card',
-  };
-
   void _addSafety(SubcontractorContract c, String kind, {DbRow? worker}) {
-    final needsWorker = kind == 'induction' || kind == 'red_card';
+    final canExpire = kind == 'induction' || kind == 'training';
+    final needsWorker = canExpire || kind == 'red_card';
     _form(
-      'Record ${_kinds[kind]}',
+      'Record ${safetyKinds[kind]}',
       [
         FormFieldSpec('record_date', 'Date', type: FieldType.date, initial: isoDate(DateTime.now())),
         if (needsWorker || kind == 'ncr') ...[
@@ -299,10 +308,12 @@ class _SubcontractorDetailScreenState extends State<SubcontractorDetailScreen> {
           const FormFieldSpec('passed', 'Result', type: FieldType.choice, options: {true: 'Passed', false: 'Failed'}),
         FormFieldSpec(
           'details',
-          kind == 'campaign' ? 'Topic' : 'Details',
+          kind == 'campaign' || kind == 'training' ? 'Topic' : 'Details',
           type: FieldType.multiline,
           initial: worker == null ? null : '${worker['violations']} violations recorded.',
         ),
+        if (canExpire)
+          FormFieldSpec('expires_on', kind == 'induction' ? 'Passport Expires' : 'Certificate Expires', type: FieldType.date, isRequired: false),
         if (kind == 'hazard' || kind == 'ncr')
           FormFieldSpec('due_date', 'Fix By', type: FieldType.date, initial: isoDate(DateTime.now().add(const Duration(days: 7)))),
       ],
@@ -324,6 +335,8 @@ class _SubcontractorDetailScreenState extends State<SubcontractorDetailScreen> {
   List<Widget> _safety(SubcontractorContract c) {
     final p = c.performance;
     final records = c.rows('safety_records');
+    final inspections = records.where((r) => r['kind'] == 'inspection' && r['voided_at'] == null);
+    final passed = inspections.where((r) => r['passed'] == true).length;
     return [
       if (!c.isCompleted && !p.isExcluded) ...[
         for (final w in c.rows('red_cards_due'))
@@ -337,12 +350,33 @@ class _SubcontractorDetailScreenState extends State<SubcontractorDetailScreen> {
           const SubNotice('No safety campaign recorded in the last 31 days.', color: Color(0xFFD97706)),
         SubCard(title: 'Add Record', children: [
           Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final k in _kinds.entries)
+            for (final k in safetyKinds.entries)
               if (k.key != 'red_card' || widget.isAdmin)
                 OutlinedButton(onPressed: () => _addSafety(c, k.key), child: Text(k.value)),
           ]),
         ]),
       ],
+      SubCard(title: 'Inspection Summary', children: [
+        if (inspections.isEmpty)
+          const Text('No inspections yet.', style: subMuted)
+        else
+          Wrap(spacing: 26, runSpacing: 12, children: [
+            SubFigure('Inspections', '${inspections.length}'),
+            SubFigure('Passed', '$passed'),
+            SubFigure('Failed', '${inspections.length - passed}'),
+            SubFigure('Latest', '${formatDate(inspections.first['record_date'])} ${inspections.first['passed'] == true ? 'Passed' : 'Failed'}'),
+          ]),
+      ]),
+      SubCard(title: 'Worker Safety Passports', children: [
+        if (c.workers.isEmpty) const Text('Workers appear here after an induction or training.', style: subMuted),
+        for (final w in c.workers)
+          _Entry(title: '${w.name} (${w.id})', lines: [
+            w.induction == null ? 'No induction recorded' : 'Inducted ${formatDate(w.induction!['record_date'])}, ${expiryLabel(w.induction!)}',
+            for (final t in w.training) 'Training ${formatDate(t['record_date'])}: ${t['details']}, ${expiryLabel(t)}',
+            if (w.violations > 0) 'NCRs: ${w.violations}',
+            if (w.hasRedCard) 'RED CARD: removed from site',
+          ]),
+      ]),
       SubCard(title: 'Safety Records', children: [
         Text('Score ${formatScore(p.safety)}. Red Cards ${p.strikes} of 3. NCRs ${p.ncrs}.', style: subMuted),
         if (records.isEmpty) const Text('None yet.', style: subMuted),
@@ -357,11 +391,12 @@ class _SubcontractorDetailScreenState extends State<SubcontractorDetailScreen> {
     final canAct = !isVoided && !c.isCompleted;
     final worker = [r['worker_name'], r['worker_id']].nonNulls.join(', ');
     return _Entry(
-      title: '${_kinds[r['kind']]}${r['passed'] == null ? '' : r['passed'] as bool ? ': Passed' : ': Failed'}',
+      title: '${safetyKinds[r['kind']]}${r['passed'] == null ? '' : r['passed'] as bool ? ': Passed' : ': Failed'}',
       isStruckOut: isVoided,
       lines: [
         '${r['details']}',
         if (worker.isNotEmpty) 'Worker: $worker',
+        if (r['expires_on'] != null) 'Certificate ${expiryLabel(r)}',
         if (r['attendees'] != null) 'Attendees: ${r['attendees']}',
         '${formatDate(r['record_date'])}, recorded by ${r['recorded_by'] ?? '-'}',
         if (r['corrective_action'] != null) 'Corrective action: ${r['corrective_action']}',

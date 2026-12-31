@@ -5,9 +5,12 @@ import '../../projects/services/project_repository.dart';
 import '../../projects/services/project_service.dart';
 import '../models/subcontractor.dart';
 import '../services/subcontractor_api.dart';
+import '../services/summary_report.dart';
 import '../widgets/contract_form.dart';
+import '../widgets/overview_widgets.dart';
 import '../widgets/sub_widgets.dart';
 import '../widgets/subcontractor_flowchart_modal.dart';
+import 'subcontractor_audit_screen.dart';
 import 'subcontractor_detail_screen.dart';
 import '../../../core/widgets/module_app_bar.dart';
 
@@ -73,7 +76,7 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
       return;
     }
     if (!mounted) return;
-    final available = companies.where((c) => !(c['contracts'] as List).any((x) => x['project_id'] == _project!.id)).toList();
+    final available = companies.where((c) => c['inactive_on'] == null && !(c['contracts'] as List).any((x) => x['project_id'] == _project!.id)).toList();
 
     DbRow? existing;
     if (available.isNotEmpty) {
@@ -107,6 +110,14 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
     if (await showContractForm(context, projectId: _project!.id, existingCompany: existing)) await _load();
   }
 
+  Future<void> _saveReport() async {
+    try {
+      await saveReport('${_project!.code} subcontractors', buildProjectReport(_contracts!, _project.name));
+    } catch (_) {
+      if (mounted) setState(() => _error = 'This device could not save the file.');
+    }
+  }
+
   Widget _otherProject(DbRow contract) {
     final p = Performance.fromMap(contract['performance'] as DbRow);
     return Text(
@@ -133,7 +144,7 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
           if (widget.isAdmin && settings != null)
             IconButton(
               tooltip: 'SPI scoring',
-              icon: const Icon(Icons.tune_rounded, color: AppColors.brand),
+                icon: const Icon(Icons.tune_rounded, color: AppColors.brand),
               onPressed: () async {
                 if (await showSpiSettingsForm(context, settings)) await _load();
               },
@@ -174,7 +185,17 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
     if (project == null) return const [Text('Choose a project on the dashboard first.', style: subMuted)];
     return [
       Text('${project.code} - ${project.name}', style: subMuted),
-      const SizedBox(height: 12),
+      Wrap(spacing: 8, children: [
+        if (contracts?.isNotEmpty ?? false) TextButton(onPressed: _saveReport, child: const Text('Download Report')),
+        if (widget.isAdmin && contracts != null)
+          TextButton(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => SubcontractorAuditScreen(title: project.name, projectId: project.id),
+            )),
+            child: const Text('Change History'),
+          ),
+      ]),
+      const SizedBox(height: 8),
       if (_error != null) SubNotice(_error!, action: TextButton(onPressed: _load, child: const Text('Try Again'))),
       if (contracts == null && _error == null) const Center(child: CircularProgressIndicator()),
       if (contracts != null) ..._dashboard(contracts),
@@ -213,12 +234,19 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
           SubFigure('Red Alert', '${grade(SpiGrade.red)}', color: SpiGrade.red.color),
           SubFigure('Not rated yet', '${grade(SpiGrade.unrated)}'),
           SubFigure('Excluded', '${active.where((c) => c.performance.isExcluded).length}'),
+          SubFigure('Open NCRs', '${sum(active, (c) => c.openNcrs)}'),
+          SubFigure('Red Cards', '${sum(active, (c) => c.performance.strikes)}'),
+          SubFigure('Behind schedule', '${active.where((c) => c.performance.isBehind).length}'),
+          SubFigure('Red Memos not issued', '${sum(active, (c) => c.memosDue.length)}'),
+          SubFigure('Inspections passed', '${sum(active, (c) => c.inspectionsPassed)} / ${sum(active, (c) => c.inspectionsPassed + c.inspectionsFailed)}'),
           SubFigure('Outstanding actions', '${sum(active, (c) => c.performance.openActions)}'),
           SubFigure('Overdue', '${sum(active, (c) => c.performance.overdueActions)}'),
           SubFigure('Manpower / quota', '${sum(onSite, (c) => c.performance.manpower ?? 0)} / ${sum(onSite, (c) => c.requiredManpower)}'),
           SubFigure('Machinery / quota', '${sum(onSite, (c) => c.performance.machinery ?? 0)} / ${sum(onSite, (c) => c.requiredMachinery)}'),
         ]),
       ]),
+      correctiveActionsCard(active),
+      redCardHistoryCard(all),
       TextField(
         onChanged: (v) => setState(() => _query = v),
         decoration: const InputDecoration(labelText: 'Search company, trade or contract', prefixIcon: Icon(Icons.search_rounded)),
@@ -240,41 +268,7 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
       ]),
       const SizedBox(height: 14),
       if (shown.isEmpty) const Text('No subcontractor matches.', style: subMuted),
-      for (final c in shown) _ContractCard(contract: c, onTap: () => _open(c)),
+      for (final c in shown) ContractCard(contract: c, onTap: () => _open(c)),
     ];
-  }
-}
-
-class _ContractCard extends StatelessWidget {
-  final SubcontractorContract contract;
-  final VoidCallback onTap;
-
-  const _ContractCard({required this.contract, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = contract.performance;
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: SubCard(
-        borderColor: p.grade == SpiGrade.red ? p.grade.color : null,
-        children: [
-          Wrap(spacing: 8, runSpacing: 6, children: contractBadges(contract)),
-          const SizedBox(height: 8),
-          Text(contract.companyName, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: AppColors.darkText)),
-          Text('${contract.trade} - ${contract.contractNumber}', style: subMuted),
-          const SizedBox(height: 12),
-          Wrap(spacing: 24, runSpacing: 10, children: [
-            SubFigure('SPI', formatScore(p.spi), color: p.grade.color),
-            SubFigure('Safety', formatScore(p.safety)),
-            SubFigure('Timeline', formatScore(p.timeline)),
-            SubFigure('Resources', formatScore(p.resources)),
-            SubFigure('Red Cards', '${p.strikes} / 3'),
-            SubFigure('Open actions', '${p.openActions}'),
-          ]),
-        ],
-      ),
-    );
   }
 }

@@ -99,4 +99,5 @@ List<Widget> contractBadges(SubcontractorContract c) => [
       SubBadge(c.performance.grade.label, c.performance.grade.color),
       if (c.performance.isExcluded) const SubBadge('EXCLUDED FROM SITE', Color(0xFFDC2626)),
       if (c.isCompleted) const SubBadge('Completed', Color(0xFF64748B)),
+      if (c.isInactive) const SubBadge('Inactive company', AppColors.inProgress),
     ];
