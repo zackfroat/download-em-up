@@ -25,18 +25,8 @@ class DashboardModule {
     this.badgeText,
   });
 
-  /// The official 8 modules specified for InsideTeam
+  /// The modules shown on the dashboard. MOD-01 (safety) is part of MOD-05.
   static List<DashboardModule> get standardModules => [
-        const DashboardModule(
-          id: 1,
-          title: 'Safety Training & Compliance Inspection',
-          shortCode: 'MOD-01',
-          description:
-              'Safety training programs, site audits, hazard reporting, and regulatory compliance inspection management.',
-          icon: Icons.health_and_safety_rounded,
-          accentColor: AppColors.brand,
-          lightBackgroundColor: AppColors.brandLight,
-        ),
         const DashboardModule(
           id: 2,
           title: 'SOP Verification Checklist',
@@ -69,10 +59,10 @@ class DashboardModule {
         ),
         const DashboardModule(
           id: 5,
-          title: 'Subcontractor Summary & Performance Monitoring',
+          title: 'Subcontractor Safety & Performance Monitoring',
           shortCode: 'MOD-05',
           description:
-              'Subcontractor directory, work order progress, safety compliance rating, and performance tracking.',
+              'Subcontractor safety records, timeline, resources, and performance scoring.',
           icon: Icons.groups_2_rounded,
           accentColor: AppColors.brand,
           lightBackgroundColor: AppColors.brandLight,

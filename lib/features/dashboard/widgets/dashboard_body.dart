@@ -8,7 +8,6 @@ import '../../materials/screens/material_procurement_screen.dart';
 import '../../documentation/screens/documentation_control_screen.dart';
 import '../../sop/screens/sop_checklist_screen.dart';
 import '../../equipment/screens/equipment_maintenance_screen.dart';
-import '../../subcontractors/screens/subcontractor_detail_screen.dart';
 import '../../subcontractors/screens/subcontractor_screen.dart';
 import '../../budget/screens/budget_tracking_screen.dart';
 import '../../../core/widgets/app_footer.dart';
@@ -77,7 +76,7 @@ class DashboardBody extends StatelessWidget {
 
                       const SizedBox(height: 16),
 
-                      // 4. The eight module cards in responsive grid
+                      // 4. The module cards in responsive grid
                       _buildModuleGrid(context, modules),
 
                       const SizedBox(height: 24),
@@ -166,17 +165,6 @@ class DashboardBody extends StatelessWidget {
             return ModuleCard(
               module: module,
               onTap: () {
-                if (module.id == 1) {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (context) => SubcontractorScreen(
-                        isAdmin: user.role.isAdmin,
-                        initialTab: SubcontractorTab.safety,
-                      ),
-                    ),
-                  );
-                  return;
-                }
                 if (module.id == 2) {
                   Navigator.of(context).push(
                     MaterialPageRoute(

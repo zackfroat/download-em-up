@@ -12,14 +12,10 @@ import 'subcontractor_detail_screen.dart';
 import '../../../core/widgets/module_app_bar.dart';
 
 /// Central performance dashboard for the current project's subcontractors.
-/// Opened from both the Safety and the Subcontractor modules.
 class SubcontractorScreen extends StatefulWidget {
   final bool isAdmin;
 
-  /// The track opened first when a subcontractor is chosen.
-  final SubcontractorTab initialTab;
-
-  const SubcontractorScreen({super.key, required this.isAdmin, this.initialTab = SubcontractorTab.summary});
+  const SubcontractorScreen({super.key, required this.isAdmin});
 
   @override
   State<SubcontractorScreen> createState() => _SubcontractorScreenState();
@@ -62,7 +58,6 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
         companyName: contract.companyName,
         projectName: _project!.name,
         isAdmin: widget.isAdmin,
-        initialTab: widget.initialTab,
       ),
     ));
     await _load();
@@ -126,9 +121,9 @@ class _SubcontractorScreenState extends State<SubcontractorScreen> {
     return Scaffold(
       backgroundColor: AppColors.offWhite,
       appBar: ModuleAppBar(
-        title: widget.initialTab == SubcontractorTab.safety ? 'Subcontractor Safety' : 'Subcontractors',
-        code: widget.initialTab == SubcontractorTab.safety ? 'MOD-01' : 'MOD-05',
-        subtitle: 'Compliance and SPI',
+        title: 'Subcontractors',
+        code: 'MOD-05',
+        subtitle: 'Safety and performance',
         actions: [
           IconButton(
             tooltip: 'View flowchart',
