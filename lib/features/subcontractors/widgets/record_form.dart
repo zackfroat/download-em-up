@@ -4,7 +4,8 @@ import '../../projects/services/project_repository.dart';
 import '../models/subcontractor.dart';
 
 /// [money] gives the amount as text, such as "12.50", so no sen are lost.
-enum FieldType { text, multiline, number, money, date, choice }
+/// [multiChoice] gives a list of the chosen options, which may be empty.
+enum FieldType { text, multiline, number, money, date, choice, multiChoice }
 
 final moneyPattern = RegExp(r'^\d{1,10}(\.\d{1,2})?$');
 
@@ -15,8 +16,14 @@ class FormFieldSpec {
   final bool isRequired;
   final Object? initial;
 
-  /// Values and their labels, for [FieldType.choice].
+  /// Values and their labels, for [FieldType.choice] and [FieldType.multiChoice].
   final Map<Object, String> options;
+
+  /// Offered while typing in a [FieldType.text] field. Other text is allowed.
+  final List<String> suggestions;
+
+  /// The longest text allowed.
+  final int? maxLength;
 
   const FormFieldSpec(
     this.key,
@@ -25,6 +32,8 @@ class FormFieldSpec {
     this.isRequired = true,
     this.initial,
     this.options = const {},
+    this.suggestions = const [],
+    this.maxLength,
   });
 }
 
@@ -104,6 +113,27 @@ class _RecordFormState extends State<_RecordForm> {
           validator: required,
           onChanged: (v) => _values[f.key] = v,
         );
+      case FieldType.multiChoice:
+        final chosen = {...?(_values[f.key] as List?)};
+        return InputDecorator(
+          decoration: decoration,
+          child: Column(
+            children: [
+              for (final o in f.options.entries)
+                CheckboxListTile(
+                  value: chosen.contains(o.key),
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(o.value),
+                  onChanged: (on) => setState(() {
+                    on! ? chosen.add(o.key) : chosen.remove(o.key);
+                    _values[f.key] = chosen.toList();
+                  }),
+                ),
+            ],
+          ),
+        );
       case FieldType.date:
         return FormField<String>(
           initialValue: f.initial as String?,
@@ -131,29 +161,66 @@ class _RecordFormState extends State<_RecordForm> {
             ),
           ),
         );
-      case FieldType.text || FieldType.multiline || FieldType.number || FieldType.money:
-        return TextFormField(
-          initialValue: f.initial?.toString(),
-          maxLines: f.type == FieldType.multiline ? 3 : 1,
-          keyboardType: switch (f.type) {
-            FieldType.number => TextInputType.number,
-            FieldType.money => const TextInputType.numberWithOptions(decimal: true),
-            _ => null,
-          },
-          decoration: decoration,
-          validator: (_) =>
-              required(_values[f.key]) ??
-              (f.type == FieldType.number && _values[f.key] is String ? 'Enter a whole number, 0 or more' : null) ??
-              (f.type == FieldType.money && _values[f.key] != null && !moneyPattern.hasMatch('${_values[f.key]}')
-                  ? 'Enter an amount such as 1250.00'
-                  : null),
-          onChanged: (text) {
-            final trimmed = text.trim();
-            final number = f.type == FieldType.number ? int.tryParse(trimmed) : null;
-            _values[f.key] = trimmed.isEmpty ? null : (number != null && number >= 0 ? number : trimmed);
-          },
+      case FieldType.text when f.suggestions.isNotEmpty:
+        return LayoutBuilder(
+          builder: (context, box) => Autocomplete<String>(
+            initialValue: TextEditingValue(text: f.initial?.toString() ?? ''),
+            optionsBuilder: (value) {
+              final typed = value.text.trim().toLowerCase();
+              return f.suggestions.where((s) => s.toLowerCase().contains(typed) && s.toLowerCase() != typed);
+            },
+            optionsViewBuilder: (context, onSelected, options) => Align(
+              alignment: Alignment.topLeft,
+              child: Material(
+                color: Colors.white,
+                elevation: 4,
+                borderRadius: BorderRadius.circular(12),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: 200, maxWidth: box.maxWidth),
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    shrinkWrap: true,
+                    children: [
+                      for (final o in options) ListTile(dense: true, title: Text(o), onTap: () => onSelected(o)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            onSelected: (v) => _values[f.key] = v,
+            fieldViewBuilder: (context, controller, focus, _) => _textField(f, decoration, controller: controller, focus: focus),
+          ),
         );
+      case FieldType.text || FieldType.multiline || FieldType.number || FieldType.money:
+        return _textField(f, decoration);
     }
+  }
+
+  Widget _textField(FormFieldSpec f, InputDecoration decoration, {TextEditingController? controller, FocusNode? focus}) {
+    return TextFormField(
+      controller: controller,
+      focusNode: focus,
+      initialValue: controller == null ? f.initial?.toString() : null,
+      maxLength: f.maxLength,
+      maxLines: f.type == FieldType.multiline ? 3 : 1,
+      keyboardType: switch (f.type) {
+        FieldType.number => TextInputType.number,
+        FieldType.money => const TextInputType.numberWithOptions(decimal: true),
+        _ => null,
+      },
+      decoration: decoration.copyWith(counterText: ''),
+      validator: (_) =>
+          (f.isRequired && _values[f.key] == null ? '${f.label} required' : null) ??
+          (f.type == FieldType.number && _values[f.key] is String ? 'Enter a whole number, 0 or more' : null) ??
+          (f.type == FieldType.money && _values[f.key] != null && !moneyPattern.hasMatch('${_values[f.key]}')
+              ? 'Enter an amount such as 1250.00'
+              : null),
+      onChanged: (text) {
+        final trimmed = text.trim();
+        final number = f.type == FieldType.number ? int.tryParse(trimmed) : null;
+        _values[f.key] = trimmed.isEmpty ? null : (number != null && number >= 0 ? number : trimmed);
+      },
+    );
   }
 
   @override

@@ -89,15 +89,13 @@ class DashboardModule {
         ),
         const DashboardModule(
           id: 8,
-          title: 'Future Module Placeholder',
+          title: 'Communication & Coordination',
           shortCode: 'MOD-08',
           description:
-              'Additional construction engineering tools and site management capabilities currently in development pipeline.',
-          icon: Icons.architecture_rounded,
-          accentColor: AppColors.textMuted,
-          lightBackgroundColor: Color(0xFFF1F5F9),
-          isPlaceholder: true,
-          badgeText: 'Coming Soon',
+              'Meeting records, decisions, action items, minutes, and follow-up tracking.',
+          icon: Icons.forum_rounded,
+          accentColor: AppColors.brand,
+          lightBackgroundColor: AppColors.brandLight,
         ),
       ];
 }

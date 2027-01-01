@@ -95,9 +95,6 @@ void main() {
     for (final module in DashboardModule.standardModules) {
       expect(find.text(module.title), findsOneWidget);
     }
-
-    // Verify Coming Soon module card badge
-    expect(find.text('Coming Soon'), findsOneWidget);
   });
 
   testWidgets('Admin login authenticates and redirects to Admin Dashboard', (WidgetTester tester) async {
@@ -133,7 +130,7 @@ void main() {
     }
   });
 
-  testWidgets('Module card navigation opens placeholder screen and returns', (WidgetTester tester) async {
+  testWidgets('Module card navigation opens the module and returns', (WidgetTester tester) async {
     setDeviceSize(tester);
     await tester.pumpWidget(const InsideTeamApp());
     await tester.pump(const Duration(milliseconds: 2000));
@@ -152,20 +149,15 @@ void main() {
     await tester.pump(const Duration(milliseconds: 800));
     await tester.pumpAndSettle();
 
-    // Tap the remaining pipeline placeholder module card: "Future Module Placeholder" (MOD-08)
-    final placeholderModule = find.text('Future Module Placeholder');
-    await tester.ensureVisible(placeholderModule);
-    await tester.tap(placeholderModule);
+    final module = find.text('Communication & Coordination');
+    await tester.ensureVisible(module);
+    await tester.tap(module);
     await tester.pumpAndSettle();
 
-    // Verify Placeholder Screen is open
-    expect(find.text('Development Phase Status'), findsOneWidget);
-    expect(find.text('Back to Staff Dashboard'), findsOneWidget);
+    // Meetings are stored in Supabase, which mock mode does not have
+    expect(find.text('Meeting Management needs the Supabase version of the app.'), findsOneWidget);
 
-    // Tap return button
-    final backBtn = find.text('Back to Staff Dashboard');
-    await tester.ensureVisible(backBtn);
-    await tester.tap(backBtn);
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
 
     // Verify returned to Staff Dashboard
