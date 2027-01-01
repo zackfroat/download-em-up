@@ -60,7 +60,7 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
   String? _error;
   int _request = 0;
 
-  bool get _seesAll => !widget.user.role.isStaff;
+  bool get _seesAll => widget.user.role.isAdmin || widget.user.role.isFinance;
 
   @override
   void initState() {

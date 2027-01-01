@@ -113,8 +113,10 @@ flutter build web --release --dart-define-from-file=config/supabase.json
 2. Add accounts under Authentication > Users. Every new account starts as staff with no projects.
 3. Make the first admin in the SQL Editor: `update public.user_profiles set role = 'admin' where email = 'you@example.com';`
 4. Make at least one Finance account the same way with `role = 'finance'`. Only Finance can verify claims, and never their own, so two accounts are needed if Finance staff also claim.
+5. Make Supervisors the same way with `role = 'supervisor'`, then tick them under **Team** in their projects. Only a Supervisor can verify a stub setting, and never one they entered.
+6. In **SOP Verification Checklist**, an admin enters each approved drawing's A1, A2 and B1 table and the project's plumbness limit.
 
-Projects, staff assignments, job drawings, subcontractor records (safety, timeline, resources and SPI), expense claims, receipts and budgets, and meetings with their minutes are stored in Supabase, and the database enforces who can see them. The other modules still show sample data. `config/supabase.json` holds only the public URL and publishable key; never put a secret or service_role key there.
+Projects, staff assignments, job drawings, subcontractor records (safety, timeline, resources and SPI), expense claims, receipts and budgets, meetings with their minutes, and stub setting records are stored in Supabase, and the database enforces who can see them. The other modules still show sample data. `config/supabase.json` holds only the public URL and publishable key; never put a secret or service_role key there.
 
 ---
 

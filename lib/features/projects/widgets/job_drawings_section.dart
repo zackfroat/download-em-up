@@ -12,7 +12,10 @@ import '../services/project_service.dart';
 class JobDrawingsSection extends StatelessWidget {
   final bool isAdmin;
 
-  const JobDrawingsSection({super.key, required this.isAdmin});
+  /// Called when a drawing was approved, or opened with its code.
+  final VoidCallback? onOpened;
+
+  const JobDrawingsSection({super.key, required this.isAdmin, this.onOpened});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +49,7 @@ class JobDrawingsSection extends StatelessWidget {
               if (project != null)
                 // The key starts afresh when the job changes, so one job's
                 // drawings never show under another.
-                _JobDrawings(key: ValueKey(project.id), projectId: project.id, isAdmin: isAdmin),
+                _JobDrawings(key: ValueKey(project.id), projectId: project.id, isAdmin: isAdmin, onOpened: onOpened),
             ],
           ),
         );
@@ -58,8 +61,9 @@ class JobDrawingsSection extends StatelessWidget {
 class _JobDrawings extends StatefulWidget {
   final String projectId;
   final bool isAdmin;
+  final VoidCallback? onOpened;
 
-  const _JobDrawings({super.key, required this.projectId, required this.isAdmin});
+  const _JobDrawings({super.key, required this.projectId, required this.isAdmin, this.onOpened});
 
   @override
   State<_JobDrawings> createState() => _JobDrawingsState();
@@ -131,7 +135,9 @@ class _JobDrawingsState extends State<_JobDrawings> {
         if (found == null) {
           throw const ProjectException('No approved drawing in this job has that access code.');
         }
-        if (mounted) setState(() => _found = found);
+        if (!mounted) return;
+        setState(() => _found = found);
+        widget.onOpened?.call();
       });
 
   Future<void> _download(ProjectDrawing drawing) => _run('Downloading ${drawing.fileName}...', () async {
@@ -150,7 +156,9 @@ class _JobDrawingsState extends State<_JobDrawings> {
       barrierDismissible: false,
       builder: (_) => _ApproveDialog(drawing: drawing),
     );
-    if (approved == true && mounted) await _run('Loading drawings...', _reload);
+    if (approved != true || !mounted) return;
+    widget.onOpened?.call();
+    await _run('Loading drawings...', _reload);
   }
 
   @override

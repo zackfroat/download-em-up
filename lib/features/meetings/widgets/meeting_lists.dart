@@ -19,7 +19,7 @@ class MeetingList extends StatelessWidget {
     if (meetings.isEmpty) return SubCard(children: [Text(emptyText, style: subMuted)]);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       for (final m in meetings)
-        _TapCard(
+        TapCard(
           onTap: () => onOpen(m),
           children: [
             Wrap(spacing: 8, runSpacing: 4, children: [
@@ -56,7 +56,7 @@ class ActionList extends StatelessWidget {
     if (actions.isEmpty) return SubCard(children: [Text(emptyText, style: subMuted)]);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       for (final (meeting, action) in actions)
-        _TapCard(
+        TapCard(
           onTap: () => onOpen(meeting),
           children: [
             ActionSummary(action),
@@ -88,11 +88,12 @@ class ActionSummary extends StatelessWidget {
   }
 }
 
-class _TapCard extends StatelessWidget {
+/// A card that opens something.
+class TapCard extends StatelessWidget {
   final VoidCallback onTap;
   final List<Widget> children;
 
-  const _TapCard({required this.onTap, required this.children});
+  const TapCard({super.key, required this.onTap, required this.children});
 
   @override
   Widget build(BuildContext context) {

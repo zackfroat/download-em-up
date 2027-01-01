@@ -4,7 +4,10 @@ enum UserRole {
   admin,
 
   /// Verifies expense claims. No admin rights.
-  finance;
+  finance,
+
+  /// Staff who also verify stub settings on their assigned projects.
+  supervisor;
 
   String get displayName {
     switch (this) {
@@ -14,6 +17,8 @@ enum UserRole {
         return 'Admin';
       case UserRole.finance:
         return 'Finance';
+      case UserRole.supervisor:
+        return 'Supervisor';
     }
   }
 
@@ -26,6 +31,7 @@ enum UserRole {
     final normalized = roleStr.trim().toLowerCase();
     if (normalized == 'admin') return UserRole.admin;
     if (normalized == 'finance') return UserRole.finance;
+    if (normalized == 'supervisor') return UserRole.supervisor;
     return UserRole.staff;
   }
 }
