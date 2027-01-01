@@ -47,7 +47,7 @@ class SupabaseProjectRepository implements ProjectRepository {
 
   @override
   Future<List<UserProfile>> fetchStaff() => guardSupabase(() async {
-        final rows = await _client.from('user_profiles').select().eq('role', 'staff').order('full_name');
+        final rows = await _client.from('user_profiles').select().inFilter('role', ['staff', 'supervisor']).order('full_name');
         return rows.map((row) => UserProfile.fromMap(row)).toList();
       });
 

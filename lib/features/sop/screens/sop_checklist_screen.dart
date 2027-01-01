@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/colors.dart';
 import '../../../core/widgets/app_footer.dart';
-import '../../documentation/models/drawing_verification_job.dart';
-import '../../documentation/widgets/drawing_viewer_sheet.dart';
-import '../../documentation/widgets/stub_flowchart_modal.dart';
 import '../../projects/widgets/job_drawings_section.dart';
+import '../../stubs/widgets/stub_flowchart_modal.dart';
+import '../../stubs/widgets/stub_section.dart';
 import '../models/sop_checklist.dart';
 import '../widgets/sop_detail_sheet.dart';
 import '../../../core/widgets/module_app_bar.dart';
@@ -25,34 +24,15 @@ class SopChecklistScreen extends StatefulWidget {
 
 class _SopChecklistScreenState extends State<SopChecklistScreen> {
   late List<SopChecklist> _checklists;
-  late List<DrawingVerificationJob> _stubJobs;
+
+  /// Goes up when a drawing was opened, so the stub section loads again.
+  int _drawingsVersion = 0;
   int _selectedTab = 0; // 0: Stub Setting SOP Protocol, 1: General Daily SOPs
 
   @override
   void initState() {
     super.initState();
     _checklists = List.from(SopChecklist.sampleChecklists);
-    _stubJobs = List.from(DrawingVerificationJob.sampleJobs);
-  }
-
-  void _openStubJob(DrawingVerificationJob job) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => DrawingViewerSheet(
-        job: job,
-        isAdmin: widget.roleName.toLowerCase().contains('admin'),
-        onUpdateJob: (updated) {
-          setState(() {
-            final idx = _stubJobs.indexWhere((j) => j.id == updated.id);
-            if (idx != -1) {
-              _stubJobs[idx] = updated;
-            }
-          });
-        },
-      ),
-    );
   }
 
   void _openGeneralChecklist(SopChecklist checklist) {
@@ -148,24 +128,10 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
                   const SizedBox(height: 16),
                   JobDrawingsSection(
                     isAdmin: widget.roleName.toLowerCase().contains('admin'),
+                    onOpened: () => setState(() => _drawingsVersion++),
                   ),
-                  const SizedBox(height: 20),
-                  const Text(
-                    'Sample stub setting records (demo only, not saved)',
-                    style: TextStyle(fontSize: 12.5, color: AppColors.textMuted),
-                  ),
-                  const SizedBox(height: 10),
-                  ListView.separated(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: _stubJobs.length,
-                    separatorBuilder: (context, index) =>
-                        const SizedBox(height: 12),
-                    itemBuilder: (context, index) {
-                      final job = _stubJobs[index];
-                      return _buildStubJobCard(job);
-                    },
-                  ),
+                  const SizedBox(height: 14),
+                  StubSection(version: _drawingsVersion),
                 ] else ...[
                   // General Daily SOP Checklists
                   ListView.separated(
@@ -264,7 +230,7 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  'Mandatory SOP: Access Code intake, Theodolite machine calibration, superior sign-off & post-concreting tolerance inspection.',
+                  'Open the approved drawing, set the theodolite, get a Supervisor\'s check before concreting, then inspect and submit.',
                   style: TextStyle(fontSize: 12.5, color: AppColors.textMuted),
                 ),
                 const SizedBox(height: 12),
@@ -302,7 +268,7 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
                     ),
                     SizedBox(height: 4),
                     Text(
-                      'Mandatory SOP: Access Code intake, Theodolite machine calibration, superior sign-off & post-concreting tolerance inspection.',
+                      'Open the approved drawing, set the theodolite, get a Supervisor\'s check before concreting, then inspect and submit.',
                       style:
                           TextStyle(fontSize: 12.5, color: AppColors.textMuted),
                     ),
@@ -324,134 +290,6 @@ class _SopChecklistScreenState extends State<SopChecklistScreen> {
             ],
           );
         },
-      ),
-    );
-  }
-
-  /// Stub Job Card — uses Wrap for header to prevent stage badge overflow on mobile
-  Widget _buildStubJobCard(DrawingVerificationJob job) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderLight),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () => _openStubJob(job),
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header: Job ID + Access Code + Stage Badge (Wrap for mobile)
-                Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 8,
-                  runSpacing: 6,
-                  children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          job.id,
-                          style: const TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.darkText,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: AppColors.offWhite,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: AppColors.borderLight),
-                          ),
-                          child: Text(
-                            job.accessCode,
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: AppColors.textMuted,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 190),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: job.stage.badgeColor.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          job.stage.displayName,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                            color: job.stage.badgeColor,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  job.drawingTitle,
-                  style: const TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.darkText,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                // Footer: Stub number + project site (Wrap for mobile)
-                Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Text('Target Stub No: ',
-                            style: TextStyle(
-                                fontSize: 12.5, color: AppColors.textMuted)),
-                        Text(
-                          job.approvedStubSettingNumber,
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.brand,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      job.projectSite,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.textMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }

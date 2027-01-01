@@ -151,11 +151,13 @@ void main() {
     }
   });
 
-  testWidgets('staff see only claims, and no totals are requested', (tester) async {
-    await pump(tester, BudgetScreen(user: user(UserRole.staff)));
-    expect(find.text('New Claim'), findsOneWidget);
-    expect(find.text('Dashboard'), findsNothing);
-    expect(calls.map((c) => c.$1), isNot(contains('budget_year')));
+  testWidgets('staff and supervisors see only claims, and no totals are requested', (tester) async {
+    for (final role in [UserRole.staff, UserRole.supervisor]) {
+      await pump(tester, BudgetScreen(user: user(role)));
+      expect(find.text('New Claim'), findsOneWidget);
+      expect(find.text('Dashboard'), findsNothing);
+      expect(calls.map((c) => c.$1), isNot(contains('budget_year')));
+    }
   });
 
   testWidgets('admin pages fit a phone and a computer', (tester) async {
@@ -172,6 +174,10 @@ void main() {
   });
 
   testWidgets('only admins write reviews and set budgets', (tester) async {
+    // No saved reviews: a month that has one shows Update Review instead.
+    final rpc = BudgetApi.rpc;
+    BudgetApi.rpc = (function, params) async =>
+        function == 'budget_year' ? {...yearMap(), 'reviews': <dynamic>[]} : await rpc(function, params);
     await pump(tester, BudgetScreen(user: user(UserRole.finance)), width: 1200);
     expect(find.text('To Verify (1)'), findsOneWidget);
     await tapText(tester, 'Dashboard');

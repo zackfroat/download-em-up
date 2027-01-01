@@ -1,15 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/colors.dart';
-import '../models/drawing_verification_job.dart';
+import '../../../core/constants/colors.dart';
 
 /// Modal dialog illustrating the full Stub Setting & Approved Drawing Flowchart
 class StubFlowchartModal extends StatelessWidget {
-  final StubWorkflowStage? activeStage;
-
-  const StubFlowchartModal({
-    super.key,
-    this.activeStage,
-  });
+  const StubFlowchartModal({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +52,7 @@ class StubFlowchartModal extends StatelessWidget {
                         ),
                         SizedBox(height: 2),
                         Text(
-                          'Standard Operating Flowchart: Drawing Access to Theodolite Concreting Verification',
+                          'From the approved drawing to the final approval',
                           style: TextStyle(
                             fontSize: 12,
                             color: AppColors.textMuted,
@@ -90,84 +84,54 @@ class StubFlowchartModal extends StatelessWidget {
                         _buildStartPill('START'),
                         _buildArrowDown(),
                         _buildProcessBox(
-                          title: 'Enter Drawing File Name and Provided Access Code in System',
-                          subtitle: 'Encrypted document access security guard',
-                          isActive: activeStage ==
-                              StubWorkflowStage.enterAccessCode,
+                          title: 'Send and Approve the Drawing',
+                          subtitle: 'Staff send it; an admin approves it, sets the access code and enters its A1, A2 and B1 table',
                         ),
                         _buildArrowDown(),
                         _buildProcessBox(
-                          title: 'Retrieve and View Approved Drawing',
-                          subtitle: 'Latest AFC (Approved for Construction) engineering revision',
-                          isActive: activeStage ==
-                              StubWorkflowStage.drawingRetrieved,
+                          title: 'Open the Approved Drawing',
+                          subtitle: 'Staff enter the access code in the job',
                         ),
                         _buildArrowDown(),
                         _buildProcessBox(
-                          title: 'Download Drawing for Offline Reference at Site',
-                          subtitle: 'Cached locally on rugged device for zero-connectivity field work',
-                          isActive: activeStage ==
-                              StubWorkflowStage.drawingRetrieved,
+                          title: 'Download the Drawing',
+                          subtitle: 'Keep it on the device for use at site',
                         ),
                         _buildArrowDown(),
                         _buildProcessBox(
-                          title: 'Identify Correct Stub Setting Number from Approved Drawing',
-                          subtitle: 'Locate precise coordinate, elevation, and leg setting index',
-                          isActive: activeStage ==
-                              StubWorkflowStage.theodoliteEntry,
+                          title: 'Find the Stub Setting in the Drawing',
+                          subtitle: 'A1, A2 and B1 for the tower height',
                         ),
                         _buildArrowDown(),
                         _buildProcessBox(
-                          title: 'Enter Correct Stub Setting Number into Theodolite Machine',
-                          subtitle: 'Digital survey alignment & optical theodolite calibration',
-                          isActive: activeStage ==
-                              StubWorkflowStage.theodoliteEntry,
+                          title: 'Set the Theodolite and Enter the Values',
+                          subtitle: 'The app compares them with the drawing table',
                         ),
                         _buildArrowDown(),
                         _buildProcessBox(
-                          title: 'Superior Verifies Stub Setting Number Against Approved Drawing in System',
-                          subtitle: 'Resident engineer / site supervisor cross-check',
-                          isActive: activeStage ==
-                              StubWorkflowStage.superiorVerification,
+                          title: 'Supervisor Verifies the Setting',
+                          subtitle: 'Never the person who entered it',
                         ),
                         _buildArrowDown(),
-
-                        // Decision Card: Setting Number Verified?
                         _buildDecisionCard(
-                          question: 'Setting Number Verified?',
-                          yesLabel: 'Proceed with Stub Setting Concreting',
-                          noLabel: 'Correct the Setting Number in Theodolite',
-                          isYesActive: activeStage ==
-                                  StubWorkflowStage.proceedConcreting ||
-                              activeStage == StubWorkflowStage.finalInspection ||
-                              activeStage == StubWorkflowStage.uploadRecords ||
-                              activeStage ==
-                                  StubWorkflowStage.submittedForApproval ||
-                              activeStage == StubWorkflowStage.completed,
-                          isNoActive: activeStage ==
-                              StubWorkflowStage.correctionRequired,
-                        ),
-
-                        _buildArrowDown(),
-                        _buildProcessBox(
-                          title: 'Perform Final Inspection and Check Stub Setting',
-                          subtitle: 'Plumbness, diagonal spread, and anchor tolerance check',
-                          isActive:
-                              activeStage == StubWorkflowStage.finalInspection,
+                          question: 'Setting Verified?',
+                          yesLabel: 'Proceed with concreting and record it',
+                          noLabel: 'Correct the theodolite and enter the values again',
                         ),
                         _buildArrowDown(),
                         _buildProcessBox(
-                          title: 'Upload Stub Setting Verification Records to System',
-                          subtitle: 'Photo evidence, survey data sheet, and batch pour tags',
-                          isActive:
-                              activeStage == StubWorkflowStage.uploadRecords,
+                          title: 'Record the Final Inspection',
+                          subtitle: 'Measured plumbness against the project limit; a fail must be inspected again',
                         ),
                         _buildArrowDown(),
                         _buildProcessBox(
-                          title: 'Submit for Final Verification and Approval',
-                          subtitle: 'Senior engineering consultant sign-off submission',
-                          isActive: activeStage ==
-                              StubWorkflowStage.submittedForApproval,
+                          title: 'Upload the Verification Records',
+                          subtitle: 'Photos or PDF',
+                        ),
+                        _buildArrowDown(),
+                        _buildProcessBox(
+                          title: 'Submit for Final Approval',
+                          subtitle: 'An admin approves it or sends it back',
                         ),
                         _buildArrowDown(),
                         _buildStartPill('COMPLETED', isEnd: true),
@@ -226,20 +190,14 @@ class StubFlowchartModal extends StatelessWidget {
   Widget _buildProcessBox({
     required String title,
     required String subtitle,
-    bool isActive = false,
   }) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: isActive
-            ? AppColors.brand.withValues(alpha: 0.08)
-            : Colors.white,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isActive ? AppColors.brand : AppColors.borderLight,
-          width: isActive ? 2.0 : 1.0,
-        ),
+        border: Border.all(color: AppColors.borderLight),
         boxShadow: const [
           BoxShadow(
             color: Color(0x06000000),
@@ -255,8 +213,8 @@ class StubFlowchartModal extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 13.5,
-              fontWeight: isActive ? FontWeight.w700 : FontWeight.w600,
-              color: isActive ? AppColors.brand : AppColors.darkText,
+              fontWeight: FontWeight.w600,
+              color: AppColors.darkText,
             ),
           ),
           const SizedBox(height: 2),
@@ -277,8 +235,6 @@ class StubFlowchartModal extends StatelessWidget {
     required String question,
     required String yesLabel,
     required String noLabel,
-    required bool isYesActive,
-    required bool isNoActive,
   }) {
     return Container(
       width: double.infinity,
@@ -315,12 +271,9 @@ class StubFlowchartModal extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: isYesActive ? const Color(0xFFDCFCE7) : Colors.white,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: isYesActive ? AppColors.successGreen : AppColors.borderLight,
-                    width: isYesActive ? 1.8 : 1.0,
-                  ),
+                  border: Border.all(color: AppColors.borderLight),
                 ),
                 child: Column(
                   children: [
@@ -350,12 +303,9 @@ class StubFlowchartModal extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: isNoActive ? const Color(0xFFFEE2E2) : Colors.white,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: isNoActive ? const Color(0xFFDC2626) : AppColors.borderLight,
-                    width: isNoActive ? 1.8 : 1.0,
-                  ),
+                  border: Border.all(color: AppColors.borderLight),
                 ),
                 child: Column(
                   children: [

@@ -120,7 +120,7 @@ class _ProjectTeamSheetState extends State<ProjectTeamSheet> {
                                 value: _members.contains(user.id),
                                 onChanged: _saving.contains(user.id) ? null : (v) => _toggle(user, v!),
                                 title: Text(user.fullName),
-                                subtitle: Text(user.email),
+                                subtitle: Text(user.role.isStaff ? user.email : '${user.role.displayName} · ${user.email}'),
                               ),
                           ],
                         ),

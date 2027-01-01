@@ -4,10 +4,12 @@ import '../../projects/services/project_repository.dart';
 import '../models/subcontractor.dart';
 
 /// [money] gives the amount as text, such as "12.50", so no sen are lost.
+/// [decimal] gives a measurement as text, with up to one decimal place.
 /// [multiChoice] gives a list of the chosen options, which may be empty.
-enum FieldType { text, multiline, number, money, date, choice, multiChoice }
+enum FieldType { text, multiline, number, money, decimal, date, choice, multiChoice }
 
 final moneyPattern = RegExp(r'^\d{1,10}(\.\d{1,2})?$');
+final _decimalPattern = RegExp(r'^\d{1,4}(\.\d)?$');
 
 class FormFieldSpec {
   final String key;
@@ -191,7 +193,7 @@ class _RecordFormState extends State<_RecordForm> {
             fieldViewBuilder: (context, controller, focus, _) => _textField(f, decoration, controller: controller, focus: focus),
           ),
         );
-      case FieldType.text || FieldType.multiline || FieldType.number || FieldType.money:
+      case FieldType.text || FieldType.multiline || FieldType.number || FieldType.money || FieldType.decimal:
         return _textField(f, decoration);
     }
   }
@@ -205,7 +207,7 @@ class _RecordFormState extends State<_RecordForm> {
       maxLines: f.type == FieldType.multiline ? 3 : 1,
       keyboardType: switch (f.type) {
         FieldType.number => TextInputType.number,
-        FieldType.money => const TextInputType.numberWithOptions(decimal: true),
+        FieldType.money || FieldType.decimal => const TextInputType.numberWithOptions(decimal: true),
         _ => null,
       },
       decoration: decoration.copyWith(counterText: ''),
@@ -214,6 +216,9 @@ class _RecordFormState extends State<_RecordForm> {
           (f.type == FieldType.number && _values[f.key] is String ? 'Enter a whole number, 0 or more' : null) ??
           (f.type == FieldType.money && _values[f.key] != null && !moneyPattern.hasMatch('${_values[f.key]}')
               ? 'Enter an amount such as 1250.00'
+              : null) ??
+          (f.type == FieldType.decimal && _values[f.key] != null && !_decimalPattern.hasMatch('${_values[f.key]}')
+              ? 'Enter a number such as 1.5'
               : null),
       onChanged: (text) {
         final trimmed = text.trim();

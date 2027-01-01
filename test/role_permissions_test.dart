@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:insideteam/features/auth/services/auth_service.dart';
 import 'package:insideteam/features/documentation/models/controlled_drawing.dart';
-import 'package:insideteam/features/documentation/models/drawing_verification_job.dart';
 import 'package:insideteam/features/documentation/screens/documentation_control_screen.dart';
 import 'package:insideteam/features/documentation/widgets/controlled_drawing_sheet.dart';
-import 'package:insideteam/features/documentation/widgets/drawing_viewer_sheet.dart';
 import 'package:insideteam/features/materials/models/procurement_order.dart';
 import 'package:insideteam/features/materials/screens/material_procurement_screen.dart';
 import 'package:insideteam/features/materials/widgets/order_detail_sheet.dart';
@@ -83,18 +81,6 @@ void main() {
     );
   });
 
-  testWidgets('Final engineering approval is admin-only', (tester) async {
-    await expectAdminOnly(
-      tester,
-      sheet: (isAdmin, onUpdate) => DrawingViewerSheet(
-        job: DrawingVerificationJob.sampleJobs.first.copyWith(stage: StubWorkflowStage.submittedForApproval),
-        onUpdateJob: (_) => onUpdate(),
-        isAdmin: isAdmin,
-      ),
-      button: 'Authorize Final Engineering Approval',
-    );
-  });
-
   group('SOP', () {
     const signOff = 'Sign Off & Authorize SOP Approval';
     SopChecklist sample(String id) => SopChecklist.sampleChecklists.firstWhere((c) => c.id == id);
@@ -160,7 +146,6 @@ void main() {
 
         expect((await open<OrderDetailSheet>(MaterialProcurementScreen(roleName: role), ProcurementOrder.initialSampleOrders.first.poNumber)).isAdmin, isAdmin);
         expect((await open<ControlledDrawingSheet>(DocumentationControlScreen(roleName: role), ControlledDrawing.sampleDrawings.first.drawingNumber)).isAdmin, isAdmin);
-        expect((await open<DrawingViewerSheet>(SopChecklistScreen(roleName: role), DrawingVerificationJob.sampleJobs.first.id)).isAdmin, isAdmin);
 
         // General checklists are on the second tab.
         await show(tester, SopChecklistScreen(roleName: role), size: const Size(1000, 2400));
