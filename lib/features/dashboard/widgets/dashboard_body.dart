@@ -10,6 +10,7 @@ import '../../sop/screens/sop_checklist_screen.dart';
 import '../../equipment/screens/equipment_maintenance_screen.dart';
 import '../../subcontractors/screens/subcontractor_screen.dart';
 import '../../budget/screens/budget_screen.dart';
+import '../../meetings/screens/meetings_screen.dart';
 import '../../../core/widgets/app_footer.dart';
 import '../../projects/widgets/current_project_card.dart';
 import 'dashboard_header.dart';
@@ -220,6 +221,14 @@ class DashboardBody extends StatelessWidget {
                       builder: (context) => EquipmentMaintenanceScreen(
                         roleName: roleBadgeTitle,
                       ),
+                    ),
+                  );
+                  return;
+                }
+                if (module.id == 8) {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => MeetingsScreen(user: user),
                     ),
                   );
                   return;

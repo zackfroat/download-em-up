@@ -88,7 +88,7 @@ class _CurrentProjectCardState extends State<CurrentProjectCard> {
                         ),
                         const SizedBox(height: 3),
                         const Text(
-                          'Safety, subcontractors and Job Drawings (in SOP) belong to this project. Budget Monitoring covers all your projects. Other records are sample data.',
+                          'Safety, subcontractors and Job Drawings (in SOP) belong to this project. Budget Monitoring and Communication & Coordination cover all your projects. Other records are sample data.',
                           style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
                         ),
                       ],
